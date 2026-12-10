@@ -455,7 +455,7 @@
           <form class="contact-form reveal" id="contact-form" novalidate>
             <span class="eyebrow-text" data-i18n="contactFormEyebrow">Instant Booking &amp; Inquiry</span>
             <h3 data-i18n="sendMessage">Book or send a message</h3>
-            <p data-i18n="formDualNote">Fill in your trip details below, then choose to send directly via WhatsApp or Gmail / Email.</p>
+            <p data-i18n="formDualNote">Fill in your trip details below to send directly to our Gmail inbox or open a live WhatsApp chat without leaving this page.</p>
             <div class="notice" id="contact-notice" role="status" aria-live="polite"></div>
 
             <div class="form-grid">
@@ -622,14 +622,40 @@
   </footer>
 
   <div class="action-dock" aria-label="Quick contact">
-    <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer" aria-label="Chat with AD Rent a Car on WhatsApp">
+    <button class="whatsapp-float" id="whatsapp-toggle" type="button" aria-expanded="false" aria-controls="whatsapp-panel" aria-label="Open WhatsApp chat with AD Rent a Car">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 1 1 12.1 22Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.2 8.2 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6L8.9 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.3 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
-    </a>
+    </button>
     <button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
       <span class="assistant-toggle-icon" aria-hidden="true">✦</span>
       <span data-i18n="assistantButton">Ask AD AI</span>
     </button>
   </div>
+
+  <aside class="whatsapp-panel" id="whatsapp-panel" aria-label="WhatsApp Chat with AD Rent a Car" hidden>
+    <div class="wa-header">
+      <span class="wa-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 1 1 12.1 22Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.2 8.2 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6L8.9 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.3 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
+      </span>
+      <div>
+        <strong data-i18n="waPopupTitle">AD Rent a Car · WhatsApp</strong>
+        <small><i></i><span data-i18n="waPopupSub">+92 304 0537000 · Open 24/7</span></small>
+      </div>
+      <button id="whatsapp-close" type="button" aria-label="Close WhatsApp chat">×</button>
+    </div>
+    <div class="wa-meta-fields">
+      <input id="wa-name" type="text" maxlength="80" autocomplete="name" data-i18n-placeholder="waNamePlaceholder" placeholder="Your name (optional)">
+      <input id="wa-phone" type="tel" maxlength="30" autocomplete="tel" data-i18n-placeholder="waPhonePlaceholder" placeholder="Your phone (optional)">
+    </div>
+    <div class="wa-messages" id="wa-messages" aria-live="polite"></div>
+    <div class="wa-fallback-bar">
+      <a class="wa-continue-btn" id="wa-continue-link" href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer" data-i18n="waContinueBtn">Continue on WhatsApp (+92 304 0537000) ↗</a>
+    </div>
+    <form class="chat-form wa-form" id="wa-form">
+      <label class="sr-only" for="wa-input" data-i18n="waInputPlaceholder">Type your WhatsApp message...</label>
+      <input id="wa-input" autocomplete="off" data-i18n-placeholder="waInputPlaceholder" placeholder="Type your WhatsApp message...">
+      <button id="wa-submit" type="submit" aria-label="Send WhatsApp message">➤</button>
+    </form>
+  </aside>
 
   <aside class="assistant-panel" id="assistant-panel" aria-label="AD Rent a Car AI Assistant" hidden>
     <div class="assistant-header">

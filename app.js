@@ -2,15 +2,11 @@
   "use strict";
 
   // =========================================================================
-  // GEMINI AI CHATBOT CONFIGURATION
-  // Option A (Recommended for Vercel): Add GEMINI_API_KEY in Vercel Project
-  // Environment Variables so /api/chat keeps your key secret on the server.
-  // Option B (Direct static hosting): Paste your Gemini API key below.
+  // VERIFIED BUSINESS NAP & API CONFIGURATION
+  // Gemini AI runs via /api/chat.js (using process.env.GEMINI_API_KEY)
+  // Direct Gmail sends via /api/contact.js (GMAIL_USER & GMAIL_APP_PASSWORD)
+  // WhatsApp 2-way chat runs via /api/whatsapp.js (+ free wa.me fallback)
   // =========================================================================
-  const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY";
-  const GEMINI_MODEL = "gemini-2.5-flash";
-
-  // Verified Business NAP & Contact Constants
   const BUSINESS_NAME = "AD Rent a Car";
   const BUSINESS_PHONE_DISPLAY = "+92 304 0537000";
   const BUSINESS_PHONE_LINK = "+923040537000";
@@ -19,36 +15,6 @@
   const BUSINESS_ADDRESS = "Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan";
   const BUSINESS_HOURS = "Open 24 hours (Monday – Sunday)";
   const BUSINESS_MAP_URL = "https://www.google.com/maps/search/?api=1&query=Plot%2311+Township+sukkur+5%2C+Sukkur%2C+65200%2C+Pakistan";
-
-  const GEMINI_SYSTEM_PROMPT = `You are the official AI Assistant for ${BUSINESS_NAME} in Sukkur, Pakistan.
-Reply politely, accurately, and concisely in English or Roman Urdu (matching the customer's language; if they write in Urdu or Sindhi, respond clearly in that language or simple Roman Urdu/English).
-
-VERIFIED BUSINESS DETAILS:
-- Business Name: ${BUSINESS_NAME}
-- Address: ${BUSINESS_ADDRESS}
-- Phone / WhatsApp: ${BUSINESS_PHONE_DISPLAY}
-- Email: ${BUSINESS_EMAIL}
-- Website: https://adrentacar.vercel.app/
-- Hours: ${BUSINESS_HOURS}
-- Service Areas: Sukkur, Rohri, Saleh Pat, Karachi, Lahore, Islamabad, Murree, Naran, Hunza, and nationwide across Pakistan.
-
-VEHICLES IN OUR FLEET:
-1. Toyota Hilux Revo (Double-cab 4x4 pickup, Automatic, Diesel, 5 seats) — best for highway trips, corporate travel, family luggage, and desert/off-road routes.
-2. Toyota Hilux Vigo (Classic double-cab 4x4 pickup, Manual, Diesel, 5 seats) — dependable choice for work, family visits, and long routes.
-3. Compact 4x4s (Suzuki Jimny & Jeep Sierra, Manual, Petrol, 4 seats) — agile for city streets, tighter roads, and adventure trips.
-
-ALL 6 SERVICES:
-1. Monthly rental (Most requested): Fixed monthly rate, dependable vehicle, flexible dates.
-2. Contract-based rental (Best option): Long-term contracts for offices, teams, and businesses with agreed rates and regular vehicles.
-3. Daily rental: A vehicle for a day out, appointments, or a weekend drive.
-4. Wedding & baraat cars: Decorated cars for the bride and groom, plus vehicles for the baraat and family.
-5. Tour packages: Murree, Naran, Hunza, Lahore, Islamabad and more, with vehicle and driver arranged.
-6. Driver-only service: Your own car, our professional driver, on a daily or monthly basis.
-
-IMPORTANT RULES:
-- Never quote fixed PKR prices; explain that rates depend on dates, duration, route, and vehicle, and are confirmed personally by our team.
-- Never mention any phone number or email other than ${BUSINESS_PHONE_DISPLAY} and ${BUSINESS_EMAIL}.
-- Always guide customers to finalize their booking via WhatsApp (${BUSINESS_PHONE_DISPLAY}), Gmail (${BUSINESS_EMAIL}), or the website booking/contact form.`;
 
   const THEME_KEYS = ["desert", "midnight", "alpine", "crimson", "cobalt", "terracotta", "teal", "espresso"];
   const LANGUAGES = {
@@ -298,6 +264,17 @@ IMPORTANT RULES:
       chatLink: `WhatsApp ${BUSINESS_PHONE_DISPLAY} ↗`,
       chatEmailLink: `Email ${BUSINESS_EMAIL} ↗`,
       waPrefill: `Hello ${BUSINESS_NAME}, I would like to inquire about renting a vehicle. Please share availability and rates.`,
+      waPopupTitle: `${BUSINESS_NAME} · WhatsApp`,
+      waPopupSub: `${BUSINESS_PHONE_DISPLAY} · Open 24/7`,
+      waNamePlaceholder: "Your name (optional)",
+      waPhonePlaceholder: "Your phone (optional)",
+      waInputPlaceholder: "Type your WhatsApp message...",
+      waContinueBtn: `Continue on WhatsApp (${BUSINESS_PHONE_DISPLAY}) ↗`,
+      waGreeting: `Assalam-o-Alaikum! Welcome to ${BUSINESS_NAME} (${BUSINESS_PHONE_DISPLAY}, Open 24/7). Send your inquiry below or tap "Continue on WhatsApp" anytime.`,
+      sendingLabel: "Sending...",
+      gmailSentSuccess: `✓ Your booking request has been sent directly to ${BUSINESS_EMAIL}! Our team will contact you shortly.`,
+      gmailFallbackNote: `Direct email sending is not configured yet on this preview. Click below to send via Gmail or your email app:`,
+      whatsappPopupOpenedNote: `✓ Your booking message has been added to our WhatsApp chat box! Send or continue on WhatsApp from the popup.`,
       offlineAction: `Internet is needed for WhatsApp, Gmail, maps, and AI chat. Call us offline 24/7 at ${BUSINESS_PHONE_DISPLAY}.`
     },
     roman: {
@@ -1476,7 +1453,7 @@ IMPORTANT RULES:
   }
 
   function updateWhatsAppHref() {
-    $("#whatsapp-float").href = whatsappUrl(t("waPrefill"));
+    updateWaContinueLink();
   }
 
   function observeReveals() {
@@ -1571,32 +1548,6 @@ IMPORTANT RULES:
     $("#quick-replies").innerHTML = chips.map(([labelKey, promptText]) => `<button type="button" data-chat-prompt="${esc(promptText)}">${esc(t(labelKey))}</button>`).join("");
   }
 
-  async function callGeminiClientDirect(userMessage) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-    const contents = [
-      ...chatHistory.slice(-10).map(item => ({ role: item.role, parts: [{ text: item.text }] })),
-      { role: "user", parts: [{ text: userMessage }] }
-    ];
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: GEMINI_SYSTEM_PROMPT }] },
-        contents,
-        generationConfig: { temperature: 0.5, maxOutputTokens: 450 }
-      })
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const err = new Error(data?.error?.message || "Gemini API error");
-      err.status = response.status;
-      throw err;
-    }
-    const reply = data?.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("").trim();
-    if (!reply) throw new Error("Empty Gemini response");
-    return reply;
-  }
-
   async function callGeminiServerless(userMessage) {
     const response = await fetch("/api/chat", {
       method: "POST",
@@ -1628,15 +1579,7 @@ IMPORTANT RULES:
     const loader = appendTypingIndicator();
 
     try {
-      let replyText = "";
-      const hasClientKey = Boolean(GEMINI_API_KEY && GEMINI_API_KEY !== "YOUR_GEMINI_API_KEY");
-
-      if (hasClientKey) {
-        replyText = await callGeminiClientDirect(message);
-      } else {
-        replyText = await callGeminiServerless(message);
-      }
-
+      const replyText = await callGeminiServerless(message);
       loader.remove();
       chatHistory.push({ role: "user", text: message });
       chatHistory.push({ role: "model", text: replyText });
@@ -1650,7 +1593,7 @@ IMPORTANT RULES:
           { withLinks: true, isError: true }
         );
       } else if (error.code === "missing_api_key" || error.status === 503 || error.status === 404) {
-        // Fallback smoothly to accurate local AD Rent a Car assistant if API key is not yet pasted
+        // Fallback smoothly to accurate local AD Rent a Car assistant if GEMINI_API_KEY is not set yet
         const intent = detectIntent(message);
         const keyMap = {
           monthly: "chatMonthly",
@@ -1809,7 +1752,216 @@ IMPORTANT RULES:
     return "";
   }
 
-  // Dual Contact & Booking Form Handler (WhatsApp + Gmail / Email)
+  // Compact Floating WhatsApp Mini Chat Popup (100% Free + 2-Way Ready)
+  const WA_STORAGE_THREAD = "ad-rent-wa-thread-id";
+  const WA_STORAGE_MESSAGES = "ad-rent-wa-messages";
+  const WA_STORAGE_NAME = "ad-rent-wa-name";
+  const WA_STORAGE_PHONE = "ad-rent-wa-phone";
+  const WA_STORAGE_OPEN = "ad-rent-wa-open";
+
+  let waThreadId = "";
+  let waMessages = [];
+  let waPollTimer = 0;
+
+  function initWhatsAppState() {
+    try {
+      waThreadId = localStorage.getItem(WA_STORAGE_THREAD) || "";
+      if (!waThreadId) {
+        waThreadId = `wa_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+        localStorage.setItem(WA_STORAGE_THREAD, waThreadId);
+      }
+      const saved = JSON.parse(localStorage.getItem(WA_STORAGE_MESSAGES) || "[]");
+      waMessages = Array.isArray(saved) ? saved : [];
+      const waNameInput = $("#wa-name");
+      const waPhoneInput = $("#wa-phone");
+      if (waNameInput) waNameInput.value = localStorage.getItem(WA_STORAGE_NAME) || "";
+      if (waPhoneInput) waPhoneInput.value = localStorage.getItem(WA_STORAGE_PHONE) || "";
+    } catch {
+      waThreadId = `wa_${Date.now().toString(36)}`;
+      waMessages = [];
+    }
+  }
+
+  function persistWaMessages() {
+    try {
+      localStorage.setItem(WA_STORAGE_MESSAGES, JSON.stringify(waMessages.slice(-50)));
+    } catch {}
+  }
+
+  function formatWaTime(ts) {
+    try {
+      return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return "";
+    }
+  }
+
+  function updateWaContinueLink(overrideMessage = "") {
+    const link = $("#wa-continue-link");
+    if (!link) return;
+    const name = ($("#wa-name")?.value || "").trim();
+    const phone = ($("#wa-phone")?.value || "").trim();
+    const lastUserMsg = [...waMessages].reverse().find(m => m.sender === "user")?.text || "";
+    const textBody = overrideMessage || lastUserMsg || t("waPrefill");
+    const composed = [
+      name ? `Name: ${name}` : null,
+      phone ? `Phone: ${phone}` : null,
+      textBody
+    ].filter(Boolean).join("\n");
+    link.href = whatsappUrl(composed);
+  }
+
+  function renderWaMessages() {
+    const container = $("#wa-messages");
+    if (!container) return;
+    container.replaceChildren();
+
+    const greeting = document.createElement("div");
+    greeting.className = "wa-bubble owner";
+    greeting.textContent = t("waGreeting");
+    container.append(greeting);
+
+    waMessages.forEach(msg => {
+      const bubble = document.createElement("div");
+      bubble.className = `wa-bubble ${msg.sender === "user" ? "user" : msg.sender === "system" ? "system" : "owner"}`;
+      bubble.textContent = msg.text;
+      if (msg.timestamp) {
+        const timeEl = document.createElement("span");
+        timeEl.className = "wa-bubble-time";
+        timeEl.textContent = formatWaTime(msg.timestamp);
+        bubble.append(timeEl);
+      }
+      container.append(bubble);
+    });
+
+    container.scrollTop = container.scrollHeight;
+    updateWaContinueLink();
+  }
+
+  async function pollWhatsAppReplies() {
+    if (!waThreadId || $("#whatsapp-panel")?.hidden) return;
+    try {
+      const lastOwnerTs = waMessages.reduce((max, m) => (m.sender === "owner" && m.timestamp > max ? m.timestamp : max), 0);
+      const res = await fetch(`/api/whatsapp?threadId=${encodeURIComponent(waThreadId)}&since=${lastOwnerTs}`);
+      if (!res.ok) return;
+      const data = await res.json().catch(() => null);
+      if (!data || !Array.isArray(data.messages)) return;
+      const existingIds = new Set(waMessages.map(m => m.id));
+      const newOwnerMsgs = data.messages.filter(m => m.sender === "owner" && !existingIds.has(m.id));
+      if (newOwnerMsgs.length > 0) {
+        waMessages.push(...newOwnerMsgs);
+        persistWaMessages();
+        renderWaMessages();
+      }
+    } catch {}
+  }
+
+  function startWaPolling() {
+    window.clearInterval(waPollTimer);
+    waPollTimer = window.setInterval(pollWhatsAppReplies, 5000);
+    pollWhatsAppReplies();
+  }
+
+  function stopWaPolling() {
+    window.clearInterval(waPollTimer);
+    waPollTimer = 0;
+  }
+
+  function setWhatsAppPopupOpen(open, focusInput = true) {
+    const panel = $("#whatsapp-panel");
+    const toggle = $("#whatsapp-toggle");
+    if (!panel || !toggle) return;
+    if (open) {
+      // Close AI assistant if open so compact popups never overlap
+      const aiPanel = $("#assistant-panel");
+      if (aiPanel && !aiPanel.hidden) {
+        aiPanel.hidden = true;
+        $("#assistant-toggle")?.setAttribute("aria-expanded", "false");
+      }
+      panel.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      renderWaMessages();
+      startWaPolling();
+      if (focusInput) $("#wa-input")?.focus();
+    } else {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      stopWaPolling();
+    }
+    persist(WA_STORAGE_OPEN, open ? "true" : "false");
+  }
+
+  async function sendWhatsAppMessage(messageText, nameOverride = null, phoneOverride = null) {
+    const text = String(messageText || "").trim();
+    if (!text) return;
+
+    const waNameInput = $("#wa-name");
+    const waPhoneInput = $("#wa-phone");
+    if (nameOverride !== null && waNameInput) {
+      waNameInput.value = nameOverride;
+      persist(WA_STORAGE_NAME, nameOverride);
+    }
+    if (phoneOverride !== null && waPhoneInput) {
+      waPhoneInput.value = phoneOverride;
+      persist(WA_STORAGE_PHONE, phoneOverride);
+    }
+
+    const name = (waNameInput?.value || "").trim();
+    const phone = (waPhoneInput?.value || "").trim();
+
+    const userEntry = {
+      id: `user_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      sender: "user",
+      name,
+      phone,
+      text,
+      timestamp: Date.now()
+    };
+    waMessages.push(userEntry);
+    persistWaMessages();
+    renderWaMessages();
+    updateWaContinueLink(text);
+
+    try {
+      const res = await fetch("/api/whatsapp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ threadId: waThreadId, name, phone, message: text })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.deliveredVia === "cloud_api") {
+        waMessages.push({
+          id: `sys_${Date.now()}`,
+          sender: "system",
+          text: `✓ Sent directly to AD Rent a Car WhatsApp (${BUSINESS_PHONE_DISPLAY}). Any reply will appear right here.`,
+          timestamp: Date.now()
+        });
+        persistWaMessages();
+        renderWaMessages();
+        startWaPolling();
+      } else {
+        waMessages.push({
+          id: `sys_${Date.now()}`,
+          sender: "system",
+          text: `✓ Message saved! Tap "Continue on WhatsApp (${BUSINESS_PHONE_DISPLAY})" below to send directly in WhatsApp.`,
+          timestamp: Date.now()
+        });
+        persistWaMessages();
+        renderWaMessages();
+      }
+    } catch {
+      waMessages.push({
+        id: `sys_${Date.now()}`,
+        sender: "system",
+        text: `Saved locally. Tap "Continue on WhatsApp (${BUSINESS_PHONE_DISPLAY})" below to open WhatsApp directly.`,
+        timestamp: Date.now()
+      });
+      persistWaMessages();
+      renderWaMessages();
+    }
+  }
+
+  // Dual Contact & Booking Form Handler (In-Page Gmail via /api/contact + WhatsApp Popup via /api/whatsapp)
   function validateAndBuildContactPayload() {
     const form = $("#contact-form");
     const notice = $("#contact-notice");
@@ -1841,25 +1993,56 @@ IMPORTANT RULES:
     ].join("\n");
 
     const emailSubject = `Booking Request: ${service} - ${name} | ${BUSINESS_NAME}`;
-    return { structuredMessage, emailSubject };
+    return { name, phone, service, pickup, date, notes, structuredMessage, emailSubject };
   }
 
-  function handleDualSend(channel) {
+  async function sendEmailViaApi(payload, buttonEl, noticeEl) {
+    const originalHtml = buttonEl.innerHTML;
+    buttonEl.disabled = true;
+    buttonEl.textContent = t("sendingLabel");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.ok) {
+        noticeEl.innerHTML = `${esc(t("gmailSentSuccess"))}`;
+        noticeEl.className = "notice show";
+        return true;
+      }
+
+      const fallbackMsg = data.error === "missing_gmail_config" || response.status === 404
+        ? t("gmailFallbackNote")
+        : (data.message || t("gmailFallbackNote"));
+      noticeEl.innerHTML = `${esc(fallbackMsg)}${makeDualActionButtons(payload.structuredMessage, payload.emailSubject, payload.structuredMessage)}`;
+      noticeEl.className = "notice show";
+      return false;
+    } catch {
+      noticeEl.innerHTML = `${esc(t("gmailFallbackNote"))}${makeDualActionButtons(payload.structuredMessage, payload.emailSubject, payload.structuredMessage)}`;
+      noticeEl.className = "notice show";
+      return false;
+    } finally {
+      buttonEl.disabled = false;
+      buttonEl.innerHTML = originalHtml;
+    }
+  }
+
+  async function handleDualSend(channel) {
     const payload = validateAndBuildContactPayload();
     if (!payload) return;
     const notice = $("#contact-notice");
-    const { structuredMessage, emailSubject } = payload;
 
     if (channel === "whatsapp") {
-      const url = whatsappUrl(structuredMessage);
-      window.open(url, "_blank", "noopener,noreferrer");
-      notice.innerHTML = `${esc(t("whatsappOpenedNote"))}${makeDualActionButtons(structuredMessage, emailSubject, structuredMessage)}`;
+      setWhatsAppPopupOpen(true, false);
+      await sendWhatsAppMessage(payload.structuredMessage, payload.name, payload.phone);
+      notice.innerHTML = `${esc(t("whatsappPopupOpenedNote"))}`;
       notice.className = "notice show";
     } else {
-      const gmailUrl = gmailComposeUrl(emailSubject, structuredMessage);
-      window.open(gmailUrl, "_blank", "noopener,noreferrer");
-      notice.innerHTML = `${esc(t("gmailOpenedNote"))}${makeDualActionButtons(structuredMessage, emailSubject, structuredMessage)}`;
-      notice.className = "notice show";
+      await sendEmailViaApi(payload, $("#send-gmail-btn"), notice);
     }
   }
 
@@ -1886,10 +2069,15 @@ IMPORTANT RULES:
   $("#year").textContent = new Date().getFullYear();
   currentTheme = readPreference("ad-rent-theme", THEME_KEYS, "desert");
   language = readPreference("ad-rent-language", Object.keys(LANGUAGES), "en");
+  initWhatsAppState();
   setTheme(currentTheme, false);
   setLanguage(language, false);
   updateWhatsAppHref();
   observeReveals();
+
+  if (readPreference(WA_STORAGE_OPEN, ["true", "false"], "false") === "true") {
+    setWhatsAppPopupOpen(true, false);
+  }
 
   // Safety reveal pass on scroll & load
   window.addEventListener("scroll", observeReveals, { passive: true });
@@ -2084,9 +2272,31 @@ IMPORTANT RULES:
     ].join("\n");
     const subject = `Booking Request: ${carLabel} - ${bookingState.name} | ${BUSINESS_NAME}`;
     const notice = $("#booking-notice");
-    notice.innerHTML = `${esc(t("requestReady"))}${makeDualActionButtons(message, subject, message)}`;
+    notice.innerHTML = `${esc(t("requestReady"))}
+      <div class="wa-row">
+        <button type="button" class="button button-small button-whatsapp" id="booking-send-wa">${esc(t("sendViaWhatsApp"))} ↗</button>
+        <button type="button" class="button button-small button-gmail" id="booking-send-gmail">${esc(t("sendViaGmail"))} ↗</button>
+      </div>`;
     notice.className = "notice show";
     $("#next").textContent = t("requestPrepared");
+
+    $("#booking-send-wa")?.addEventListener("click", async () => {
+      setWhatsAppPopupOpen(true, false);
+      await sendWhatsAppMessage(message, bookingState.name, bookingState.phone);
+    });
+    $("#booking-send-gmail")?.addEventListener("click", async event => {
+      await sendEmailViaApi({
+        name: bookingState.name,
+        phone: bookingState.phone,
+        email: bookingState.email,
+        service: `${carLabel} (${modeLabel})`,
+        pickup: `${bookingState.pickup} → ${bookingState.dropoff}`,
+        date: `${bookingState.start} to ${bookingState.end}`,
+        notes: `Vehicle: ${carLabel}, Rental style: ${modeLabel}`,
+        structuredMessage: message,
+        emailSubject: subject
+      }, event.currentTarget, notice);
+    });
   });
 
   $("#send-whatsapp-btn").addEventListener("click", () => handleDualSend("whatsapp"));
@@ -2103,9 +2313,39 @@ IMPORTANT RULES:
     }
   });
 
+  $("#whatsapp-toggle").addEventListener("click", () => {
+    const panel = $("#whatsapp-panel");
+    setWhatsAppPopupOpen(panel.hidden);
+  });
+
+  $("#whatsapp-close").addEventListener("click", () => {
+    setWhatsAppPopupOpen(false, false);
+    $("#whatsapp-toggle").focus();
+  });
+
+  $("#wa-name").addEventListener("input", event => {
+    persist(WA_STORAGE_NAME, event.target.value.trim());
+    updateWaContinueLink();
+  });
+
+  $("#wa-phone").addEventListener("input", event => {
+    persist(WA_STORAGE_PHONE, event.target.value.trim());
+    updateWaContinueLink();
+  });
+
+  $("#wa-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const input = $("#wa-input");
+    const message = input.value.trim();
+    if (!message) return;
+    input.value = "";
+    await sendWhatsAppMessage(message);
+  });
+
   $("#assistant-toggle").addEventListener("click", () => {
     const panel = $("#assistant-panel");
     const open = panel.hidden;
+    if (open) setWhatsAppPopupOpen(false, false);
     panel.hidden = !open;
     $("#assistant-toggle").setAttribute("aria-expanded", String(open));
     if (open) $("#chat-input").focus();
