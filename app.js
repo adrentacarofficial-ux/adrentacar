@@ -1444,12 +1444,23 @@
     element.className = `notice show${error ? " error" : ""}`;
   }
 
-  function makeDualActionButtons(message, subject, emailBody) {
-    return `<div class="wa-row">
-      <a class="button button-small button-whatsapp" href="${whatsappUrl(message)}" target="_blank" rel="noopener noreferrer">${esc(t("whatsappSendBtn"))}</a>
-      <a class="button button-small button-gmail" href="${gmailComposeUrl(subject, emailBody)}" target="_blank" rel="noopener noreferrer">${esc(t("gmailSendBtn"))}</a>
-      <a class="button button-small button-muted" href="${mailtoUrl(subject, emailBody)}">${esc(t("mailtoFallbackBtn"))}</a>
-    </div>`;
+  function openComposerWithFallback(primaryUrl, fallbackUrl, fallbackLabel, notice, message) {
+    window.open(primaryUrl, "_blank", "noopener,noreferrer");
+    notice.replaceChildren(document.createTextNode(message));
+
+    const row = document.createElement("div");
+    row.className = "wa-row";
+    const fallbackLink = document.createElement("a");
+    fallbackLink.className = "button button-small button-muted";
+    fallbackLink.href = fallbackUrl;
+    fallbackLink.textContent = fallbackLabel;
+    if (fallbackUrl.startsWith("https://")) {
+      fallbackLink.target = "_blank";
+      fallbackLink.rel = "noopener noreferrer";
+    }
+    row.append(fallbackLink);
+    notice.append(row);
+    notice.className = "notice show";
   }
 
   function updateWhatsAppHref() {
@@ -1996,53 +2007,22 @@
     return { name, phone, service, pickup, date, notes, structuredMessage, emailSubject };
   }
 
-  async function sendEmailViaApi(payload, buttonEl, noticeEl) {
-    const originalHtml = buttonEl.innerHTML;
-    buttonEl.disabled = true;
-    buttonEl.textContent = t("sendingLabel");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await response.json().catch(() => ({}));
-
-      if (response.ok && data.ok) {
-        noticeEl.innerHTML = `${esc(t("gmailSentSuccess"))}`;
-        noticeEl.className = "notice show";
-        return true;
-      }
-
-      const fallbackMsg = data.error === "missing_gmail_config" || response.status === 404
-        ? t("gmailFallbackNote")
-        : (data.message || t("gmailFallbackNote"));
-      noticeEl.innerHTML = `${esc(fallbackMsg)}${makeDualActionButtons(payload.structuredMessage, payload.emailSubject, payload.structuredMessage)}`;
-      noticeEl.className = "notice show";
-      return false;
-    } catch {
-      noticeEl.innerHTML = `${esc(t("gmailFallbackNote"))}${makeDualActionButtons(payload.structuredMessage, payload.emailSubject, payload.structuredMessage)}`;
-      noticeEl.className = "notice show";
-      return false;
-    } finally {
-      buttonEl.disabled = false;
-      buttonEl.innerHTML = originalHtml;
-    }
-  }
-
-  async function handleDualSend(channel) {
+  function handleDualSend(channel) {
     const payload = validateAndBuildContactPayload();
     if (!payload) return;
     const notice = $("#contact-notice");
 
     if (channel === "whatsapp") {
-      setWhatsAppPopupOpen(true, false);
-      await sendWhatsAppMessage(payload.structuredMessage, payload.name, payload.phone);
-      notice.innerHTML = `${esc(t("whatsappPopupOpenedNote"))}`;
-      notice.className = "notice show";
+      const url = whatsappUrl(payload.structuredMessage);
+      openComposerWithFallback(url, url, t("whatsappSendBtn"), notice, t("whatsappOpenedNote"));
     } else {
-      await sendEmailViaApi(payload, $("#send-gmail-btn"), notice);
+      openComposerWithFallback(
+        gmailComposeUrl(payload.emailSubject, payload.structuredMessage),
+        mailtoUrl(payload.emailSubject, payload.structuredMessage),
+        t("mailtoFallbackBtn"),
+        notice,
+        t("gmailOpenedNote")
+      );
     }
   }
 
@@ -2280,22 +2260,18 @@
     notice.className = "notice show";
     $("#next").textContent = t("requestPrepared");
 
-    $("#booking-send-wa")?.addEventListener("click", async () => {
-      setWhatsAppPopupOpen(true, false);
-      await sendWhatsAppMessage(message, bookingState.name, bookingState.phone);
+    $("#booking-send-wa")?.addEventListener("click", () => {
+      const url = whatsappUrl(message);
+      openComposerWithFallback(url, url, t("whatsappSendBtn"), notice, t("whatsappOpenedNote"));
     });
-    $("#booking-send-gmail")?.addEventListener("click", async event => {
-      await sendEmailViaApi({
-        name: bookingState.name,
-        phone: bookingState.phone,
-        email: bookingState.email,
-        service: `${carLabel} (${modeLabel})`,
-        pickup: `${bookingState.pickup} → ${bookingState.dropoff}`,
-        date: `${bookingState.start} to ${bookingState.end}`,
-        notes: `Vehicle: ${carLabel}, Rental style: ${modeLabel}`,
-        structuredMessage: message,
-        emailSubject: subject
-      }, event.currentTarget, notice);
+    $("#booking-send-gmail")?.addEventListener("click", () => {
+      openComposerWithFallback(
+        gmailComposeUrl(subject, message),
+        mailtoUrl(subject, message),
+        t("mailtoFallbackBtn"),
+        notice,
+        t("gmailOpenedNote")
+      );
     });
   });
 
@@ -2375,4 +2351,5 @@
   $$('input[type="date"]').forEach(input => { input.min = todayStr; });
   const contactDate = $("#contact-date");
   if (contactDate && !contactDate.value) contactDate.value = todayStr;
+  document.documentElement.classList.add("js-ready");
 })();
