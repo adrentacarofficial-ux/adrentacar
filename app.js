@@ -27,7 +27,8 @@
       contactEyebrow:"We’re easy to reach",contactHeading:"Let’s talk about your trip.",contactIntro:"Call, email or send a note. We’ll help with the details.",office:"Office",officeMap:"Salehpur Sukkur Office · Open map ↗",email:"Email",mapText:"Open the supplied map location.",viewMap:"View map ↗",contactFormEyebrow:"Get in touch",sendMessage:"Send a message",formWhatsAppNote:"This form prepares a message for WhatsApp. It does not send email.",yourName:"Your name",emailAddress:"Email address",yourMessage:"Your message",messagePlaceholder:"How can we help?",continueWhatsApp:"Continue on WhatsApp ↗",
       explore:"Explore",planJourney:"Plan a journey",footerIntro:"Thoughtful local service and capable vehicles for the road ahead.",footerPlan:"Find a vehicle for your dates.",startBooking:"Start booking ↗",
       assistantButton:"Ask A.D.",assistantName:"A.D. Assistant",assistantLocal:"Local website guide · no live AI connection",chatPlaceholder:"Ask about vehicles or bookings",chatGreeting:"Hello! I can help you compare our Revo, Vigo and compact 4×4s, plan a rental, or find the right contact. I’m a built-in website guide, not a live AI service.",chipFleet:"Compare vehicles",chipRates:"Rates & booking",chipRoute:"City or off-road?",chipContact:"Contact the team",chatRevo:"The Toyota Hilux Revo is our spacious double-cab 4×4 pickup, listed as automatic diesel with 5 seats. Its roomy cabin and all-terrain character make it a good fit for longer highway trips, family luggage and desert routes. Confirm the exact vehicle and conditions with our team.",chatVigo:"The Toyota Hilux Vigo is a classic double-cab 4×4 pickup, listed as manual diesel with 5 seats. It is a practical option for work, family visits and longer journeys. Ask our team to confirm availability and rental conditions.",chatCompact:"The compact 4×4 collection includes Suzuki Jimny, Jeep Sierra and other compact Jeep photos. Their smaller footprint suits city streets and tighter routes; ask the team which specific vehicle is available for your dates and whether your planned off-road route is suitable.",chatRates:"The website does not list fixed rental prices. Rates depend on dates and route, and are confirmed by the team. Call 03040-537000 or 03023-170000, or use the booking form to prepare a WhatsApp request.",chatBooking:"Use the booking form to choose a vehicle, pick-up and drop-off places, dates, driver preference and contact details. Review your request, then choose a WhatsApp number to send it. The site does not take payment or confirm availability automatically.",chatFamily:"For family trips or luggage, start by asking about the Hilux Revo or Vigo double-cab pickups (both listed with 5 seats). Seat and luggage needs vary, so confirm the exact vehicle, passenger capacity and luggage space before booking.",chatRoute:"For city trips and tighter roads, ask about the compact 4×4s such as Jimny or Jeep Sierra. For highway, desert or cargo journeys, compare the double-cab Revo and Vigo. Off-road suitability depends on route and conditions—confirm with the team.",chatFeatures:"Use the language selector for Roman Urdu, Sindhi, English or Urdu; Sindhi and Urdu switch the page to right-to-left. The palette selector offers eight saved themes. Tap a photo to inspect it. The booking form prepares a WhatsApp message; it does not accept payment.",chatContact:"Call or WhatsApp 03040-537000 or 03023-170000. The contact form also prepares a WhatsApp message. Official WhatsApp availability and number should be verified with the owner before launch.",chatFallback:"I can help with the Revo, Vigo, compact 4×4s, choosing a vehicle, booking steps, site features and contacting the team. Ask about rates, a route, or a specific vehicle and I’ll guide you.",chatLink:"Message us on WhatsApp ↗",
-      waPrefill:"Hello, I’m interested in renting a vehicle. Please share current availability and rates."
+      waPrefill:"Hello, I’m interested in renting a vehicle. Please share current availability and rates.",
+      offlineAction:"Internet is needed for maps and WhatsApp. For help offline, call 03040-537000 or 03023-170000."
     },
     roman: {
       topline:"Behtareen car rental · Salehpur, Sukkur",callWhatsApp:"Call / WhatsApp",brandTag:"Aap ka safar, aap ka andaaz",navHome:"Home",navFleet:"Gaariyan",navAbout:"Hamare baare mein",navServices:"Services",navBooking:"Booking",navGallery:"Gallery",navContact:"Raabta",bookVehicle:"Gaari book karein ↗",
@@ -46,7 +47,8 @@
       contactEyebrow:"Hum se rabta asaan hai",contactHeading:"Apne safar ke baare mein baat karein.",contactIntro:"Call, email ya paigham bhejein. Hum tafseelat mein madad karenge.",office:"Daftar",officeMap:"Salehpur Sukkur daftar · Map kholein ↗",email:"Email",mapText:"Di hui map location kholein.",viewMap:"Map dekhein ↗",contactFormEyebrow:"Raabta karein",sendMessage:"Paigham bhejein",formWhatsAppNote:"Yeh form WhatsApp paigham tayyar karta hai; email nahi bhejta.",yourName:"Aap ka naam",emailAddress:"Email address",yourMessage:"Aap ka paigham",messagePlaceholder:"Hum kis tarah madad karein?",continueWhatsApp:"WhatsApp par jaari rakhein ↗",
       explore:"Dekhein",planJourney:"Safar plan karein",footerIntro:"Raaste ke liye sochi samjhi maqami khidmat aur bharosemand gaariyan.",footerPlan:"Apni tareekhon ke liye gaari dhoondein.",startBooking:"Booking shuru karein ↗",
       assistantButton:"A.D. se poochein",assistantName:"A.D. Assistant",assistantLocal:"Maqami website guide · live AI service nahi",chatPlaceholder:"Gaari ya booking ke baare mein poochein",chatGreeting:"Salam! Main Revo, Vigo aur compact 4×4 gaariyon ka muqabla, rental plan ya raabta dhoondne mein madad kar sakta hoon. Yeh website ka built-in guide hai, live AI service nahi.",chipFleet:"Gaariyon ka muqabla",chipRates:"Kiraya aur booking",chipRoute:"Shehar ya off-road?",chipContact:"Team se raabta",chatRevo:"Toyota Hilux Revo kushada double-cab 4×4 pickup hai; is website par 5 seats, automatic aur diesel ke taur par di gayi hai. Is ka kushada cabin aur all-terrain andaaz lambay highway safar, khandani samaan aur registani raaston ke liye munasib hai. Gaari aur sharaait team se pakki karein.",chatVigo:"Toyota Hilux Vigo classic double-cab 4×4 pickup hai; website par 5 seats, manual aur diesel ke saath di gayi hai. Kaam, khandani mulaqat aur lambay safar ke liye amli intikhab hai. Dastiyabi aur sharaait team se poochein.",chatCompact:"Compact 4×4 collection mein Suzuki Jimny, Jeep Sierra aur doosri compact Jeep tasaveer hain. Chhota size shehri aur tang raaston ke liye mufeed hai; apni tareekhon mein kaunsi gaari mil sakti hai aur off-road route munasib hai ya nahi, team se poochein.",chatRates:"Website par muqarrar kiraye nahi diye gaye. Kiraya tareekh aur route par munhasir hai aur team tasdeeq karti hai. 03040-537000 ya 03023-170000 par call karein, ya WhatsApp darkhwast tayyar karne ke liye booking form istemal karein.",chatBooking:"Booking form mein gaari, pick-up/drop-off ki jagah, tareekhein, driver ki pasand aur raabtay ki tafseelat chunein. Jaiza le kar WhatsApp number par bhejein. Website payment nahi leti aur dastiyabi khud confirm nahi karti.",chatFamily:"Khandani safar ya samaan ke liye Revo ya Vigo double-cab pickup ke baare mein poochein (dono 5 seats ke saath listed hain). Asal gaari, sawariyon ki gunjaish aur samaan ki jagah booking se pehle pakki karein.",chatRoute:"Shehar aur tang raaston ke liye Jimny ya Jeep Sierra jaisi compact 4×4 ke baare mein poochein. Highway, sehra ya cargo ke liye Revo aur Vigo ka muqabla karein. Off-road suitability route aur haalat par munhasir hai; team se tasdeeq karein.",chatFeatures:"Roman Urdu, Sindhi, English ya Urdu ke liye language selector istemal karein; Sindhi aur Urdu mein page daein se baein ho jata hai. Theme selector mein aath themes hain. Tasveer ko tap kar ke dekhein. Booking form WhatsApp paigham tayyar karta hai, payment nahi leta.",chatContact:"03040-537000 ya 03023-170000 par call ya WhatsApp karein. Contact form bhi WhatsApp paigham tayyar karta hai. Live WhatsApp number ki dastiyabi launch se pehle owner se pakki karein.",chatFallback:"Main Revo, Vigo, compact 4×4, gaari chunnay, booking, website ke features aur team se raabtay mein madad kar sakta hoon. Kiraya, route ya gaari ke baare mein poochein.",chatLink:"WhatsApp par paigham bhejein ↗",
-      waPrefill:"Salam, main gaari rent par lena chahta/chahti hoon. Meherbani kar ke dastiyabi aur kiraya batayein."
+      waPrefill:"Salam, main gaari rent par lena chahta/chahti hoon. Meherbani kar ke dastiyabi aur kiraya batayein.",
+      offlineAction:"Map aur WhatsApp ke liye internet zaroori hai. Offline madad ke liye 03040-537000 ya 03023-170000 par call karein."
     },
     sd: {
       topline:"سٺين گاڏين جو ڪرايو · صالح پور، سکر",callWhatsApp:"ڪال / واٽس ايپ",brandTag:"توهان جو سفر، توهان جي پسند",navHome:"گهر",navFleet:"گاڏيون",navAbout:"اسان بابت",navServices:"سهولتون",navBooking:"بڪنگ",navGallery:"تصويرون",navContact:"رابطو",bookVehicle:"گاڏي بڪ ڪريو ↗",
@@ -65,7 +67,8 @@
       contactEyebrow:"اسان سان رابطو سولو آهي",contactHeading:"پنهنجي سفر بابت ڳالهايو.",contactIntro:"ڪال، اي ميل يا پيغام ڪريو. اسان مدد ڪنداسين.",office:"آفيس",officeMap:"صالح پور، سکر آفيس · نقشو کوليو ↗",email:"اي ميل",mapText:"نقشي تي آفيس ڏسو.",viewMap:"نقشو ڏسو ↗",contactFormEyebrow:"رابطو ڪريو",sendMessage:"پيغام موڪليو",formWhatsAppNote:"هي فارم واٽس ايپ تي پيغام ٺاهي ٿو. اي ميل نٿو موڪلي.",yourName:"توهان جو نالو",emailAddress:"اي ميل پتو",yourMessage:"توهان جو پيغام",messagePlaceholder:"اسان ڪيئن مدد ڪريون؟",continueWhatsApp:"واٽس ايپ تي موڪليو ↗",
       explore:"ڏسو",planJourney:"سفر ٺاهيو",footerIntro:"سٺيون گاڏيون ۽ مقامي مدد، توهان جي سفر لاءِ.",footerPlan:"پنهنجين تاريخن لاءِ گاڏي ڳوليو.",startBooking:"بڪنگ شروع ڪريو ↗",
       assistantButton:"A.D. کان پڇو",assistantName:"A.D. مددگار",assistantLocal:"ويب سائيٽ جو مددگار · لائيو AI ناهي",chatPlaceholder:"گاڏي يا بڪنگ بابت پڇو",chatGreeting:"سلام! مان ريوو، ويگو ۽ ننڍين 4×4 گاڏين بابت ڄاڻ ڏئي سگهان ٿو. ڪرايو، سفر يا رابطو پڇو. هي ويب سائيٽ جو مددگار آهي، لائيو AI ناهي.",chipFleet:"گاڏيون ڀيٽيو",chipRates:"ڪرايو ۽ بڪنگ",chipRoute:"شهر يا آف روڊ؟",chipContact:"ٽيم سان رابطو",chatRevo:"ٽويوٽا هيلڪس ريوو وڏي ڪيبن واري 4×4 پڪ اَپ آهي. ويب سائيٽ تي 5 سيٽون، آٽوميٽڪ ۽ ڊيزل لکيل آهي. اها ڊگهي سفر، خاندان جي سامان ۽ ريگستاني رستي لاءِ سٺي آهي. صحيح گاڏي ۽ شرطون ٽيم کان پڪ ڪريو.",chatVigo:"ٽويوٽا هيلڪس ويگو ڊبل ڪيبن واري پراڻي ماڊل جي 4×4 پڪ اَپ آهي. ويب سائيٽ تي 5 سيٽون، مينوئل ۽ ڊيزل لکيل آهي. ڪم، خاندان ۽ ڊگهي سفر لاءِ سٺي آهي. موجودگي ۽ شرطون ٽيم کان پڇو.",chatCompact:"ننڍين 4×4 گاڏين ۾ سوزوڪي جمني ۽ جيپ سيرا جون تصويرون آهن. اهي شهر ۽ سوڙهن رستن لاءِ سٺيون آهن. پنهنجي تاريخن لاءِ ڪهڙي گاڏي ملي سگهي ٿي، ٽيم کان پڇو.",chatRates:"ويب سائيٽ تي ڪرايو لکيل ناهي. ڪرايو تاريخن ۽ رستي مطابق ٿيندو. 03040-537000 يا 03023-170000 تي ڪال ڪريو، يا واٽس ايپ درخواست لاءِ بڪنگ فارم ڀريو.",chatBooking:"بڪنگ فارم ۾ گاڏي، کڻڻ ۽ ڇڏڻ جي جاءِ، تاريخون ۽ ڊرائيور چونڊيو. پنهنجي ڄاڻ ڏيو، درخواست ڏسو ۽ واٽس ايپ تي موڪليو. ويب سائيٽ تي ادائيگي يا پاڻمرادو بڪنگ پڪي نٿي ٿئي.",chatFamily:"خاندان يا سامان لاءِ ريوو يا ويگو بابت پڇو. ٻنهي ۾ 5 سيٽون لکيل آهن. بڪنگ کان اڳ سيٽن ۽ سامان جي جاءِ ٽيم کان پڪ ڪريو.",chatRoute:"شهر ۽ سوڙهن رستن لاءِ جمني يا جيپ سيرا بابت پڇو. هاءِ وي يا ريگستاني سفر لاءِ ريوو ۽ ويگو ڏسو. رستي بابت ٽيم کان پڪ ڪريو.",chatFeatures:"ٻوليءَ مان رومن اردو، سنڌي، انگريزي يا اردو چونڊيو. سنڌي ۽ اردو ۾ لکڻي ساڄي کان کاٻي ايندي. رنگ جا اٺ انداز آهن. تصوير وڏي ڏسڻ لاءِ ان تي دٻايو. بڪنگ فارم واٽس ايپ تي پيغام ٺاهي ٿو، پئسا نٿو وٺي.",chatContact:"03040-537000 يا 03023-170000 تي ڪال يا واٽس ايپ ڪريو. رابطو فارم به واٽس ايپ پيغام ٺاهي ٿو. نمبر هلائڻ کان اڳ مالڪ کان پڪ ڪريو.",chatFallback:"ريوو، ويگو، ننڍين 4×4 گاڏين، ڪرايي، بڪنگ يا ٽيم سان رابطي بابت پڇو، مان مدد ڪندس.",chatLink:"واٽس ايپ تي پيغام ڪريو ↗",
-      waPrefill:"سلام، مون کي گاڏي ڪرايي تي گهرجي. مهرباني ڪري موجود گاڏيون ۽ ڪرايو ٻڌايو."
+      waPrefill:"سلام، مون کي گاڏي ڪرايي تي گهرجي. مهرباني ڪري موجود گاڏيون ۽ ڪرايو ٻڌايو.",
+      offlineAction:"نقشي ۽ واٽس ايپ لاءِ انٽرنيٽ گهربل آهي. آف لائن مدد لاءِ 03040-537000 يا 03023-170000 تي ڪال ڪريو."
     },
     ur: {
       topline:"بہترین کار رینٹل · صالح پور، سکھر",callWhatsApp:"کال / واٹس ایپ",brandTag:"آپ کا سفر، آپ کا انداز",navHome:"ہوم",navFleet:"گاڑیاں",navAbout:"ہمارے بارے میں",navServices:"سہولیات",navBooking:"بکنگ",navGallery:"گیلری",navContact:"رابطہ",bookVehicle:"گاڑی بک کریں ↗",
@@ -84,14 +87,15 @@
       contactEyebrow:"ہم سے رابطہ آسان ہے",contactHeading:"اپنے سفر کے بارے میں بات کریں۔",contactIntro:"کال، ای میل یا پیغام کریں۔ ہم تفصیلات میں مدد کریں گے۔",office:"دفتر",officeMap:"صالح پور سکھر دفتر · نقشہ کھولیں ↗",email:"ای میل",mapText:"دی گئی نقشے کی جگہ کھولیں۔",viewMap:"نقشہ دیکھیں ↗",contactFormEyebrow:"رابطہ کریں",sendMessage:"پیغام بھیجیں",formWhatsAppNote:"یہ فارم واٹس ایپ پیغام تیار کرتا ہے، ای میل نہیں بھیجتا۔",yourName:"آپ کا نام",emailAddress:"ای میل پتہ",yourMessage:"آپ کا پیغام",messagePlaceholder:"ہم کیسے مدد کریں؟",continueWhatsApp:"واٹس ایپ پر جاری رکھیں ↗",
       explore:"دیکھیے",planJourney:"سفر کا منصوبہ",footerIntro:"آگے کے سفر کے لیے مقامی خدمت اور قابلِ اعتماد گاڑیاں۔",footerPlan:"اپنی تاریخوں کے لیے گاڑی تلاش کریں۔",startBooking:"بکنگ شروع کریں ↗",
       assistantButton:"A.D. سے پوچھیں",assistantName:"A.D. اسسٹنٹ",assistantLocal:"مقامی ویب گائیڈ · لائیو AI نہیں",chatPlaceholder:"گاڑی یا بکنگ کے بارے میں پوچھیں",chatGreeting:"السلام علیکم! میں ریوو، ویگو اور کمپیکٹ 4×4 گاڑیوں کا موازنہ، کرائے کی منصوبہ بندی یا رابطہ تلاش کرنے میں مدد کر سکتا ہوں۔ یہ ویب سائٹ کا گائیڈ ہے، لائیو AI سروس نہیں۔",chipFleet:"گاڑیوں کا موازنہ",chipRates:"کرایہ اور بکنگ",chipRoute:"شہر یا آف روڈ؟",chipContact:"ٹیم سے رابطہ",chatRevo:"ٹویوٹا ہائی لکس ریوو کشادہ ڈبل کیبن 4×4 پک اَپ ہے؛ ویب سائٹ پر 5 نشستوں، آٹومیٹک اور ڈیزل کے ساتھ درج ہے۔ اس کا کشادہ کیبن اور آل ٹیرین انداز طویل ہائی وے سفر، خاندانی سامان اور صحرائی راستوں کے لیے موزوں ہے۔ درست گاڑی اور شرائط ٹیم سے معلوم کریں۔",chatVigo:"ٹویوٹا ہائی لکس ویگو کلاسک ڈبل کیبن 4×4 پک اَپ ہے؛ ویب سائٹ پر 5 نشستوں، مینوئل اور ڈیزل کے ساتھ درج ہے۔ کام، خاندانی ملاقات اور طویل سفر کے لیے عملی انتخاب ہے۔ دستیابی اور شرائط ٹیم سے پوچھیں۔",chatCompact:"کمپیکٹ 4×4 مجموعے میں سوزوکی جمنی، جیپ سیرا اور دوسری کمپیکٹ جیپ کی تصاویر ہیں۔ چھوٹا سائز شہر اور تنگ راستوں کے لیے موزوں ہے؛ اپنی تاریخوں کے لیے دستیاب گاڑی اور آف روڈ راستے کے بارے میں ٹیم سے پوچھیں۔",chatRates:"ویب سائٹ پر مقررہ کرائے درج نہیں ہیں۔ کرایہ تاریخوں اور راستے پر منحصر ہے اور ٹیم تصدیق کرتی ہے۔ 03040-537000 یا 03023-170000 پر کال کریں، یا واٹس ایپ درخواست کے لیے بکنگ فارم استعمال کریں۔",chatBooking:"بکنگ فارم میں گاڑی، پک اَپ اور ڈراپ آف کی جگہیں، تاریخیں، ڈرائیور کی پسند اور رابطے کی تفصیلات منتخب کریں۔ جائزہ لے کر واٹس ایپ نمبر پر بھیجیں۔ ویب سائٹ ادائیگی نہیں لیتی اور خودکار تصدیق نہیں کرتی۔",chatFamily:"خاندانی سفر یا سامان کے لیے ریوو یا ویگو ڈبل کیبن کے بارے میں پوچھیں (دونوں 5 نشستوں کے ساتھ درج ہیں)۔ بکنگ سے پہلے اصل گاڑی، مسافروں کی گنجائش اور سامان کی جگہ کی تصدیق کریں۔",chatRoute:"شہر اور تنگ راستوں کے لیے جمنی یا جیپ سیرا جیسی کمپیکٹ 4×4 کے بارے میں پوچھیں۔ ہائی وے، صحرا یا کارگو کے لیے ریوو اور ویگو کا موازنہ کریں۔ آف روڈ موزونیت راستے اور حالات پر منحصر ہے؛ ٹیم سے تصدیق کریں۔",chatFeatures:"رومن اردو، سندھی، انگریزی یا اردو کے لیے زبان منتخب کریں؛ سندھی اور اردو میں صفحہ دائیں سے بائیں ہو جاتا ہے۔ رنگوں کے آٹھ انداز موجود ہیں۔ تصویر کو ٹیپ کر کے دیکھیں۔ بکنگ فارم واٹس ایپ پیغام تیار کرتا ہے، ادائیگی نہیں لیتا۔",chatContact:"03040-537000 یا 03023-170000 پر کال یا واٹس ایپ کریں۔ رابطہ فارم بھی واٹس ایپ پیغام تیار کرتا ہے۔ واٹس ایپ نمبر کی تصدیق لانچ سے پہلے مالک سے کریں۔",chatFallback:"میں ریوو، ویگو، کمپیکٹ 4×4 گاڑیوں، گاڑی کے انتخاب، بکنگ، ویب سائٹ اور ٹیم سے رابطے میں مدد کر سکتا ہوں۔ کرائے، راستے یا گاڑی کے بارے میں پوچھیں۔",chatLink:"واٹس ایپ پر پیغام بھیجیں ↗",
-      waPrefill:"السلام علیکم، میں گاڑی کرائے پر لینا چاہتا/چاہتی ہوں۔ براہ کرم دستیابی اور کرایہ بتائیں۔"
+      waPrefill:"السلام علیکم، میں گاڑی کرائے پر لینا چاہتا/چاہتی ہوں۔ براہ کرم دستیابی اور کرایہ بتائیں۔",
+      offlineAction:"نقشے اور واٹس ایپ کے لیے انٹرنیٹ درکار ہے۔ آف لائن مدد کے لیے 03040-537000 یا 03023-170000 پر کال کریں۔"
     }
   };
   const CARS = [
-    // Toyota Hilux Revo -> assets/revo-video.mp4 (2s-4s loop).
+    // Toyota Hilux Revo -> assets/revo-video.mp4 (full clip, looping from 0s).
     // Toyota Hilux Vigo -> assets/vigo-video.mp4; Suzuki/Jeep Sierra/Jimny -> assets/jimny-video.mp4.
     // Blur or crop exposed plates in the source clips; CSS masks cannot reliably track every moving plate.
-    { id:"revo", name:"Toyota Hilux Revo", nameKey:"nameRevo", categoryKey:"carRevoType", textKey:"carRevoText", video:"assets/revo-video.mp4", loopStart:"2.0", loopEnd:"4.0", seats:5, transmissionKey:"automatic", fuelKey:"diesel" },
+    { id:"revo", name:"Toyota Hilux Revo", nameKey:"nameRevo", categoryKey:"carRevoType", textKey:"carRevoText", video:"assets/revo-video.mp4", seats:5, transmissionKey:"automatic", fuelKey:"diesel" },
     { id:"vigo", name:"Toyota Hilux Vigo", nameKey:"nameVigo", categoryKey:"carVigoType", textKey:"carVigoText", video:"assets/vigo-video.mp4", seats:5, transmissionKey:"manual", fuelKey:"diesel" },
     { id:"compact", name:"Suzuki / Jeep Sierra / Jimny", nameKey:"nameCompact", categoryKey:"carCompactType", textKey:"carCompactText", video:"assets/jimny-video.mp4", seats:4, transmissionKey:"manual", fuelKey:"petrol" }
   ];
@@ -105,18 +109,18 @@
   ];
   const GALLERY = [
     { heading:"groupRevo", intro:"groupRevoIntro", photos:[
-      ["assets/revo-2026-building-angle.png","photoBuilding",true],["assets/revo-2026-dashboard.png","photoDashboard",false],
-      ["assets/revo-2026-desert-rear.png","photoDesertRear",true],["assets/revo-2026-desert-side.png","photoDesertSide",true],
-      ["assets/revo-2026-front-seats.png","photoFrontSeats",false],["assets/revo-2026-front.png","photoFront",true],
-      ["assets/revo-2026-rear-angle.png","photoRearAngle",true],["assets/revo-2026-rear-exterior.png","photoRearExterior",true],
-      ["assets/revo-2026-rear-seat.png","photoRearSeat",false],["assets/revo-2026-wheel.png","photoWheel",true],
-      ["assets/revo-front-sand.png","photoRevoFrontSand",true],["assets/revo-rear-house.png","photoRevoRearHouse",true],
-      ["assets/revo-rear-sand.png","photoRevoRearSand",true],["assets/revo-side-front.png","photoRevoSideFront",true]
+      ["assets/revo-2026-building-angle.webp","photoBuilding",true],["assets/revo-2026-dashboard.webp","photoDashboard",false],
+      ["assets/revo-2026-desert-rear.webp","photoDesertRear",true],["assets/revo-2026-desert-side.webp","photoDesertSide",true],
+      ["assets/revo-2026-front-seats.webp","photoFrontSeats",false],["assets/revo-2026-front.webp","photoFront",true],
+      ["assets/revo-2026-rear-angle.webp","photoRearAngle",true],["assets/revo-2026-rear-exterior.webp","photoRearExterior",true],
+      ["assets/revo-2026-rear-seat.webp","photoRearSeat",false],["assets/revo-2026-wheel.webp","photoWheel",true],
+      ["assets/revo-front-sand.webp","photoRevoFrontSand",true],["assets/revo-rear-house.webp","photoRevoRearHouse",true],
+      ["assets/revo-rear-sand.webp","photoRevoRearSand",true],["assets/revo-side-front.webp","photoRevoSideFront",true]
     ]},
-    { heading:"groupVigo", intro:"groupVigoIntro", photos:[["assets/vigo-front.png","photoVigoFront",true],["assets/vigo-rear.png","photoVigoRear",true]] },
+    { heading:"groupVigo", intro:"groupVigoIntro", photos:[["assets/vigo-front.webp","photoVigoFront",true],["assets/vigo-rear.webp","photoVigoRear",true]] },
     { heading:"groupCompact", intro:"groupCompactIntro", photos:[
-      ["assets/jimny-front-lawn.png","photoJimnyFront",true],["assets/jimny-side.png","photoJimnySide",true],
-      ["assets/sierra-front.png","photoSierra",true],["assets/jeep-city.png","photoJeepCity",true]
+      ["assets/jimny-front-lawn.webp","photoJimnyFront",true],["assets/jimny-side.webp","photoJimnySide",true],
+      ["assets/sierra-front.webp","photoSierra",true],["assets/jeep-city.webp","photoJeepCity",true]
     ]}
   ];
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -150,66 +154,23 @@
       });
     }
   }
-  function setupVehicleVideo(video) {
-    const loopStart = Number(video.dataset.loopStart || 0);
-    const loopEnd = Number(video.dataset.loopEnd || 0);
-    const hasLoopWindow = Number.isFinite(loopEnd) && loopEnd > loopStart;
-    const loopResetSeconds = loopEnd - 0.05;
-    let frame = 0;
-    function stopGuard() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    }
-    function resetAtLimit() {
-      if (hasLoopWindow && !video.seeking && (video.currentTime >= loopResetSeconds || video.currentTime < loopStart)) {
-        const resumePlayback = video.paused && !reducedMotion;
-        video.currentTime = loopStart;
-        if (resumePlayback) {
-          video.play().catch(error => {
-            if (!video.isConnected || (error.name === "AbortError" && video.paused)) return;
-            console.warn(`${video.dataset.vehicleName} video could not resume playback.`, error);
-          });
-        }
-      }
-    }
-    function checkFrame() {
-      frame = 0;
+  function ensureVideoLoop(video, label) {
+    video.loop = true;
+    video.addEventListener("ended", () => {
+      video.currentTime = 0;
       if (reducedMotion) return;
-      resetAtLimit();
-      if (!video.paused && !video.ended) frame = requestAnimationFrame(checkFrame);
-    }
-    function startGuard() {
-      if (hasLoopWindow && !frame && !reducedMotion && !video.paused) frame = requestAnimationFrame(checkFrame);
-    }
-    function seekToLoopStart() {
-      if (!hasLoopWindow || !Number.isFinite(video.duration)) return;
-      if (video.duration < loopEnd) {
-        console.warn(`${video.dataset.vehicleName} video is too short for its configured loop window.`);
-        useNextVehicleVideo(video);
-        return;
-      }
-      if (video.currentTime < loopStart || video.currentTime >= loopEnd) video.currentTime = loopStart;
-    }
-    function showReadyVideo() {
-      if (hasLoopWindow && (video.seeking || video.currentTime < loopStart)) {
-        seekToLoopStart();
-        return;
-      }
-      video.closest(".vehicle-stage")?.classList.add("video-ready");
-    }
-    video.addEventListener("loadedmetadata", seekToLoopStart);
+      video.play().catch(error => {
+        if (!video.isConnected || (error.name === "AbortError" && video.paused)) return;
+        console.warn(`${label} video could not restart playback.`, error);
+      });
+    });
+  }
+  function setupVehicleVideo(video) {
+    ensureVideoLoop(video, video.dataset.vehicleName);
+    const showReadyVideo = () => video.closest(".vehicle-stage")?.classList.add("video-ready");
     video.addEventListener("loadeddata", showReadyVideo);
     video.addEventListener("canplay", showReadyVideo);
-    video.addEventListener("seeked", showReadyVideo);
     video.addEventListener("error", () => useNextVehicleVideo(video));
-    video.addEventListener("timeupdate", resetAtLimit);
-    video.addEventListener("seeking", () => {
-      if (hasLoopWindow && (video.currentTime < loopStart || video.currentTime > loopEnd)) video.currentTime = loopStart;
-    });
-    video.addEventListener("play", seekToLoopStart);
-    video.addEventListener("play", startGuard);
-    video.addEventListener("playing", startGuard);
-    video.addEventListener("pause", stopGuard);
     if (reducedMotion) {
       video.pause();
       return;
@@ -302,7 +263,7 @@
     const sources = getVehicleVideoSources(car);
     const [videoSource, ...fallbackSources] = sources;
     return `
-      <video class="vehicle-video" autoplay muted loop playsinline preload="metadata" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" data-loop-start="${esc(car.loopStart ?? "0")}" ${car.loopEnd ? `data-loop-end="${esc(car.loopEnd)}"` : ""} aria-hidden="true">
+      <video class="vehicle-video" autoplay muted loop playsinline preload="metadata" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
         <source src="${esc(videoSource || "")}" type="video/mp4">
       </video>
       <span class="plate-mask plate-mask-front" aria-hidden="true"></span>
@@ -356,7 +317,7 @@
           <article class="gallery-card">
             <button type="button" class="gallery-image-button ${external ? "is-exterior" : "is-interior"}" data-image="${src}" data-caption-key="${caption}" aria-label="${esc(t(caption))}">
               <img ${external ? 'class="external-image"' : ""} src="${src}" alt="${esc(t(caption))}" loading="lazy">
-            </button>${external ? '<span class="gallery-track" aria-hidden="true"></span>' : ""}<div class="gallery-caption">${esc(t(caption))}</div>
+            </button><div class="gallery-caption">${esc(t(caption))}</div>
           </article>`).join("")}</div>
       </section>`).join("");
     $$("[data-lightbox]").forEach(image => {
@@ -500,25 +461,86 @@
   }
   const lightbox = $("#lightbox");
   const lightboxImage = $("#lightbox-image");
-  function resetLightboxPointer() {
-    lightboxImage.style.setProperty("--pointer-x", "0px");
-    lightboxImage.style.setProperty("--pointer-y", "0px");
+  const lightboxPhotoStage = $("#lightbox-photo-stage");
+  const lightboxPan = { x:0, y:0, pointerId:null, startX:0, startY:0, startPanX:0, startPanY:0 };
+  function getLightboxPanLimits() {
+    const zoom = lightboxPhotoStage.classList.contains("is-inspecting")
+      ? Number.parseFloat(getComputedStyle(lightboxPhotoStage).getPropertyValue("--lightbox-zoom")) || 1.55
+      : 1;
+    return {
+      x:Math.max(0,(lightboxImage.offsetWidth * zoom - lightboxPhotoStage.clientWidth) / 2),
+      y:Math.max(0,(lightboxImage.offsetHeight * zoom - lightboxPhotoStage.clientHeight) / 2)
+    };
   }
-  lightbox.addEventListener("pointermove", event => {
-    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      resetLightboxPointer();
+  function setLightboxPan(x, y) {
+    const limits = getLightboxPanLimits();
+    lightboxPan.x = Math.max(-limits.x,Math.min(limits.x,x));
+    lightboxPan.y = Math.max(-limits.y,Math.min(limits.y,y));
+    lightboxImage.style.setProperty("--pan-x",`${lightboxPan.x.toFixed(2)}px`);
+    lightboxImage.style.setProperty("--pan-y",`${lightboxPan.y.toFixed(2)}px`);
+  }
+  function resetLightboxPointer() {
+    const pointerId = lightboxPan.pointerId;
+    lightboxPan.pointerId = null;
+    lightboxPhotoStage.classList.remove("is-inspecting");
+    lightboxPhotoStage.classList.remove("is-dragging");
+    setLightboxPan(0,0);
+    if (pointerId !== null && lightboxPhotoStage.hasPointerCapture(pointerId)) {
+      lightboxPhotoStage.releasePointerCapture(pointerId);
+    }
+  }
+  lightboxPhotoStage.addEventListener("pointermove", event => {
+    if (lightboxPan.pointerId === event.pointerId) {
+      setLightboxPan(
+        lightboxPan.startPanX + event.clientX - lightboxPan.startX,
+        lightboxPan.startPanY + event.clientY - lightboxPan.startY
+      );
       return;
     }
-    const bounds = lightbox.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    lightboxImage.style.setProperty("--pointer-x", `${(x * 12).toFixed(2)}px`);
-    lightboxImage.style.setProperty("--pointer-y", `${(y * 12).toFixed(2)}px`);
+    if (event.pointerType === "mouse") {
+      lightboxPhotoStage.classList.add("is-inspecting");
+      const limits = getLightboxPanLimits();
+      const bounds = lightboxPhotoStage.getBoundingClientRect();
+      const x = Math.max(0,Math.min(1,(event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0,Math.min(1,(event.clientY - bounds.top) / bounds.height));
+      setLightboxPan((0.5 - x) * 2 * limits.x,(0.5 - y) * 2 * limits.y);
+    }
   });
-  lightbox.addEventListener("pointerleave", resetLightboxPointer);
+  lightboxPhotoStage.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    lightboxPhotoStage.classList.add("is-inspecting");
+    setLightboxPan(lightboxPan.x,lightboxPan.y);
+    lightboxPan.pointerId = event.pointerId;
+    lightboxPan.startX = event.clientX;
+    lightboxPan.startY = event.clientY;
+    lightboxPan.startPanX = lightboxPan.x;
+    lightboxPan.startPanY = lightboxPan.y;
+    lightboxPhotoStage.classList.add("is-dragging");
+    lightboxPhotoStage.setPointerCapture(event.pointerId);
+  });
+  function finishLightboxPan(event) {
+    if (lightboxPan.pointerId !== event.pointerId) return;
+    const pointerId = lightboxPan.pointerId;
+    lightboxPan.pointerId = null;
+    lightboxPhotoStage.classList.remove("is-dragging");
+    if (lightboxPhotoStage.hasPointerCapture(pointerId)) {
+      lightboxPhotoStage.releasePointerCapture(pointerId);
+    }
+  }
+  lightboxPhotoStage.addEventListener("pointerup", finishLightboxPan);
+  lightboxPhotoStage.addEventListener("pointercancel", finishLightboxPan);
+  lightboxPhotoStage.addEventListener("lostpointercapture", finishLightboxPan);
+  lightboxPhotoStage.addEventListener("pointerleave", event => {
+    if (lightboxPan.pointerId === null && event.pointerType === "mouse") {
+      lightboxPhotoStage.classList.remove("is-inspecting");
+      setLightboxPan(0,0);
+    }
+  });
   lightbox.addEventListener("close", resetLightboxPointer);
+  window.addEventListener("resize", resetLightboxPointer);
   function showLightbox(src, captionKey, product = null) {
     resetLightboxPointer();
+    lightbox.classList.toggle("is-product",Boolean(product));
     const productStage = $("#lightbox-product-stage");
     const photoStage = $("#lightbox-photo-stage");
     const previousVideo = $(".vehicle-video", productStage);
@@ -575,16 +597,11 @@
 
   const heroVideo = $("#heroBgVideo");
   const MAX_SECONDS = 5.0;
-  const LOOP_RESET_SECONDS = MAX_SECONDS - 0.05;
+  const HERO_LOOP_RESET_SECONDS = MAX_SECONDS - 0.05;
   let heroVideoFrame = 0;
+  ensureVideoLoop(heroVideo, "Hero background");
   function enforceHeroVideoLimit() {
-    if (heroVideo.currentTime >= LOOP_RESET_SECONDS || heroVideo.currentTime < 0) {
-      heroVideo.pause();
-      heroVideo.currentTime = 0;
-      if (!reducedMotion) {
-        heroVideo.play().catch(error => console.warn("Hero background video could not resume playback.", error));
-      }
-    }
+    if (heroVideo.currentTime >= HERO_LOOP_RESET_SECONDS) heroVideo.currentTime = 0;
   }
   function checkHeroVideoFrame() {
     heroVideoFrame = 0;
@@ -603,17 +620,11 @@
   }
   heroVideo.addEventListener("timeupdate", enforceHeroVideoLimit);
   heroVideo.addEventListener("seeking", () => {
-    if (heroVideo.currentTime > MAX_SECONDS) heroVideo.currentTime = 0;
+    if (heroVideo.currentTime >= MAX_SECONDS) heroVideo.currentTime = 0;
   });
   heroVideo.addEventListener("play", startHeroVideoGuard);
   heroVideo.addEventListener("playing", startHeroVideoGuard);
   heroVideo.addEventListener("pause", stopHeroVideoGuard);
-  heroVideo.addEventListener("ended", () => {
-    heroVideo.currentTime = 0;
-    if (!reducedMotion) {
-      heroVideo.play().catch(error => console.warn("Hero background video could not restart playback.", error));
-    }
-  });
   const handleMotionPreferenceChange = event => {
     reducedMotion = event.matches;
     if (reducedMotion) {
@@ -655,7 +666,18 @@
       menuButton.setAttribute("aria-label", t("openNav"));
     }
   });
+  let offlineNoticeTimer = 0;
   document.addEventListener("click", event => {
+    const outboundLink = event.target.closest('a[href^="https://"]');
+    if (outboundLink && !navigator.onLine) {
+      event.preventDefault();
+      const notice = $("#offline-notice");
+      notice.textContent = t("offlineAction");
+      notice.hidden = false;
+      window.clearTimeout(offlineNoticeTimer);
+      offlineNoticeTimer = window.setTimeout(() => { notice.hidden = true; }, 6000);
+      return;
+    }
     const productButton = event.target.closest("[data-product-car]");
     if (productButton) {
       const product = CARS.find(car => car.name === productButton.dataset.productCar);
@@ -684,6 +706,7 @@
     productStage.replaceChildren();
     productStage.hidden = true;
     productStage.classList.remove("video-ready");
+    lightbox.classList.remove("is-product");
     $("#lightbox-photo-stage").hidden = false;
   });
   lightbox.addEventListener("click", event => {

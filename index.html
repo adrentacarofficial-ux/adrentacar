@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#183c32">
   <meta name="description" content="M/S A.D. Rent a Car — vehicle rentals in Salehpur, Sukkur.">
   <title>M/S A.D. Rent a Car | Salehpur Sukkur</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -24,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="M/S A.D. Rent a Car home">
-        <span class="brand-logo"><img src="assets/toyota-logo.png" data-lightbox data-alt-key="toyotaLogo" alt="Toyota logo"></span>
+        <span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="Toyota logo"></span>
         <span class="brand-name">M/S A.D. Rent a Car<small data-i18n="brandTag">Your road, your way</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" aria-label-key="openNav"><span></span><span></span></button>
@@ -51,8 +48,8 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-background" aria-hidden="true">
-        <img class="hero-background-fallback" src="assets/fleet-lineup.png" alt="">
-        <video id="heroBgVideo" autoplay muted loop playsinline preload="metadata" width="100%" height="100%" poster="assets/fleet-lineup.png">
+        <img class="hero-background-fallback" src="assets/fleet-lineup.webp" alt="">
+        <video id="heroBgVideo" autoplay muted loop playsinline preload="metadata" width="100%" height="100%" poster="assets/fleet-lineup.webp">
           <source src="assets/hero-bg.mp4" type="video/mp4">
         </video>
       </div>
@@ -90,11 +87,10 @@
     <section class="section about-section" id="about">
       <div class="container about-layout">
         <div class="about-media">
-          <button class="about-stage natural-image-frame image-inspect reveal" type="button" data-image="assets/revo-2026-desert-side.png" data-caption-key="aboutPhoto" aria-label="Inspect Hilux Revo desert photo" aria-label-key="aboutPhoto">
-            <img class="external-image" src="assets/revo-2026-desert-side.png" data-alt-key="aboutPhoto" alt="Toyota Hilux Revo on a sandy track" loading="lazy">
+          <button class="about-stage natural-image-frame image-inspect reveal" type="button" data-image="assets/revo-side-front.webp" data-caption-key="aboutPhoto" aria-label="Inspect Hilux Revo desert photo" aria-label-key="aboutPhoto">
+            <img src="assets/revo-side-front.webp" data-alt-key="aboutPhoto" alt="Toyota Hilux Revo side view in the desert" loading="lazy">
             <span class="image-hint" data-i18n="inspectImage">Tap to inspect image</span>
           </button>
-          <span class="road-track about-road" aria-hidden="true"></span>
         </div>
         <div class="about-copy reveal"><span class="eyebrow-text" data-i18n="aboutEyebrow">Local roots, thoughtful service</span><h2 data-i18n="aboutHeading">We make the road feel closer.</h2>
           <p data-i18n="aboutText1">M/S A.D. Rent a Car makes getting around simple. We listen to your plans, help you choose a suitable vehicle, and make the arrangements clear from the start.</p>
@@ -148,8 +144,88 @@
     </section>
   </main>
   <footer class="site-footer">
+    <div class="footer-desert-overlay" aria-hidden="true">
+      <div class="footer-desert-scene">
+        <div class="sun"></div>
+        <div class="layer layer-far">
+          <div class="anim-dune-far scroller">
+            <svg viewBox="0 0 800 160" preserveAspectRatio="none">
+              <path d="M0,96 C140,46 270,50 420,88 C560,122 680,54 800,78 L800,160 L0,160 Z" fill="var(--dune-far)"/>
+              <path d="M0,118 C180,84 320,122 500,88 C650,62 730,98 800,108 L800,160 L0,160 Z" fill="var(--dune-mid)"/>
+            </svg>
+            <svg viewBox="0 0 800 160" preserveAspectRatio="none">
+              <path d="M0,96 C140,46 270,50 420,88 C560,122 680,54 800,78 L800,160 L0,160 Z" fill="var(--dune-far)"/>
+              <path d="M0,118 C180,84 320,122 500,88 C650,62 730,98 800,108 L800,160 L0,160 Z" fill="var(--dune-mid)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="layer layer-near">
+          <div class="anim-dune-near scroller">
+            <svg viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0,56 C160,24 310,72 480,42 C630,16 720,54 800,46 L800,100 L0,100 Z" fill="var(--dune-near)"/></svg>
+            <svg viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0,56 C160,24 310,72 480,42 C630,16 720,54 800,46 L800,100 L0,100 Z" fill="var(--dune-near)"/></svg>
+          </div>
+        </div>
+        <div class="layer layer-floor">
+          <div class="anim-desert-ground scroller">
+            <svg viewBox="0 0 800 64" preserveAspectRatio="none">
+              <path d="M24,14 Q76,10 128,14" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+              <path d="M210,24 Q275,20 340,24" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              <path d="M455,15 Q518,11 580,15" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+              <path d="M645,26 Q710,22 772,26" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              <path d="M95,44 Q165,40 235,44" fill="none" stroke="var(--sand-ripple)" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <path d="M365,46 Q440,42 515,46" fill="none" stroke="var(--sand-ripple)" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <g fill="none" stroke="var(--scrub-color)" stroke-width="2.2" stroke-linecap="round">
+                <path d="M168,20 L162,10 M168,20 L168,8 M168,20 L175,11"/>
+                <path d="M402,22 L395,12 M402,22 L402,10 M402,22 L409,13"/>
+                <path d="M612,18 L606,9 M612,18 L612,7 M612,18 L618,10"/>
+                <path d="M742,42 L735,31 M742,42 L742,29 M742,42 L750,32"/>
+              </g>
+            </svg>
+            <svg viewBox="0 0 800 64" preserveAspectRatio="none">
+              <path d="M24,14 Q76,10 128,14" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+              <path d="M210,24 Q275,20 340,24" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              <path d="M455,15 Q518,11 580,15" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+              <path d="M645,26 Q710,22 772,26" fill="none" stroke="var(--sand-ripple)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              <path d="M95,44 Q165,40 235,44" fill="none" stroke="var(--sand-ripple)" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <path d="M365,46 Q440,42 515,46" fill="none" stroke="var(--sand-ripple)" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <g fill="none" stroke="var(--scrub-color)" stroke-width="2.2" stroke-linecap="round">
+                <path d="M168,20 L162,10 M168,20 L168,8 M168,20 L175,11"/>
+                <path d="M402,22 L395,12 M402,22 L402,10 M402,22 L409,13"/>
+                <path d="M612,18 L606,9 M612,18 L612,7 M612,18 L618,10"/>
+                <path d="M742,42 L735,31 M742,42 L742,29 M742,42 L750,32"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="truck-lane">
+          <div class="truck-rig">
+            <div class="ground-shadow"></div>
+            <div class="anim-truck">
+              <div class="dust-wrap">
+                <span class="dust d1" style="left:-4px;bottom:2px;width:34px;height:34px"></span>
+                <span class="dust d2" style="left:6px;bottom:0;width:26px;height:26px"></span>
+                <span class="dust d3" style="left:-14px;bottom:6px;width:42px;height:42px"></span>
+                <span class="dust d4" style="left:2px;bottom:10px;width:30px;height:30px"></span>
+                <span class="dust d5" style="left:-8px;bottom:0;width:22px;height:22px"></span>
+              </div>
+              <div class="truck-photo">
+                <img src="assets/footer-hilux-desert.webp" alt="White Toyota Hilux pickup truck driving across desert">
+                <span class="anim-wheel-img" style="left:13.765%;top:65.132%;width:9.789%">
+                  <img src="assets/footer-hilux-wheel-front.webp" alt="">
+                  <img src="assets/footer-hilux-wheel-front-blur.webp" alt="">
+                </span>
+                <span class="anim-wheel-img rear-wheel" style="left:74.577%;top:65.775%;width:10.890%">
+                  <img src="assets/footer-hilux-wheel-rear.webp" alt="">
+                  <img src="assets/footer-hilux-wheel-rear-blur.webp" alt="">
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="container"><div class="footer-grid">
-      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-logo"><img src="assets/toyota-logo.png" data-lightbox data-alt-key="toyotaLogo" alt="Toyota logo"></span><span class="brand-name">M/S A.D. Rent a Car<small data-i18n="brandTag">Your road, your way</small></span></a><p data-i18n="footerIntro">Thoughtful local service and capable vehicles for the road ahead.</p></div>
+      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="Toyota logo"></span><span class="brand-name">M/S A.D. Rent a Car<small data-i18n="brandTag">Your road, your way</small></span></a><p data-i18n="footerIntro">Thoughtful local service and capable vehicles for the road ahead.</p></div>
       <div><h3 data-i18n="explore">Explore</h3><a href="#fleet" data-i18n="navFleet">Our fleet</a><a href="#services" data-i18n="navServices">Services</a><a href="#booking" data-i18n="navBooking">Booking</a><a href="#gallery" data-i18n="navGallery">Gallery</a></div>
       <div><h3 data-i18n="navContact">Contact</h3><a href="tel:03040537000">03040-537000</a><a href="tel:03023170000">03023-170000</a><a href="mailto:engineermumtaz773@gmail.com">engineermumtaz773@gmail.com</a></div>
       <div><h3 data-i18n="planJourney">Plan a journey</h3><p data-i18n="footerPlan">Find a vehicle for your dates.</p><a class="button button-gold" href="#booking" data-i18n="startBooking">Start booking ↗</a></div>
@@ -166,6 +242,7 @@
     <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input" data-i18n="chatPlaceholder">Ask about vehicles or bookings</label><input id="chat-input" autocomplete="off" data-i18n-placeholder="chatPlaceholder" placeholder="Ask about vehicles or bookings"><button type="submit" aria-label="Send message">↑</button></form>
     <a class="assistant-booking-link" href="#booking" data-i18n="startBooking">Start booking ↗</a>
   </aside>
-  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image" aria-label-key="closeImage">×</button><figure><div class="lightbox-product-stage vehicle-stage" id="lightbox-product-stage" hidden></div><div class="lightbox-photo-stage" id="lightbox-photo-stage"><img id="lightbox-image" src="assets/toyota-logo.png" data-alt-key="toyotaLogo" alt="Toyota logo"></div><figcaption id="lightbox-caption"></figcaption></figure></dialog>
+  <div class="offline-notice" id="offline-notice" role="status" aria-live="polite" hidden></div>
+  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image" aria-label-key="closeImage">×</button><figure><div class="lightbox-product-stage vehicle-stage" id="lightbox-product-stage" hidden></div><div class="lightbox-photo-stage" id="lightbox-photo-stage"><img id="lightbox-image" src="assets/toyota-logo.webp" data-alt-key="toyotaLogo" alt="Toyota logo"></div><figcaption id="lightbox-caption"></figcaption></figure></dialog>
 </body>
 </html>
