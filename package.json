@@ -1,0 +1,9 @@
+{
+  "name": "ad-rent-a-car-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official website and Vercel serverless API routes for AD Rent a Car (Sukkur, Pakistan)",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
