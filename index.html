@@ -3,146 +3,505 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183c32">
-  <meta name="description" content="M/S A.D. Rent a Car — vehicle rentals in Salehpur, Sukkur.">
-  <title>M/S A.D. Rent a Car | Salehpur Sukkur</title>
+  <meta name="theme-color" content="#202a26">
+  <title>AD Rent a Car | Monthly, Contract, Daily &amp; Tour Car Rental in Sukkur &amp; Pakistan</title>
+  <meta name="description" content="AD Rent a Car in Sukkur, Pakistan — Open 24 hours. Monthly car rentals, corporate contract-based rentals, daily rentals, decorated wedding &amp; baraat cars, Pakistan tour packages (Murree, Naran, Hunza, Lahore, Islamabad), and driver-only services. Call or WhatsApp +92 304 0537000.">
+  <meta name="keywords" content="AD Rent a Car, rent a car Sukkur, car rental Sukkur, monthly car rental Sukkur, contract car rental Pakistan, daily car rental Sukkur, wedding baraat cars Sukkur, Murree Naran Hunza tour packages, driver only service Sukkur, Toyota Hilux Revo rental, Toyota Hilux Vigo rental, 4x4 rent a car Pakistan">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="AD Rent a Car">
+  <link rel="canonical" href="https://adrentacar.vercel.app/">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AD Rent a Car">
+  <meta property="og:title" content="AD Rent a Car | Monthly, Contract, Daily &amp; Tour Car Rental in Sukkur &amp; Pakistan">
+  <meta property="og:description" content="24/7 car rental in Sukkur &amp; across Pakistan. Monthly plans, corporate contracts, daily rentals, wedding &amp; baraat cars, northern tour packages, and professional drivers. Call +92 304 0537000.">
+  <meta property="og:url" content="https://adrentacar.vercel.app/">
+  <meta property="og:image" content="https://adrentacar.vercel.app/assets/fleet-lineup.webp">
+  <meta property="og:image:alt" content="AD Rent a Car Toyota Hilux 4x4 fleet lineup in Sukkur, Pakistan">
+  <meta property="og:locale" content="en_PK">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AD Rent a Car | Monthly, Contract, Daily &amp; Tour Car Rental in Sukkur &amp; Pakistan">
+  <meta name="twitter:description" content="Open 24/7 at Plot#11 Township sukkur 5, Sukkur. Monthly, contract-based, daily, wedding &amp; baraat cars, Pakistan tour packages &amp; driver-only service.">
+  <meta name="twitter:image" content="https://adrentacar.vercel.app/assets/fleet-lineup.webp">
+  <meta name="twitter:image:alt" content="AD Rent a Car Toyota Hilux 4x4 fleet lineup">
+
+  <!-- JSON-LD Structured Data (AutoRental) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "AD Rent a Car",
+    "url": "https://adrentacar.vercel.app/",
+    "image": "https://adrentacar.vercel.app/assets/fleet-lineup.webp",
+    "logo": "https://adrentacar.vercel.app/assets/toyota-logo.webp",
+    "telephone": "+92-304-0537000",
+    "email": "adrentacar.official@gmail.com",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Plot#11 Township sukkur 5",
+      "addressLocality": "Sukkur",
+      "addressRegion": "Sindh",
+      "postalCode": "65200",
+      "addressCountry": "PK"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    ],
+    "areaServed": [
+      { "@type": "City", "name": "Sukkur" },
+      { "@type": "City", "name": "Rohri" },
+      { "@type": "City", "name": "Saleh Pat" },
+      { "@type": "City", "name": "Karachi" },
+      { "@type": "City", "name": "Lahore" },
+      { "@type": "City", "name": "Islamabad" },
+      { "@type": "Place", "name": "Murree" },
+      { "@type": "Place", "name": "Naran" },
+      { "@type": "Place", "name": "Hunza" },
+      { "@type": "Country", "name": "Pakistan" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "AD Rent a Car Rental Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Monthly rental",
+            "description": "A fixed monthly rate, a dependable vehicle and a plan arranged around your dates."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Contract-based rental",
+            "description": "Long-term contracts for offices, teams and businesses, with agreed rates and regular vehicles."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Daily rental",
+            "description": "A vehicle for a day out, a few appointments or a weekend drive."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Wedding & baraat cars",
+            "description": "Decorated cars for the bride and groom, plus vehicles for the baraat and family."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Tour packages",
+            "description": "Murree, Naran, Hunza, Lahore, Islamabad and more, with vehicle and driver arranged."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Driver-only service",
+            "description": "Your own car, our professional driver, on a daily or monthly basis."
+          }
+        }
+      ]
+    }
+  }
+  </script>
+
+  <script>document.documentElement.classList.add("js-ready");</script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body data-theme="desert">
   <div class="topline">
     <div class="container topline-inner">
-      <span data-i18n="topline">Premium car rental · Salehpur, Sukkur</span>
-      <span class="topline-contact"><span data-i18n="callWhatsApp">Call / WhatsApp</span>:
-        <a href="tel:03040537000">03040-537000</a> · <a href="tel:03023170000">03023-170000</a>
+      <span data-i18n="topline">Plot#11 Township sukkur 5, Sukkur · Open 24 hours (Mon – Sun)</span>
+      <span class="topline-contact">
+        <span data-i18n="callWhatsApp">Call / WhatsApp</span>:
+        <a href="tel:+923040537000">+92 304 0537000</a> ·
+        <a href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer">WhatsApp</a> ·
+        <a href="mailto:adrentacar.official@gmail.com">adrentacar.official@gmail.com</a>
       </span>
     </div>
   </div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="M/S A.D. Rent a Car home">
-        <span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="Toyota logo"></span>
-        <span class="brand-name">M/S A.D. Rent a Car<small data-i18n="brandTag">Your road, your way</small></span>
+      <a class="brand" href="#home" aria-label="AD Rent a Car home">
+        <span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem"></span>
+        <span class="brand-name">AD Rent a Car<small data-i18n="brandTag">Your road, your way</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" aria-label-key="openNav"><span></span><span></span></button>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home" data-i18n="navHome">Home</a><a href="#fleet" data-i18n="navFleet">Fleet</a>
-        <a href="#about" data-i18n="navAbout">About</a><a href="#services" data-i18n="navServices">Services</a>
-        <a href="#booking" data-i18n="navBooking">Booking</a><a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#fleet" data-i18n="navFleet">Fleet</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#booking" data-i18n="navBooking">Booking</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="header-tools">
         <label class="sr-only" for="language-select" data-i18n="languageLabel">Language</label>
         <select id="language-select" class="select-control" aria-label="Choose language" aria-label-key="languageLabel">
+          <option value="en" data-i18n="langEnglish">English</option>
           <option value="roman" data-i18n="langRoman">Roman Urdu</option>
           <option value="sd" data-i18n="langSindhi">Sindhi</option>
-          <option value="en" data-i18n="langEnglish">English</option>
           <option value="ur" data-i18n="langUrdu">Urdu</option>
         </select>
         <label class="sr-only" for="theme-select" data-i18n="themeLabel">Color theme</label>
         <select id="theme-select" class="select-control theme-control" aria-label="Choose color theme" aria-label-key="themeLabel"></select>
-        <a class="button button-small header-book" href="#booking" data-i18n="bookVehicle">Book a vehicle ↗</a>
+        <a class="button button-small header-book" href="#contact" data-i18n="bookVehicle">Book a vehicle <span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
+
   <main>
     <section class="hero" id="home">
       <div class="hero-background" aria-hidden="true">
-        <img class="hero-background-fallback" src="assets/fleet-lineup.webp" alt="">
+        <img class="hero-background-fallback" src="assets/fleet-lineup.webp" alt="AD Rent a Car Toyota Hilux 4x4 fleet lineup in Sukkur">
         <video id="heroBgVideo" autoplay muted loop playsinline preload="metadata" width="100%" height="100%" poster="assets/fleet-lineup.webp">
           <source src="assets/hero-bg.mp4" type="video/mp4">
         </video>
       </div>
       <div class="container hero-layout">
-        <div class="hero-copy reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">Salehpur, Sukkur · Ready for the road</span></div>
-          <h1 data-i18n="heroTitle">The right ride.<br>For every road.</h1>
-          <p data-i18n="heroText">From city plans to open desert tracks, find a capable vehicle and friendly local help for the journey ahead.</p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="#fleet" data-i18n="exploreFleet">Explore the fleet <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="#services" data-i18n="ourServices">Discover our services</a>
+        <div class="hero-copy">
+          <div class="eyebrow hero-stagger hero-stagger-1"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">Sukkur, Pakistan · Open 24 hours</span></div>
+          <h1 class="hero-stagger hero-stagger-2" data-i18n="heroTitle">The right ride.<br>For every road.</h1>
+          <p class="hero-stagger hero-stagger-3" data-i18n="heroText">From city plans and corporate contracts to northern Pakistan tours, find a dependable vehicle and 24/7 local support from AD Rent a Car.</p>
+          <div class="hero-actions hero-stagger hero-stagger-4">
+            <a class="button button-gold" href="#services" data-i18n="ourServices">Discover our services <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#fleet" data-i18n="exploreFleet">Explore the fleet</a>
           </div>
-          <div class="hero-points"><span data-i18n="pointDaily">Daily & monthly rentals</span><span data-i18n="pointDriver">Self-drive or with driver</span><span data-i18n="pointSupport">Local support</span></div>
+          <div class="hero-points hero-stagger hero-stagger-5">
+            <span data-i18n="pointDaily">Monthly, contract &amp; daily rentals</span>
+            <span data-i18n="pointDriver">Weddings, tours &amp; driver-only</span>
+            <span data-i18n="pointSupport">Open 24 hours · +92 304 0537000</span>
+          </div>
         </div>
       </div>
       <div class="hero-orbit" aria-hidden="true"></div>
     </section>
+
     <div class="quick-wrap container">
-      <form class="quick-booking" id="quick-booking">
-        <div class="quick-title"><span class="quick-icon" aria-hidden="true">↗</span><div><strong data-i18n="quickTitle">Plan your next trip</strong><small data-i18n="quickSub">A few details to get started</small></div></div>
-        <div class="field"><label for="quick-pickup" data-i18n="pickupLocation">Pick-up location</label><input id="quick-pickup" name="pickup" data-i18n-placeholder="pickupPlaceholder" placeholder="Salehpur, Sukkur" value="Salehpur, Sukkur"></div>
+      <form class="quick-booking reveal" id="quick-booking">
+        <div class="quick-title">
+          <span class="quick-icon" aria-hidden="true">↗</span>
+          <div><strong data-i18n="quickTitle">Plan your next trip</strong><small data-i18n="quickSub">A few details to get started</small></div>
+        </div>
+        <div class="field">
+          <label for="quick-pickup" data-i18n="pickupLocation">Pick-up location</label>
+          <input id="quick-pickup" name="pickup" data-i18n-placeholder="pickupPlaceholder" placeholder="Plot#11 Township sukkur 5, Sukkur" value="Plot#11 Township sukkur 5, Sukkur">
+        </div>
         <div class="field"><label for="quick-start" data-i18n="startDate">Pick-up date</label><input id="quick-start" name="start" type="date" required></div>
         <div class="field"><label for="quick-end" data-i18n="endDate">Return date</label><input id="quick-end" name="end" type="date" required></div>
         <div class="field"><label for="quick-car" data-i18n="vehicle">Vehicle</label><select id="quick-car" name="car"></select></div>
         <button class="button quick-submit" type="submit" data-i18n="planBooking">Plan a booking →</button>
       </form>
     </div>
+
     <section class="section fleet-section" id="fleet">
       <div class="container">
-        <div class="section-heading reveal"><div><span class="eyebrow-text" data-i18n="fleetEyebrow">Made for your kind of miles</span><h2 data-i18n="fleetHeading">A great ride for every road.</h2></div><p data-i18n="fleetIntro">Choose a vehicle, share your dates, and our local team will help arrange a suitable daily or monthly rental.</p></div>
+        <div class="section-heading reveal">
+          <div><span class="eyebrow-text" data-i18n="fleetEyebrow">Made for your kind of miles</span><h2 data-i18n="fleetHeading">A great ride for every road.</h2></div>
+          <p data-i18n="fleetIntro">Choose a vehicle, share your dates, and our Sukkur team will arrange a suitable monthly, contract, or daily rental.</p>
+        </div>
         <div class="fleet-grid" id="fleet-grid"></div>
-        <div class="fleet-note reveal"><span class="note-mark">✦</span><p><strong data-i18n="ratesTitle">Clear plans, confirmed by our team.</strong><span data-i18n="ratesText">Rates depend on your dates and route. Call or message us for current availability and pricing.</span></p><a href="#contact" data-i18n="askRates">Ask about rates ↗</a></div>
+        <div class="fleet-note reveal">
+          <span class="note-mark">✦</span>
+          <p><strong data-i18n="ratesTitle">Clear plans, confirmed by our team.</strong><span data-i18n="ratesText">Rates depend on your dates, package, and route. Call or WhatsApp +92 304 0537000 for current availability and pricing.</span></p>
+          <a href="#contact" data-i18n="askRates">Ask about rates <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
+
     <section class="section about-section" id="about">
       <div class="container about-layout">
         <div class="about-media">
           <button class="about-stage natural-image-frame image-inspect reveal" type="button" data-image="assets/revo-side-front.webp" data-caption-key="aboutPhoto" aria-label="Inspect Hilux Revo desert photo" aria-label-key="aboutPhoto">
-            <img src="assets/revo-side-front.webp" data-alt-key="aboutPhoto" alt="Toyota Hilux Revo side view in the desert" loading="lazy">
+            <img src="assets/revo-side-front.webp" data-alt-key="aboutPhoto" alt="Toyota Hilux Revo side view in the desert for AD Rent a Car Sukkur" loading="lazy">
             <span class="image-hint" data-i18n="inspectImage">Tap to inspect image</span>
           </button>
         </div>
-        <div class="about-copy reveal"><span class="eyebrow-text" data-i18n="aboutEyebrow">Local roots, thoughtful service</span><h2 data-i18n="aboutHeading">We make the road feel closer.</h2>
-          <p data-i18n="aboutText1">M/S A.D. Rent a Car makes getting around simple. We listen to your plans, help you choose a suitable vehicle, and make the arrangements clear from the start.</p>
-          <p data-i18n="aboutText2">Planning a family visit, a work trip or a weekend off-road? Our Salehpur team is a call away.</p>
-          <div class="stats-row"><div><strong data-i18n="statLocal">Local</strong><small data-i18n="statLocation">Salehpur, Sukkur</small></div><div><strong data-i18n="statPersonal">Personal</strong><small data-i18n="statSupport">Friendly support</small></div><div><strong data-i18n="statFlexible">Flexible</strong><small data-i18n="statPlans">Daily or monthly</small></div></div>
-          <div class="about-features"><div><span>✦</span><div><strong data-i18n="featureReady">Road-ready vehicles</strong><small data-i18n="featureReadyText">A capable match for your trip.</small></div></div><div><span>✓</span><div><strong data-i18n="featureClear">Clear arrangements</strong><small data-i18n="featureClearText">Talk through your plan with us.</small></div></div></div>
+        <div class="about-copy reveal">
+          <span class="eyebrow-text" data-i18n="aboutEyebrow">Local roots, nationwide reach</span>
+          <h2 data-i18n="aboutHeading">We make the road feel closer.</h2>
+          <p data-i18n="aboutText1">AD Rent a Car makes getting around simple across Sukkur and all of Pakistan. We listen to your plans, help you choose a suitable vehicle, and keep arrangements clear from the start.</p>
+          <p data-i18n="aboutText2">Planning a monthly lease, corporate office contract, wedding baraat, or northern Pakistan tour? Our team at Plot#11 Township sukkur 5, Sukkur is available 24/7.</p>
+          <div class="stats-row">
+            <div><strong data-i18n="statLocal">24/7</strong><small data-i18n="statLocation">Sukkur, 65200, Pakistan</small></div>
+            <div><strong data-i18n="statPersonal">Personal</strong><small data-i18n="statSupport">Direct team support</small></div>
+            <div><strong data-i18n="statFlexible">Flexible</strong><small data-i18n="statPlans">Monthly, contract &amp; daily</small></div>
+          </div>
+          <div class="about-features">
+            <div><span>✦</span><div><strong data-i18n="featureReady">Road-ready vehicles</strong><small data-i18n="featureReadyText">A capable match for every trip.</small></div></div>
+            <div><span>✓</span><div><strong data-i18n="featureClear">Clear arrangements</strong><small data-i18n="featureClearText">Book smoothly via WhatsApp or Gmail.</small></div></div>
+          </div>
         </div>
       </div>
     </section>
+
     <section class="section services-section" id="services">
       <div class="container">
-        <div class="section-heading reveal"><div><span class="eyebrow-text" data-i18n="servicesEyebrow">Travel, your way</span><h2 data-i18n="servicesHeading">Choose the support you need.</h2></div><p data-i18n="servicesIntro">Flexible vehicle rental for everyday journeys, business travel and longer plans.</p></div>
-        <div class="services-grid" id="services-grid"></div>
-      </div>
-    </section>
-    <section class="section booking-section" id="booking">
-      <div class="container">
-        <div class="section-heading reveal"><div><span class="eyebrow-text" data-i18n="bookingEyebrow">Five simple steps</span><h2 data-i18n="bookingHeading">Let’s plan your ride.</h2></div><p data-i18n="bookingIntro">Share a few details. Our team will confirm availability and the best rate. No payment is taken on this website.</p></div>
-        <div class="booking-layout">
-          <form class="booking-panel" id="booking-form" novalidate><div class="steps" id="steps"></div><div class="step-content" id="step-content"></div><div class="notice" id="booking-notice" role="status" aria-live="polite"></div><div class="booking-nav"><button class="button button-muted" type="button" id="back" data-i18n="back">← Back</button><button class="button" type="button" id="next" data-i18n="continue">Continue →</button></div></form>
-          <aside class="journey-card"><span class="eyebrow-text" data-i18n="journeySummary">Your journey</span><div class="summary-media"><div class="summary-stage vehicle-stage" id="summary-stage" aria-label="Selected vehicle preview"></div></div><strong id="summary-car" data-i18n="chooseVehicle">Choose a vehicle</strong><div class="summary-line"><span data-i18n="pickupShort">Pick-up</span><b id="summary-pickup" data-i18n="notSet">Not set</b></div><div class="summary-line"><span data-i18n="dates">Dates</span><b id="summary-dates" data-i18n="notSet">Not set</b></div><div class="summary-line"><span data-i18n="rentalPeriod">Rental period</span><b id="summary-days">—</b></div><div class="summary-line"><span data-i18n="rate">Rate</span><b>03023-170000</b></div><p class="summary-foot" data-i18n="bookingConfirmed">Booking requests are confirmed by our team.</p></aside>
+        <div class="section-heading reveal">
+          <div><span class="eyebrow-text" data-i18n="servicesEyebrow">Travel, your way</span><h2 data-i18n="servicesHeading">Choose the support you need.</h2></div>
+          <p data-i18n="servicesIntro">Flexible vehicle rental for monthly plans, corporate contracts, daily trips, weddings, tours, and professional drivers.</p>
+        </div>
+        <div class="services-wrapper" id="services-grid">
+          <div class="services-featured-grid">
+            <article class="service-featured-card is-rust reveal">
+              <div class="service-featured-top">
+                <span class="service-badge">★ Most requested</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+                </span>
+              </div>
+              <h3>Monthly rental</h3>
+              <p>A fixed monthly rate, a dependable vehicle and a plan arranged around your dates.</p>
+              <div class="service-tags">
+                <span>Fixed monthly rate</span>
+                <span>Dependable vehicle</span>
+                <span>Flexible dates</span>
+              </div>
+              <a class="service-cta-pill" href="#contact" data-select-service="Monthly rental">Ask for monthly rates <span class="btn-arrow" aria-hidden="true">↗</span></a>
+              <svg class="service-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            </article>
+
+            <article class="service-featured-card is-light reveal">
+              <div class="service-featured-top">
+                <span class="service-badge">♛ Best option</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/><circle cx="15.5" cy="17.5" r="2"/></svg>
+                </span>
+              </div>
+              <h3>Contract-based rental</h3>
+              <p>Long-term contracts for offices, teams and businesses, with agreed rates and regular vehicles.</p>
+              <div class="service-tags">
+                <span>Agreed rates</span>
+                <span>Regular vehicles</span>
+                <span>Offices &amp; teams</span>
+              </div>
+              <a class="service-cta-pill" href="#contact" data-select-service="Contract-based rental">Discuss a contract <span class="btn-arrow" aria-hidden="true">↗</span></a>
+              <svg class="service-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/><circle cx="15.5" cy="17.5" r="2"/></svg>
+            </article>
+          </div>
+
+          <div class="services-standard-grid">
+            <article class="service-card reveal">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              </span>
+              <h3>Daily rental</h3>
+              <p>A vehicle for a day out, a few appointments or a weekend drive.</p>
+              <a class="service-link" href="#contact" data-select-service="Daily rental">Plan a daily rental <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="14.5" r="4.5"/><circle cx="14.5" cy="14.5" r="4.5"/><path d="M12 5l1.5 2L12 9l-1.5-2z"/></svg>
+              </span>
+              <h3>Wedding &amp; baraat cars</h3>
+              <p>Decorated cars for the bride and groom, plus vehicles for the baraat and family.</p>
+              <a class="service-link" href="#contact" data-select-service="Wedding & baraat cars">Book wedding cars <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-7 4 5 3-4 6 6H3z"/><circle cx="17" cy="7" r="2"/></svg>
+              </span>
+              <h3>Tour packages</h3>
+              <p>Murree, Naran, Hunza, Lahore, Islamabad and more, with vehicle and driver arranged.</p>
+              <a class="service-link" href="#contact" data-select-service="Tour packages">Plan a tour <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="service-card reveal">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M3.5 14l6-2M20.5 14l-6-2"/></svg>
+              </span>
+              <h3>Driver-only service</h3>
+              <p>Your own car, our professional driver, on a daily or monthly basis.</p>
+              <a class="service-link" href="#contact" data-select-service="Driver-only service">Hire a driver <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow-text" data-i18n="bookingEyebrow">Five simple steps</span><h2 data-i18n="bookingHeading">Let’s plan your ride.</h2></div>
+          <p data-i18n="bookingIntro">Share a few details. Our team will confirm availability and the best rate. No payment is taken on this website.</p>
+        </div>
+        <div class="booking-layout">
+          <form class="booking-panel reveal" id="booking-form" novalidate>
+            <div class="steps" id="steps"></div>
+            <div class="step-content" id="step-content"></div>
+            <div class="notice" id="booking-notice" role="status" aria-live="polite"></div>
+            <div class="booking-nav">
+              <button class="button button-muted" type="button" id="back" data-i18n="back">← Back</button>
+              <button class="button" type="button" id="next" data-i18n="continue">Continue →</button>
+            </div>
+          </form>
+          <aside class="journey-card reveal">
+            <span class="eyebrow-text" data-i18n="journeySummary">Your journey</span>
+            <div class="summary-media"><div class="summary-stage vehicle-stage" id="summary-stage" aria-label="Selected vehicle preview"></div></div>
+            <strong id="summary-car" data-i18n="chooseVehicle">Choose a vehicle</strong>
+            <div class="summary-line"><span data-i18n="pickupShort">Pick-up</span><b id="summary-pickup" data-i18n="notSet">Not set</b></div>
+            <div class="summary-line"><span data-i18n="dates">Dates</span><b id="summary-dates" data-i18n="notSet">Not set</b></div>
+            <div class="summary-line"><span data-i18n="rentalPeriod">Rental period</span><b id="summary-days">—</b></div>
+            <div class="summary-line"><span data-i18n="rate">24/7 Desk</span><b><a href="tel:+923040537000">+92 304 0537000</a></b></div>
+            <p class="summary-foot" data-i18n="bookingConfirmed">Booking requests are confirmed by our team.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section class="gallery-section section" id="gallery">
       <div class="container">
-        <div class="section-heading reveal"><div><span class="eyebrow-text" data-i18n="galleryEyebrow">Closer look, full detail</span><h2 data-i18n="galleryHeading">Meet the collection.</h2></div><p data-i18n="galleryIntro">Every image fits inside its frame. Tap any photo to inspect the full-size original.</p></div>
+        <div class="section-heading reveal">
+          <div><span class="eyebrow-text" data-i18n="galleryEyebrow">Closer look, full detail</span><h2 data-i18n="galleryHeading">Meet the collection.</h2></div>
+          <p data-i18n="galleryIntro">Uniform frames across every vehicle. Tap any photo to inspect the full-size original.</p>
+        </div>
         <div id="gallery-groups"></div>
       </div>
     </section>
-    <section class="section callout-section"><div class="container"><div class="callout reveal"><div><span class="eyebrow-text" data-i18n="calloutEyebrow">A little more room to roam</span><h2 data-i18n="calloutHeading">Ask us about monthly packages.</h2><p data-i18n="calloutText">Tell us your route and dates. We’ll help you find a comfortable rental plan.</p></div><a class="button button-gold" href="#contact" data-i18n="talkTeam">Talk to our team ↗</a></div></div></section>
+
+    <section class="section callout-section">
+      <div class="container">
+        <div class="callout reveal">
+          <div>
+            <span class="eyebrow-text" data-i18n="calloutEyebrow">Monthly &amp; corporate packages</span>
+            <h2 data-i18n="calloutHeading">Ask us about monthly packages.</h2>
+            <p data-i18n="calloutText">Tell us your route and dates. We’ll arrange a fixed monthly plan or corporate contract tailored to your schedule.</p>
+          </div>
+          <a class="button button-gold" href="#contact" data-select-service="Monthly rental" data-i18n="talkTeam">Talk to our team <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="section-heading reveal"><div><span class="eyebrow-text" data-i18n="contactEyebrow">We’re easy to reach</span><h2 data-i18n="contactHeading">Let’s talk about your trip.</h2></div><p data-i18n="contactIntro">Call, email or send a note. We’ll help with the details.</p></div>
+        <div class="section-heading reveal">
+          <div><span class="eyebrow-text" data-i18n="contactEyebrow">We’re easy to reach</span><h2 data-i18n="contactHeading">Let’s talk about your trip.</h2></div>
+          <p data-i18n="contactIntro">Book directly via WhatsApp or Gmail, call us 24/7, or visit our Sukkur office.</p>
+        </div>
         <div class="contact-layout">
           <div class="contact-information">
-            <div class="contact-item"><span class="contact-icon">☎</span><p><strong data-i18n="callWhatsApp">Call / WhatsApp</strong><a href="tel:03040537000">03040-537000</a><a href="tel:03023170000">03023-170000</a></p></div>
-            <div class="contact-item"><span class="contact-icon">⌖</span><p><strong data-i18n="office">Office</strong><a href="https://share.google/kKueYUBt3h5QHscK7" target="_blank" rel="noopener" data-i18n="officeMap">Salehpur Sukkur Office · Open map ↗</a></p></div>
-            <div class="contact-item"><span class="contact-icon">✉</span><p><strong data-i18n="email">Email</strong><a href="mailto:engineermumtaz773@gmail.com">engineermumtaz773@gmail.com</a><a href="mailto:allahdino45503303023170000@gmail.com">allahdino45503303023170000@gmail.com</a></p></div>
-            <div class="map-card"><span class="map-pin">⌖</span><strong data-i18n="office">Salehpur Sukkur Office</strong><p data-i18n="mapText">Open the supplied map location.</p><a href="https://share.google/kKueYUBt3h5QHscK7" target="_blank" rel="noopener" data-i18n="viewMap">View map ↗</a></div>
+            <div class="contact-item reveal">
+              <span class="contact-icon" aria-hidden="true">☎</span>
+              <p>
+                <strong data-i18n="callWhatsApp">Call / WhatsApp</strong>
+                <a href="tel:+923040537000">+92 304 0537000</a>
+                <a href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer" data-i18n="chatWhatsAppLink">WhatsApp +92 304 0537000 ↗</a>
+              </p>
+            </div>
+            <div class="contact-item reveal">
+              <span class="contact-icon" aria-hidden="true">✉</span>
+              <p>
+                <strong data-i18n="email">Email</strong>
+                <a href="mailto:adrentacar.official@gmail.com">adrentacar.official@gmail.com</a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adrentacar.official@gmail.com" target="_blank" rel="noopener noreferrer" data-i18n="composeGmailLink">Open in Gmail ↗</a>
+              </p>
+            </div>
+            <div class="contact-item reveal">
+              <span class="contact-icon" aria-hidden="true">⌖</span>
+              <p>
+                <strong data-i18n="office">Office Address</strong>
+                <span class="contact-address">Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan</span>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Plot%2311+Township+sukkur+5%2C+Sukkur%2C+65200%2C+Pakistan" target="_blank" rel="noopener noreferrer" data-i18n="officeMap">Open in Google Maps ↗</a>
+              </p>
+            </div>
+            <div class="contact-item reveal">
+              <span class="contact-icon" aria-hidden="true">◷</span>
+              <p>
+                <strong data-i18n="hoursLabel">Hours</strong>
+                <span class="contact-hours" data-i18n="hoursValue">Open 24 hours (Monday – Sunday)</span>
+              </p>
+            </div>
+            <div class="map-card reveal">
+              <span class="map-pin" aria-hidden="true">⌖</span>
+              <strong>AD Rent a Car — Sukkur</strong>
+              <p>Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan · Open 24 hours (Monday – Sunday)</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Plot%2311+Township+sukkur+5%2C+Sukkur%2C+65200%2C+Pakistan" target="_blank" rel="noopener noreferrer" data-i18n="viewMap">View on Google Maps <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <form class="contact-form" id="contact-form"><span class="eyebrow-text" data-i18n="contactFormEyebrow">Get in touch</span><h3 data-i18n="sendMessage">Send a message</h3><p data-i18n="formWhatsAppNote">This form prepares a message for WhatsApp. It does not send email.</p><div class="notice" id="contact-notice" role="status" aria-live="polite"></div>
-            <div class="field"><label for="contact-name" data-i18n="fullName">Full name</label><input id="contact-name" name="name" required maxlength="120" autocomplete="name" data-i18n-placeholder="yourName" placeholder="Your name"></div>
-            <div class="field"><label for="contact-phone" data-i18n="phone">Phone</label><input id="contact-phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="03040-537000"></div>
-            <div class="field"><label for="contact-email" data-i18n="emailAddress">Email address</label><input id="contact-email" name="email" required type="email" maxlength="200" autocomplete="email" placeholder="you@example.com"></div>
-            <div class="field"><label for="contact-message" data-i18n="yourMessage">Your message</label><textarea id="contact-message" name="message" required maxlength="2000" rows="4" data-i18n-placeholder="messagePlaceholder" placeholder="How can we help?"></textarea></div>
-            <button class="button" type="submit" data-i18n="continueWhatsApp">Continue on WhatsApp ↗</button>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <span class="eyebrow-text" data-i18n="contactFormEyebrow">Instant Booking &amp; Inquiry</span>
+            <h3 data-i18n="sendMessage">Book or send a message</h3>
+            <p data-i18n="formDualNote">Fill in your trip details below, then choose to send directly via WhatsApp or Gmail / Email.</p>
+            <div class="notice" id="contact-notice" role="status" aria-live="polite"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="contact-name" data-i18n="fullName">Full name</label>
+                <input id="contact-name" name="name" required maxlength="120" autocomplete="name" data-i18n-placeholder="yourName" placeholder="Your full name">
+              </div>
+              <div class="field">
+                <label for="contact-phone" data-i18n="phone">Phone / WhatsApp</label>
+                <input id="contact-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+92 304 0537000">
+              </div>
+              <div class="field">
+                <label for="contact-service" data-i18n="serviceTypeLabel">Service type</label>
+                <select id="contact-service" name="service" required>
+                  <option value="Monthly rental">Monthly rental (★ Most requested)</option>
+                  <option value="Contract-based rental">Contract-based rental (♛ Best option)</option>
+                  <option value="Daily rental">Daily rental</option>
+                  <option value="Wedding & baraat cars">Wedding &amp; baraat cars</option>
+                  <option value="Tour packages">Tour packages</option>
+                  <option value="Driver-only service">Driver-only service</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contact-date" data-i18n="preferredDateLabel">Preferred date</label>
+                <input id="contact-date" name="date" type="date" required>
+              </div>
+              <div class="field full">
+                <label for="contact-pickup" data-i18n="pickupCityLabel">Pickup city / location</label>
+                <input id="contact-pickup" name="pickup" required maxlength="180" data-i18n-placeholder="pickupPlaceholder" placeholder="Plot#11 Township sukkur 5, Sukkur">
+              </div>
+              <div class="field full">
+                <label for="contact-notes" data-i18n="notesLabel">Notes &amp; vehicle preference</label>
+                <textarea id="contact-notes" name="notes" maxlength="2000" rows="4" data-i18n-placeholder="messagePlaceholder" placeholder="Preferred vehicle (Revo, Vigo, Jimny), duration, destination, or special requirements..."></textarea>
+              </div>
+            </div>
+
+            <div class="dual-submit-row">
+              <button class="button button-whatsapp" id="send-whatsapp-btn" type="button" data-i18n="sendViaWhatsApp">Send via WhatsApp <span class="btn-arrow" aria-hidden="true">↗</span></button>
+              <button class="button button-gmail" id="send-gmail-btn" type="button" data-i18n="sendViaGmail">Send via Gmail / Email <span class="btn-arrow" aria-hidden="true">↗</span></button>
+            </div>
           </form>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="footer-desert-overlay" aria-hidden="true">
       <div class="footer-desert-scene">
@@ -211,12 +570,12 @@
               <div class="truck-photo">
                 <img src="assets/footer-hilux-desert.webp" alt="White Toyota Hilux pickup truck driving across desert">
                 <span class="anim-wheel-img" style="left:13.765%;top:65.132%;width:9.789%">
-                  <img src="assets/footer-hilux-wheel-front.webp" alt="">
-                  <img src="assets/footer-hilux-wheel-front-blur.webp" alt="">
+                  <img src="assets/footer-hilux-wheel-front.webp" alt="Front wheel">
+                  <img src="assets/footer-hilux-wheel-front-blur.webp" alt="Spinning front wheel">
                 </span>
                 <span class="anim-wheel-img rear-wheel" style="left:74.577%;top:65.775%;width:10.890%">
-                  <img src="assets/footer-hilux-wheel-rear.webp" alt="">
-                  <img src="assets/footer-hilux-wheel-rear-blur.webp" alt="">
+                  <img src="assets/footer-hilux-wheel-rear.webp" alt="Rear wheel">
+                  <img src="assets/footer-hilux-wheel-rear-blur.webp" alt="Spinning rear wheel">
                 </span>
               </div>
             </div>
@@ -224,25 +583,84 @@
         </div>
       </div>
     </div>
-    <div class="container"><div class="footer-grid">
-      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="Toyota logo"></span><span class="brand-name">M/S A.D. Rent a Car<small data-i18n="brandTag">Your road, your way</small></span></a><p data-i18n="footerIntro">Thoughtful local service and capable vehicles for the road ahead.</p></div>
-      <div><h3 data-i18n="explore">Explore</h3><a href="#fleet" data-i18n="navFleet">Our fleet</a><a href="#services" data-i18n="navServices">Services</a><a href="#booking" data-i18n="navBooking">Booking</a><a href="#gallery" data-i18n="navGallery">Gallery</a></div>
-      <div><h3 data-i18n="navContact">Contact</h3><a href="tel:03040537000">03040-537000</a><a href="tel:03023170000">03023-170000</a><a href="mailto:engineermumtaz773@gmail.com">engineermumtaz773@gmail.com</a></div>
-      <div><h3 data-i18n="planJourney">Plan a journey</h3><p data-i18n="footerPlan">Find a vehicle for your dates.</p><a class="button button-gold" href="#booking" data-i18n="startBooking">Start booking ↗</a></div>
-    </div><div class="copyright"><span>© <span id="year"></span> M/S A.D. Rent a Car</span><span data-i18n="statLocation">Salehpur, Sukkur</span></div></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem"></span>
+            <span class="brand-name">AD Rent a Car<small data-i18n="brandTag">Your road, your way</small></span>
+          </a>
+          <p data-i18n="footerIntro">Dependable vehicles, monthly plans, corporate contracts, wedding cars, and Pakistan tour packages — open 24 hours.</p>
+          <p class="footer-address">Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan</p>
+        </div>
+        <div>
+          <h3 data-i18n="explore">Explore</h3>
+          <a href="#fleet" data-i18n="navFleet">Fleet</a>
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#booking" data-i18n="navBooking">Booking</a>
+          <a href="#gallery" data-i18n="navGallery">Gallery</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </div>
+        <div>
+          <h3 data-i18n="navContact">Contact</h3>
+          <a href="tel:+923040537000">+92 304 0537000</a>
+          <a href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer">WhatsApp: +92 304 0537000</a>
+          <a href="mailto:adrentacar.official@gmail.com">adrentacar.official@gmail.com</a>
+          <p data-i18n="hoursValue">Open 24 hours (Monday – Sunday)</p>
+        </div>
+        <div>
+          <h3 data-i18n="planJourney">Plan a journey</h3>
+          <p data-i18n="footerPlan">Find a vehicle for your dates and send via WhatsApp or Gmail.</p>
+          <a class="button button-gold" href="#contact" data-i18n="startBooking">Start booking <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© <span id="year"></span> AD Rent a Car · <a href="https://adrentacar.vercel.app/">adrentacar.vercel.app</a></span>
+        <span data-i18n="statLocation">Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan · Open 24 hours</span>
+      </div>
+    </div>
   </footer>
+
   <div class="action-dock" aria-label="Quick contact">
-    <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/923040537000" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 1 1 12.1 22Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.2 8.2 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6L8.9 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.3 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg></a>
-    <button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel"><span class="assistant-toggle-icon">✦</span><span data-i18n="assistantButton">Ask A.D.</span></button>
+    <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer" aria-label="Chat with AD Rent a Car on WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 1 1 12.1 22Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.2 8.2 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6L8.9 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.3 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
+    </a>
+    <button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
+      <span class="assistant-toggle-icon" aria-hidden="true">✦</span>
+      <span data-i18n="assistantButton">Ask AD AI</span>
+    </button>
   </div>
-  <aside class="assistant-panel" id="assistant-panel" aria-label="A.D. Assistant" hidden>
-    <div class="assistant-header"><span class="assistant-avatar">AD</span><div><strong data-i18n="assistantName">A.D. Assistant</strong><small><i></i><span data-i18n="assistantLocal">Instant local guidance</span></small></div><button id="assistant-close" type="button" aria-label="Close assistant" aria-label-key="closeAssistant">×</button></div>
+
+  <aside class="assistant-panel" id="assistant-panel" aria-label="AD Rent a Car AI Assistant" hidden>
+    <div class="assistant-header">
+      <span class="assistant-avatar">AD</span>
+      <div>
+        <strong data-i18n="assistantName">AD Rent a Car AI</strong>
+        <small><i></i><span data-i18n="assistantLocal">Gemini AI Assistant · Open 24/7</span></small>
+      </div>
+      <button id="assistant-close" type="button" aria-label="Close assistant" aria-label-key="closeAssistant">×</button>
+    </div>
     <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
     <div class="quick-replies" id="quick-replies"></div>
-    <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input" data-i18n="chatPlaceholder">Ask about vehicles or bookings</label><input id="chat-input" autocomplete="off" data-i18n-placeholder="chatPlaceholder" placeholder="Ask about vehicles or bookings"><button type="submit" aria-label="Send message">↑</button></form>
-    <a class="assistant-booking-link" href="#booking" data-i18n="startBooking">Start booking ↗</a>
+    <form class="chat-form" id="chat-form">
+      <label class="sr-only" for="chat-input" data-i18n="chatPlaceholder">Ask about monthly rates, tours, or cars</label>
+      <input id="chat-input" autocomplete="off" data-i18n-placeholder="chatPlaceholder" placeholder="Ask about monthly rates, tours, or cars">
+      <button id="chat-submit" type="submit" aria-label="Send message">↑</button>
+    </form>
+    <div class="assistant-footer-links">
+      <a class="assistant-booking-link" href="#contact" data-i18n="startBooking">Book via WhatsApp / Gmail ↗</a>
+    </div>
   </aside>
+
   <div class="offline-notice" id="offline-notice" role="status" aria-live="polite" hidden></div>
-  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image" aria-label-key="closeImage">×</button><figure><div class="lightbox-product-stage vehicle-stage" id="lightbox-product-stage" hidden></div><div class="lightbox-photo-stage" id="lightbox-photo-stage"><img id="lightbox-image" src="assets/toyota-logo.webp" data-alt-key="toyotaLogo" alt="Toyota logo"></div><figcaption id="lightbox-caption"></figcaption></figure></dialog>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image" aria-label-key="closeImage">×</button>
+    <figure>
+      <div class="lightbox-product-stage vehicle-stage" id="lightbox-product-stage" hidden></div>
+      <div class="lightbox-photo-stage" id="lightbox-photo-stage"><img id="lightbox-image" src="assets/toyota-logo.webp" data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem"></div>
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
 </body>
 </html>
