@@ -2000,7 +2000,7 @@
       `• Preferred Date: ${date}`,
       `• Notes: ${notes || "None provided"}`,
       ``,
-      `Sent via https://adrentacar.vercel.app/`
+      `Sent via https://adrentacar-olive.vercel.app/`
     ].join("\n");
 
     const emailSubject = `Booking Request: ${service} - ${name} | ${BUSINESS_NAME}`;
