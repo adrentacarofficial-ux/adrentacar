@@ -135,6 +135,16 @@
   </script>
 
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .nav-more { position: relative; }
+    .nav-more summary { list-style: none; cursor: pointer; white-space: nowrap; }
+    .nav-more summary::-webkit-details-marker { display: none; }
+    .nav-more summary::after { content: "⌄"; margin-left: 5px; }
+    .nav-links .nav-more summary { min-height: 44px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; }
+    .nav-more-menu { position: absolute; z-index: 1000; top: calc(100% + 5px); right: 0; min-width: 185px; display: grid; gap: 3px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+    .nav-more-menu a { padding: 8px 10px; border-radius: 6px; color: var(--ink) !important; text-decoration: none !important; }
+    .nav-more-menu a:hover { background: var(--surface-2); color: var(--accent) !important; }
+  </style>
   <script src="app.js" defer></script>
 </head>
 <body data-theme="desert">
@@ -166,6 +176,7 @@
         <a href="#booking" data-i18n="navBooking">Booking</a>
         <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="/contact" data-i18n="navContact">Contact</a>
+        <details class="nav-more"><summary>More</summary><div class="nav-more-menu"><a href="/faq">FAQs</a><a href="/terms">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a></div></details>
       </nav>
       <div class="header-tools">
         <label class="sr-only" for="language-select" data-i18n="languageLabel">Language</label>
@@ -603,6 +614,7 @@
           <a href="#contact" data-i18n="navContact">Contact</a>
           <a href="/guides">Travel &amp; Rental Guides</a>
           <a href="/about">About Us</a>
+          <a href="/faq">FAQs</a>
           <a href="/terms">Terms &amp; Conditions</a>
           <a href="/privacy-policy">Privacy Policy</a>
         </div>
