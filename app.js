@@ -1098,16 +1098,9 @@
 
   function setupVehicleVideo(video) {
     ensureVideoLoop(video);
-    const showReadyVideo = () => {
-      const stage = video.closest(".vehicle-stage");
-      if (!stage) return;
-      if (typeof video.requestVideoFrameCallback === "function") {
-        video.requestVideoFrameCallback(() => stage.classList.add("video-ready"));
-      } else {
-        window.requestAnimationFrame(() => stage.classList.add("video-ready"));
-      }
-    };
-    video.addEventListener("playing", showReadyVideo);
+    const showReadyVideo = () => video.closest(".vehicle-stage")?.classList.add("video-ready");
+    video.addEventListener("loadeddata", showReadyVideo);
+    video.addEventListener("canplay", showReadyVideo);
     video.addEventListener("error", () => useNextVehicleVideo(video));
     if (reducedMotion) {
       video.pause();
@@ -1250,10 +1243,9 @@
 
   function vehiclePreviewMarkup(car) {
     const [videoSource, ...fallbackSources] = getVehicleVideoSources(car);
-    const poster = car.poster.replace("assets/", "assets/gallery-small/");
     return `
-      <img class="vehicle-poster photo-enhanced" src="${esc(poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <video class="vehicle-video" poster="${esc(poster)}" muted loop playsinline preload="none" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
+      <img class="vehicle-poster photo-enhanced" src="${esc(car.poster)}" alt="" aria-hidden="true">
+      <video class="vehicle-video" muted loop playsinline preload="none" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
         <source src="${esc(videoSource || "")}" type="video/mp4">
       </video>
       <span class="plate-mask plate-mask-front" aria-hidden="true"></span>
