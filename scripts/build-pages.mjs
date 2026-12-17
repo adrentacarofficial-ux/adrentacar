@@ -1,9 +1,10 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, rm, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
 const origin = 'https://adrentacar-olive.vercel.app';
 const adSense = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9716903708456279" crossorigin="anonymous"></script>';
+const serviceWorkerRegistration = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}),{once:true})}</script>';
 const guides = [
   {
     slug: 'sukkur-to-northern-pakistan-road-trip',
@@ -78,7 +79,7 @@ const guidesPage = { path: '/guides', title: 'Travel & Rental Guides | AD Rent a
 function shell({ path, title, description, heading, body, article = false }) {
   const canonical = `${origin}${path === '/' ? '/' : path}`;
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">${adSense}<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202a26"><meta name="robots" content="index,follow"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/styles.css"><style>
+<html lang="en"><head><meta charset="utf-8">${adSense}${serviceWorkerRegistration}<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202a26"><meta name="robots" content="index,follow"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/styles.css"><style>
 .content-page{min-height:65vh;padding:64px 0 80px;background:var(--page);color:var(--ink)}.content-page .container{max-width:900px}.content-page .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}.content-page h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.6rem 0 1.25rem}.content-page h2{font-size:1.45rem;margin:2rem 0 .7rem;color:var(--ink)}.content-page h3{font-size:1.12rem;margin:1.4rem 0 .5rem}.content-page p,.content-page li,.content-page address{font-size:1rem;line-height:1.8;color:var(--muted)}.content-page address{font-style:normal}.content-page a:not(.button){color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}.content-page .breadcrumb{font-size:.86rem;margin-bottom:25px}.content-page .guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:30px 0}.guide-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:transform .25s,box-shadow .25s,border-color .25s}.guide-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--shadow)}.guide-card h2{font-size:1.2rem;margin:0 0 8px}.guide-card p{font-size:.94rem}.content-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.content-header{background:var(--footer);color:#fff;padding:20px 0}.content-header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.content-header .brand-name{color:#fff}.content-header nav{display:flex;gap:16px;flex-wrap:wrap}.content-header nav a{color:#fff;text-decoration:none;font-size:.9rem}.content-header nav a:hover{color:var(--gold)}.content-footer{padding:28px 0;background:var(--footer);color:#fff}.content-footer a{color:#eee;margin-right:14px}.content-footer p{font-size:.85rem;color:#ccd0ca}.content-callout{padding:20px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:0 12px 12px 0;margin:24px 0}@media(max-width:640px){.content-page{padding:38px 0 54px}.content-header .container{align-items:flex-start}.content-header nav{gap:12px}.content-page p,.content-page li{font-size:.96rem}}
 .nav-more{position:relative}.nav-more summary{list-style:none;cursor:pointer;color:inherit;white-space:nowrap}.nav-more summary::-webkit-details-marker{display:none}.nav-more summary::after{content:"⌄";margin-left:5px}.nav-more-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:1000;min-width:185px;display:grid;gap:3px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.nav-more-menu a{padding:8px 10px;border-radius:6px;color:var(--ink)!important;text-decoration:none!important}.nav-more-menu a:hover{background:var(--surface-2);color:var(--accent)!important}.content-header .nav-more-menu{background:#202a26;border-color:#ffffff30}.content-header .nav-more-menu a{color:#fff!important}</style></head><body data-theme="desert"><header class="content-header"><div class="container"><a class="brand" href="/"><span class="brand-logo"><img src="/assets/toyota-logo.webp" srcset="/assets/toyota-logo-small.webp 160w, /assets/toyota-logo.webp 711w" sizes="(max-width: 380px) 34px, 48px" width="711" height="433" decoding="async" alt="AD Rent a Car"></span><span class="brand-name">AD Rent a Car<small>Your road, your way</small></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#fleet">Fleet</a><a href="/#services">Services</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a><details class="nav-more"><summary>More</summary><div class="nav-more-menu"><a href="/faq">FAQs</a><a href="/terms">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a></div></details></nav></div></header><main class="content-page"><div class="container"><div class="breadcrumb"><a href="/">Home</a> / ${article ? `<a href="/guides">Guides</a> / ` : ''}${heading}</div><span class="eyebrow">AD Rent a Car · Sukkur, Pakistan</span><h1>${heading}</h1>${body}<div class="content-actions"><a class="button button-gold" href="/contact">Ask about a rental ↗</a><a class="button button-small" href="/guides">Explore travel guides</a></div></div></main><footer class="content-footer"><div class="container"><nav aria-label="Policy and helpful links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/guides">Travel Guides</a><a href="/faq">FAQs</a><a href="/terms">Terms &amp; Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="mailto:adrentacar.official@gmail.com">Email</a><a href="https://wa.me/923040537000" rel="noopener noreferrer">WhatsApp</a></nav><p>AD Rent a Car · Plot#11 Township Sukkur 5, Sukkur 65200 · <a href="tel:+923040537000">+92 304 0537000</a> · Open 24/7 for inquiries</p><p>© ${new Date().getFullYear()} AD Rent a Car. Booking availability and rates are confirmed directly.</p></div></footer></body></html>`;
 }
@@ -107,7 +108,35 @@ const output = resolve(root, 'public');
 if (output !== resolve(root, 'public')) throw new Error('Unexpected Vercel output directory');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'terms', 'privacy-policy', 'guides']) {
+for (const file of ['index.html', 'offline.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'terms', 'privacy-policy', 'guides']) {
   await cp(resolve(root, file), resolve(output, file), { recursive: true, force: true });
 }
+
+async function collectFiles(directory, prefix = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const paths = [];
+  for (const entry of entries) {
+    const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const absolutePath = resolve(directory, entry.name);
+    if (entry.isDirectory()) paths.push(...await collectFiles(absolutePath, relativePath));
+    else if (entry.isFile()) paths.push(relativePath);
+  }
+  return paths;
+}
+
+const routePages = urls.map(path => path === '/' ? 'index.html' : `${path.slice(1)}/index.html`);
+const offlineAssets = await collectFiles(resolve(root, 'assets'), 'assets');
+const precacheUrls = [...new Set([
+  './', 'index.html', 'offline.html', 'service-worker.js', 'app.js', 'styles.css',
+  'robots.txt', 'sitemap.xml', 'google7272796c13069782.html',
+  ...routePages, ...offlineAssets
+])];
+const serviceWorkerTemplate = await readFile(resolve(root, 'service-worker.js'), 'utf8');
+const manifestMarker = '/*__PRECACHE_URLS__*/[]';
+if (!serviceWorkerTemplate.includes(manifestMarker)) throw new Error('Offline cache manifest marker is missing');
+await writeFile(
+  resolve(output, 'service-worker.js'),
+  serviceWorkerTemplate.replace(manifestMarker, JSON.stringify(precacheUrls)),
+  'utf8'
+);
 console.log(`Generated ${urls.length} SEO-ready routes and assembled Vercel public output.`);
