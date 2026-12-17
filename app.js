@@ -1384,7 +1384,7 @@
         <div class="gallery-grid">${group.photos.map(([src, caption]) => `
           <article class="gallery-card reveal">
             <button type="button" class="gallery-image-button" data-image="${esc(src)}" data-caption-key="${esc(caption)}" aria-label="${esc(t(caption))}">
-              <img class="photo-enhanced" src="${esc(src)}" alt="${esc(t(caption))} — AD Rent a Car Sukkur" loading="lazy">
+              <picture><source media="(max-width: 767px)" srcset="${esc(src.replace("assets/", "assets/gallery-small/"))}"><img class="photo-enhanced" src="${esc(src)}" alt="${esc(t(caption))} — AD Rent a Car Sukkur" loading="lazy" decoding="async"></picture>
             </button>
             <div class="gallery-caption">${esc(t(caption))}</div>
           </article>`).join("")}
