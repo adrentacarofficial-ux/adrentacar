@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
@@ -103,8 +103,10 @@ await writeFile(resolve(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap
 
 // Vercel's current project configuration publishes the `public` output folder.
 const output = resolve(root, 'public');
+if (output !== resolve(root, 'public')) throw new Error('Unexpected Vercel output directory');
+await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'service-worker.js', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'terms', 'privacy-policy', 'guides']) {
+for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'terms', 'privacy-policy', 'guides']) {
   await cp(resolve(root, file), resolve(output, file), { recursive: true, force: true });
 }
 console.log(`Generated ${urls.length} SEO-ready routes and assembled Vercel public output.`);
