@@ -147,6 +147,7 @@
     .nav-more-menu a:hover { background: var(--surface-2); color: var(--accent) !important; }
   </style>
   <script src="app.js" defer></script>
+  <script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}),{once:true})}</script>
 </head>
 <body data-theme="desert">
   <div class="topline">
