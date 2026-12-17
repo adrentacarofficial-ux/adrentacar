@@ -1003,9 +1003,9 @@
   };
 
   const CARS = [
-    { id: "revo", name: "Toyota Hilux Revo", nameKey: "nameRevo", categoryKey: "carRevoType", textKey: "carRevoText", video: "assets/revo-video.mp4", seats: 5, transmissionKey: "automatic", fuelKey: "diesel" },
-    { id: "vigo", name: "Toyota Hilux Vigo", nameKey: "nameVigo", categoryKey: "carVigoType", textKey: "carVigoText", video: "assets/vigo-video.mp4", seats: 5, transmissionKey: "manual", fuelKey: "diesel" },
-    { id: "compact", name: "Suzuki / Jeep Sierra / Jimny", nameKey: "nameCompact", categoryKey: "carCompactType", textKey: "carCompactText", video: "assets/jimny-video.mp4", seats: 4, transmissionKey: "manual", fuelKey: "petrol" }
+    { id: "revo", name: "Toyota Hilux Revo", nameKey: "nameRevo", categoryKey: "carRevoType", textKey: "carRevoText", video: "assets/revo-video.mp4", poster: "assets/revo-side-front.webp", seats: 5, transmissionKey: "automatic", fuelKey: "diesel" },
+    { id: "vigo", name: "Toyota Hilux Vigo", nameKey: "nameVigo", categoryKey: "carVigoType", textKey: "carVigoText", video: "assets/vigo-video.mp4", poster: "assets/vigo-front.webp", seats: 5, transmissionKey: "manual", fuelKey: "diesel" },
+    { id: "compact", name: "Suzuki / Jeep Sierra / Jimny", nameKey: "nameCompact", categoryKey: "carCompactType", textKey: "carCompactText", video: "assets/jimny-video.mp4", poster: "assets/jimny-front-lawn.webp", seats: 4, transmissionKey: "manual", fuelKey: "petrol" }
   ];
 
   const GALLERY = [
@@ -1074,11 +1074,11 @@
   function useNextVehicleVideo(video) {
     const sources = JSON.parse(video.dataset.videoSources || "[]");
     const nextIndex = Number(video.dataset.fallbackIndex || 0);
+    video.closest(".vehicle-stage")?.classList.remove("video-ready");
     if (nextIndex >= sources.length) return;
     video.pause();
     video.dataset.fallbackIndex = String(nextIndex + 1);
     video.querySelector("source").src = sources[nextIndex];
-    video.closest(".vehicle-stage")?.classList.remove("video-ready");
     video.load();
     if (!reducedMotion) {
       video.play().catch(error => {
@@ -1106,7 +1106,23 @@
       video.pause();
       return;
     }
-    video.play().catch(() => {});
+    const playWhenReady = () => {
+      video.preload = "metadata";
+      if (video.readyState === HTMLMediaElement.HAVE_NOTHING) video.load();
+      video.play().catch(() => {});
+    };
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      playWhenReady();
+      return;
+    }
+    video.preload = "none";
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting && !document.hidden) playWhenReady();
+        else video.pause();
+      }), { rootMargin: "180px 0px", threshold: 0.01 });
+      observer.observe(video);
+    } else window.setTimeout(playWhenReady, 1200);
   }
 
   function fitImageFrame(image) {
@@ -1180,7 +1196,7 @@
     $$("[data-i18n]").forEach(node => { node.innerHTML = t(node.dataset.i18n); });
     $$("[data-i18n-placeholder]").forEach(node => { node.placeholder = t(node.dataset.i18nPlaceholder); });
     $$("[data-alt-key]").forEach(node => { node.alt = t(node.dataset.altKey); });
-    $$("[aria-label-key]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("aria-label-key"))); });
+    $$("[data-aria-label-key]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("data-aria-label-key"))); });
     fillThemeSelect();
     fillQuickCarSelect();
     fillContactServiceSelect();
@@ -1228,7 +1244,8 @@
   function vehiclePreviewMarkup(car) {
     const [videoSource, ...fallbackSources] = getVehicleVideoSources(car);
     return `
-      <video class="vehicle-video" autoplay muted loop playsinline preload="metadata" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
+      <img class="vehicle-poster photo-enhanced" src="${esc(car.poster)}" alt="" aria-hidden="true">
+      <video class="vehicle-video" muted loop playsinline preload="none" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
         <source src="${esc(videoSource || "")}" type="video/mp4">
       </video>
       <span class="plate-mask plate-mask-front" aria-hidden="true"></span>
@@ -1367,7 +1384,7 @@
         <div class="gallery-grid">${group.photos.map(([src, caption]) => `
           <article class="gallery-card reveal">
             <button type="button" class="gallery-image-button" data-image="${esc(src)}" data-caption-key="${esc(caption)}" aria-label="${esc(t(caption))}">
-              <img src="${esc(src)}" alt="${esc(t(caption))} — AD Rent a Car Sukkur" loading="lazy">
+              <img class="photo-enhanced" src="${esc(src)}" alt="${esc(t(caption))} — AD Rent a Car Sukkur" loading="lazy">
             </button>
             <div class="gallery-caption">${esc(t(caption))}</div>
           </article>`).join("")}
@@ -1640,11 +1657,15 @@
 
   function getLightboxPanLimits() {
     const zoom = lightboxPhotoStage.classList.contains("is-inspecting")
-      ? Number.parseFloat(getComputedStyle(lightboxPhotoStage).getPropertyValue("--lightbox-zoom")) || 1.55
+      ? Number.parseFloat(getComputedStyle(lightboxPhotoStage).getPropertyValue("--lightbox-zoom")) || 1.8
       : 1;
+    const imageStyle = getComputedStyle(lightboxImage);
+    const imageWidth = Number.parseFloat(imageStyle.width) || lightboxImage.offsetWidth;
+    const imageHeight = Number.parseFloat(imageStyle.height) || lightboxImage.offsetHeight;
+    const stageBounds = lightboxPhotoStage.getBoundingClientRect();
     return {
-      x: Math.max(0, (lightboxImage.offsetWidth * zoom - lightboxPhotoStage.clientWidth) / 2),
-      y: Math.max(0, (lightboxImage.offsetHeight * zoom - lightboxPhotoStage.clientHeight) / 2)
+      x: Math.max(0, (imageWidth * zoom - stageBounds.width) / 2),
+      y: Math.max(0, (imageHeight * zoom - stageBounds.height) / 2)
     };
   }
 
@@ -2071,6 +2092,33 @@
   const HERO_LOOP_RESET_SECONDS = MAX_SECONDS - 0.05;
   let heroVideoFrame = 0;
   ensureVideoLoop(heroVideo);
+  const mobileViewport = window.matchMedia("(max-width: 767px)");
+  let heroStartTimer = 0;
+  let mobileVideoActivated = false;
+  function startHeroVideo() {
+    if (reducedMotion || document.hidden) return;
+    heroVideo.poster = mobileViewport.matches ? "assets/fleet-lineup-mobile.webp" : "assets/fleet-lineup.webp";
+    heroVideo.preload = "metadata";
+    if (heroVideo.readyState === HTMLMediaElement.HAVE_NOTHING) heroVideo.load();
+    heroVideo.play().catch(() => {});
+  }
+  function scheduleHeroVideo() {
+    window.clearTimeout(heroStartTimer);
+    if (reducedMotion) return;
+    if (mobileViewport.matches) {
+      heroVideo.pause();
+      heroVideo.preload = "none";
+      if (mobileVideoActivated) startHeroVideo();
+      return;
+    } else startHeroVideo();
+  }
+  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(eventName => {
+    window.addEventListener(eventName, () => {
+      if (!mobileViewport.matches || mobileVideoActivated || reducedMotion) return;
+      mobileVideoActivated = true;
+      heroStartTimer = window.setTimeout(startHeroVideo, 120);
+    }, { once: true, passive: true });
+  });
 
   function enforceHeroVideoLimit() {
     if (heroVideo.currentTime >= HERO_LOOP_RESET_SECONDS) heroVideo.currentTime = 0;
@@ -2104,15 +2152,20 @@
       stopHeroVideoGuard();
       $$(".vehicle-video").forEach(video => video.pause());
     } else {
-      heroVideo.play().catch(() => {});
-      $$(".vehicle-video").forEach(video => video.play().catch(() => {}));
+      scheduleHeroVideo();
+      if (!mobileViewport.matches) $$(".vehicle-video").forEach(video => video.play().catch(() => {}));
     }
   };
   if (typeof prefersReducedMotion.addEventListener === "function") {
     prefersReducedMotion.addEventListener("change", handleMotionPreferenceChange);
   }
   if (reducedMotion) heroVideo.pause();
-  else heroVideo.play().catch(() => {});
+  else scheduleHeroVideo();
+  mobileViewport.addEventListener?.("change", scheduleHeroVideo);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) heroVideo.pause();
+    else if (!reducedMotion && (!mobileViewport.matches || mobileVideoActivated)) scheduleHeroVideo();
+  });
 
   // Event Listeners
   $("#language-select").addEventListener("change", event => setLanguage(event.target.value));
@@ -2352,4 +2405,5 @@
   const contactDate = $("#contact-date");
   if (contactDate && !contactDate.value) contactDate.value = todayStr;
   document.documentElement.classList.add("js-ready");
+
 })();

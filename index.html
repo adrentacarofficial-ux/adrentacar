@@ -11,6 +11,7 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="AD Rent a Car">
   <link rel="canonical" href="https://adrentacar-olive.vercel.app/">
+  <link rel="preload" as="image" href="assets/fleet-lineup.webp" imagesrcset="assets/fleet-lineup-mobile.webp 768w, assets/fleet-lineup.webp 1448w" imagesizes="100vw" fetchpriority="high">
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
@@ -163,10 +164,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="AD Rent a Car home">
-        <span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem"></span>
+        <span class="brand-logo"><img src="assets/toyota-logo.webp" srcset="assets/toyota-logo-small.webp 160w, assets/toyota-logo.webp 711w" sizes="(max-width: 380px) 34px, 48px" data-lightbox data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem" width="711" height="433" decoding="async"></span>
         <span class="brand-name">AD Rent a Car<small data-i18n="brandTag">Your road, your way</small></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" aria-label-key="openNav"><span></span><span></span></button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-aria-label-key="openNav"><span></span><span></span></button>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#home" data-i18n="navHome">Home</a>
         <a href="#fleet" data-i18n="navFleet">Fleet</a>
@@ -180,14 +181,14 @@
       </nav>
       <div class="header-tools">
         <label class="sr-only" for="language-select" data-i18n="languageLabel">Language</label>
-        <select id="language-select" class="select-control" aria-label="Choose language" aria-label-key="languageLabel">
+        <select id="language-select" class="select-control" aria-label="Choose language" data-aria-label-key="languageLabel">
           <option value="en" data-i18n="langEnglish">English</option>
           <option value="roman" data-i18n="langRoman">Roman Urdu</option>
           <option value="sd" data-i18n="langSindhi">Sindhi</option>
           <option value="ur" data-i18n="langUrdu">Urdu</option>
         </select>
         <label class="sr-only" for="theme-select" data-i18n="themeLabel">Color theme</label>
-        <select id="theme-select" class="select-control theme-control" aria-label="Choose color theme" aria-label-key="themeLabel"></select>
+        <select id="theme-select" class="select-control theme-control" aria-label="Choose color theme" data-aria-label-key="themeLabel"></select>
         <a class="button button-small header-book" href="#contact" data-i18n="bookVehicle">Book a vehicle <span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -196,8 +197,8 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-background" aria-hidden="true">
-        <img class="hero-background-fallback" src="assets/fleet-lineup.webp" alt="AD Rent a Car Toyota Hilux 4x4 fleet lineup in Sukkur">
-        <video id="heroBgVideo" autoplay muted loop playsinline preload="metadata" width="100%" height="100%" poster="assets/fleet-lineup.webp">
+        <img class="hero-background-fallback photo-enhanced" src="assets/fleet-lineup.webp" srcset="assets/fleet-lineup-mobile.webp 768w, assets/fleet-lineup.webp 1448w" sizes="100vw" alt="AD Rent a Car Toyota Hilux 4x4 fleet lineup in Sukkur" width="1448" height="1086" fetchpriority="high" decoding="async">
+        <video id="heroBgVideo" muted loop playsinline preload="none" width="1448" height="1086">
           <source src="assets/hero-bg.mp4" type="video/mp4">
         </video>
       </div>
@@ -255,8 +256,8 @@
     <section class="section about-section" id="about">
       <div class="container about-layout">
         <div class="about-media">
-          <button class="about-stage natural-image-frame image-inspect reveal" type="button" data-image="assets/revo-side-front.webp" data-caption-key="aboutPhoto" aria-label="Inspect Hilux Revo desert photo" aria-label-key="aboutPhoto">
-            <img src="assets/revo-side-front.webp" data-alt-key="aboutPhoto" alt="Toyota Hilux Revo side view in the desert for AD Rent a Car Sukkur" loading="lazy">
+          <button class="about-stage natural-image-frame image-inspect reveal" type="button" data-image="assets/revo-side-front.webp" data-caption-key="aboutPhoto" aria-label="Inspect Hilux Revo desert photo" data-aria-label-key="aboutPhoto">
+            <img class="photo-enhanced" src="assets/revo-side-front.webp" data-alt-key="aboutPhoto" alt="Toyota Hilux Revo side view in the desert for AD Rent a Car Sukkur" width="1168" height="879" loading="lazy" decoding="async">
             <span class="image-hint" data-i18n="inspectImage">Tap to inspect image</span>
           </button>
         </div>
@@ -382,7 +383,7 @@
           </form>
           <aside class="journey-card reveal">
             <span class="eyebrow-text" data-i18n="journeySummary">Your journey</span>
-            <div class="summary-media"><div class="summary-stage vehicle-stage" id="summary-stage" aria-label="Selected vehicle preview"></div></div>
+            <div class="summary-media"><div class="summary-stage vehicle-stage" id="summary-stage" role="img" aria-label="Selected vehicle preview"></div></div>
             <strong id="summary-car" data-i18n="chooseVehicle">Choose a vehicle</strong>
             <div class="summary-line"><span data-i18n="pickupShort">Pick-up</span><b id="summary-pickup" data-i18n="notSet">Not set</b></div>
             <div class="summary-line"><span data-i18n="dates">Dates</span><b id="summary-dates" data-i18n="notSet">Not set</b></div>
@@ -580,14 +581,14 @@
                 <span class="dust d5" style="left:-8px;bottom:0;width:22px;height:22px"></span>
               </div>
               <div class="truck-photo">
-                <img src="assets/footer-hilux-desert.webp" alt="White Toyota Hilux pickup truck driving across desert">
+                <img class="photo-enhanced" src="assets/footer-hilux-desert.webp" srcset="assets/footer-hilux-desert-small.webp 640w, assets/footer-hilux-desert.webp 899w" sizes="(max-width: 767px) 100vw, 637px" alt="White Toyota Hilux pickup truck driving across desert" width="899" height="342" loading="lazy" decoding="async">
                 <span class="anim-wheel-img" style="left:13.765%;top:65.132%;width:9.789%">
-                  <img src="assets/footer-hilux-wheel-front.webp" alt="Front wheel">
-                  <img src="assets/footer-hilux-wheel-front-blur.webp" alt="Spinning front wheel">
+                  <img class="photo-enhanced" src="assets/footer-hilux-wheel-front.webp" alt="Hilux front wheel" width="88" height="88" loading="lazy" decoding="async">
+                  <img class="photo-enhanced" src="assets/footer-hilux-wheel-front-blur.webp" alt="Hilux front wheel in motion" width="88" height="88" loading="lazy" decoding="async">
                 </span>
                 <span class="anim-wheel-img rear-wheel" style="left:74.577%;top:65.775%;width:10.890%">
-                  <img src="assets/footer-hilux-wheel-rear.webp" alt="Rear wheel">
-                  <img src="assets/footer-hilux-wheel-rear-blur.webp" alt="Spinning rear wheel">
+                  <img class="photo-enhanced" src="assets/footer-hilux-wheel-rear.webp" alt="Hilux rear wheel" width="98" height="98" loading="lazy" decoding="async">
+                  <img class="photo-enhanced" src="assets/footer-hilux-wheel-rear-blur.webp" alt="Hilux rear wheel in motion" width="98" height="98" loading="lazy" decoding="async">
                 </span>
               </div>
             </div>
@@ -599,14 +600,14 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#home">
-            <span class="brand-logo"><img src="assets/toyota-logo.webp" data-lightbox data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem"></span>
+            <span class="brand-logo"><img src="assets/toyota-logo.webp" srcset="assets/toyota-logo-small.webp 160w, assets/toyota-logo.webp 711w" sizes="(max-width: 380px) 34px, 48px" data-lightbox data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem" width="711" height="433" loading="lazy" decoding="async"></span>
             <span class="brand-name">AD Rent a Car<small data-i18n="brandTag">Your road, your way</small></span>
           </a>
           <p data-i18n="footerIntro">Dependable vehicles, monthly plans, corporate contracts, wedding cars, and Pakistan tour packages — open 24 hours.</p>
           <p class="footer-address">Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan</p>
         </div>
         <div>
-          <h3 data-i18n="explore">Explore</h3>
+        <h2 data-i18n="explore">Explore</h2>
           <a href="#fleet" data-i18n="navFleet">Fleet</a>
           <a href="#services" data-i18n="navServices">Services</a>
           <a href="#booking" data-i18n="navBooking">Booking</a>
@@ -619,14 +620,14 @@
           <a href="/privacy-policy">Privacy Policy</a>
         </div>
         <div>
-          <h3 data-i18n="navContact">Contact</h3>
+        <h2 data-i18n="navContact">Contact</h2>
           <a href="tel:+923040537000">+92 304 0537000</a>
           <a href="https://wa.me/923040537000" target="_blank" rel="noopener noreferrer">WhatsApp: +92 304 0537000</a>
           <a href="mailto:adrentacar.official@gmail.com">adrentacar.official@gmail.com</a>
           <p data-i18n="hoursValue">Open 24 hours (Monday – Sunday)</p>
         </div>
         <div>
-          <h3 data-i18n="planJourney">Plan a journey</h3>
+        <h2 data-i18n="planJourney">Plan a journey</h2>
           <p data-i18n="footerPlan">Find a vehicle for your dates and send via WhatsApp or Gmail.</p>
           <a class="button button-gold" href="#contact" data-i18n="startBooking">Start booking <span class="btn-arrow" aria-hidden="true">↗</span></a>
         </div>
@@ -638,11 +639,11 @@
     </div>
   </footer>
 
-  <div class="action-dock" aria-label="Quick contact">
+  <div class="action-dock" role="group" aria-label="Quick contact">
     <button class="whatsapp-float" id="whatsapp-toggle" type="button" aria-expanded="false" aria-controls="whatsapp-panel" aria-label="Open WhatsApp chat with AD Rent a Car">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A9.9 9.9 0 1 1 12.1 22Zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.2 8.2 0 0 1-2.5-1.5 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.2-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6L8.9 6.7c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.3 2.4 3.7 5.8 5.1.8.4 1.5.6 2 .7.9.3 1.7.2 2.3.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.3-.6-.5Z"/></svg>
     </button>
-    <button class="assistant-toggle" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
+      <button class="assistant-toggle" id="assistant-toggle" type="button" aria-label="AD Rent a Car AI assistant" aria-expanded="false" aria-controls="assistant-panel">
       <span class="assistant-toggle-icon" aria-hidden="true">✦</span>
       <span data-i18n="assistantButton">Ask AD AI</span>
     </button>
@@ -660,7 +661,9 @@
       <button id="whatsapp-close" type="button" aria-label="Close WhatsApp chat">×</button>
     </div>
     <div class="wa-meta-fields">
+      <label class="sr-only" for="wa-name">Your name (optional)</label>
       <input id="wa-name" type="text" maxlength="80" autocomplete="name" data-i18n-placeholder="waNamePlaceholder" placeholder="Your name (optional)">
+      <label class="sr-only" for="wa-phone">Your phone number (optional)</label>
       <input id="wa-phone" type="tel" maxlength="30" autocomplete="tel" data-i18n-placeholder="waPhonePlaceholder" placeholder="Your phone (optional)">
     </div>
     <div class="wa-messages" id="wa-messages" aria-live="polite"></div>
@@ -681,7 +684,7 @@
         <strong data-i18n="assistantName">AD Rent a Car AI</strong>
         <small><i></i><span data-i18n="assistantLocal">Gemini AI Assistant · Open 24/7</span></small>
       </div>
-      <button id="assistant-close" type="button" aria-label="Close assistant" aria-label-key="closeAssistant">×</button>
+      <button id="assistant-close" type="button" aria-label="Close assistant" data-aria-label-key="closeAssistant">×</button>
     </div>
     <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
     <div class="quick-replies" id="quick-replies"></div>
@@ -698,10 +701,10 @@
   <div class="offline-notice" id="offline-notice" role="status" aria-live="polite" hidden></div>
 
   <dialog class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image" aria-label-key="closeImage">×</button>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image" data-aria-label-key="closeImage">×</button>
     <figure>
       <div class="lightbox-product-stage vehicle-stage" id="lightbox-product-stage" hidden></div>
-      <div class="lightbox-photo-stage" id="lightbox-photo-stage"><img id="lightbox-image" src="assets/toyota-logo.webp" data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem"></div>
+      <div class="lightbox-photo-stage" id="lightbox-photo-stage"><img class="photo-enhanced" id="lightbox-image" src="assets/toyota-logo.webp" data-alt-key="toyotaLogo" alt="AD Rent a Car fleet emblem" width="711" height="433" loading="lazy" decoding="async"></div>
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
   </dialog>
