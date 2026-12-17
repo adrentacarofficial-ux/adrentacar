@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Official website and Vercel serverless API routes for AD Rent a Car (Sukkur, Pakistan)",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs"
+  },
   "dependencies": {
     "nodemailer": "^6.9.16"
   }
