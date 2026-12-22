@@ -254,7 +254,7 @@ const output = resolve(root, 'public');
 if (output !== resolve(root, 'public')) throw new Error('Unexpected Vercel output directory');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'terms', 'privacy-policy', 'guides']) {
+for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'rent-a-car-sukkur', 'terms', 'privacy-policy', 'guides']) {
   await cp(resolve(root, file), resolve(output, file), { recursive: true, force: true });
 }
 console.log(`Generated ${urls.length} SEO-ready routes and assembled Vercel public output.`);
