@@ -173,7 +173,7 @@ if(location.hash){
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
-<p>Sukkur City, Rohri, New Sukkur, Pano Aqil, Salehpat, Shikarpur, Khairpur aur Ghotki. Pickup: ghar, office, hotel, Sukkur Airport ya Rohri Junction — kisi bhi waqt, 24/7.</p>
+<p>Sukkur City, <a href="/rent-a-car-rohri">Rohri</a>, New Sukkur, Pano Aqil, Salehpat, Shikarpur, Khairpur aur Ghotki. Pickup: ghar, office, hotel, Sukkur Airport ya Rohri Junction — kisi bhi waqt, 24/7.</p>
 <h2>Tour routes from Sukkur</h2>
 <p>Sukkur → Karachi, Sukkur → Hyderabad, Sukkur → Lahore, Sukkur → Islamabad, Sukkur → Murree / Naran / Hunza. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Why AD Rent a Car</h2>
@@ -181,6 +181,36 @@ if(location.hash){
 <div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRental","name":"AD Rent a Car","description":"Car rental in Sukkur and Rohri — monthly, contract and daily rental with driver. Toyota Revo, Vigo, Jeep and Jimny.","telephone":"+92 304 0537000","email":"adrentacar.official@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Plot#11 Township Sukkur 5","addressLocality":"Sukkur","postalCode":"65200","addressCountry":"PK"},"areaServed":["Sukkur","Rohri","Khairpur","Ghotki","Shikarpur"],"priceRange":"$$","openingHours":"Mo-Su 00:00-24:00","url":"https://adrentacar-olive.vercel.app/rent-a-car-sukkur"}
+</script>` },
+  { path: '/rent-a-car-rohri', title: 'Rent a Car Rohri | AD Rent a Car — Revo, Vigo & Jeep on Rent', description: 'AD Rent a Car Rohri — monthly, contract and daily car rental with driver in Rohri, Sukkur District. Toyota Revo, Vigo, Jimny and Jeep. Lowest rates in Pakistan — call 0304 0537000.', heading: 'Rent a Car in Rohri', body: `<p>AD Rent a Car Rohri mein daily, monthly aur contract car rental deta hai — professional driver ke saath. Toyota Hilux Revo, Vigo, Jimny aur Jeep — saaf gaariyan, waqt par pickup, 24/7 booking. Rohri Sukkur ka twin city hai — Indus ke kinare, Sukkur se Lansdowne Bridge se jura hua — aur hamari gaariyan Rohri Junction, Sukkur Airport aur aapke ghar ya office se pickup deti hain.</p>
+<div class="content-callout"><strong>Pakistan mein sab se kam rates.</strong> Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</div>
+<h2>Our services in Rohri</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Monthly Rental</h2><p>Companies aur families ke liye mahine bhar ki booking — hamara sab se zyada requested plan.</p></div>
+<div class="guide-card"><h2>Contract Rental</h2><p>Contract-based, regular kaam ke liye — hamara best option.</p></div>
+<div class="guide-card"><h2>Daily Rental</h2><p>Aik din ya kuch din ke liye — short trips aur family visits ke liye.</p></div>
+<div class="guide-card"><h2>Wedding / Baraat Cars</h2><p>Saji hui luxury gaariyan (Revo, Vigo, Sedan) driver ke saath, on-time pickup.</p></div>
+<div class="guide-card"><h2>Driver-Only Service</h2><p>Apni gaari, hamara driver — professional aur tajurba-kar.</p></div>
+<div class="guide-card"><h2>Tour Packages</h2><p>Murree, Naran, Hunza, Lahore aur Islamabad — gaari aur driver poore safar ke liye.</p></div>
+</div>
+<h2>Our fleet</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+</div>
+<h2>Rates</h2>
+<p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
+<h2>Areas we serve</h2>
+<p>Rohri, Sukkur City, New Sukkur, Pano Aqil, Salehpat, Shikarpur, Khairpur aur Ghotki. Pickup: Rohri Junction railway station, Sukkur Airport, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
+<h2>Tour routes from Rohri</h2>
+<p>Rohri → Karachi, Rohri → Hyderabad, Rohri → Lahore, Rohri → Islamabad, Rohri → Murree / Naran / Hunza. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<h2>Why AD Rent a Car</h2>
+<ul><li>Verified Google Business Profile, 5.0 stars</li><li>24/7 service, professional drivers</li><li>Monthly aur contract rental mein sab se zyada tajurba</li><li>Pakistan mein sab se kam rates</li></ul>
+<div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRental","name":"AD Rent a Car","description":"Car rental in Rohri — monthly, contract and daily rental with driver. Toyota Revo, Vigo, Jeep and Jimny.","telephone":"+92 304 0537000","email":"adrentacar.official@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Plot#11 Township Sukkur 5","addressLocality":"Rohri","postalCode":"65200","addressCountry":"PK"},"areaServed":["Rohri","Sukkur","Khairpur","Ghotki","Shikarpur"],"priceRange":"$$","openingHours":"Mo-Su 00:00-24:00","url":"https://adrentacar-olive.vercel.app/rent-a-car-rohri"}
 </script>` },
 ];
 
@@ -254,7 +284,7 @@ const output = resolve(root, 'public');
 if (output !== resolve(root, 'public')) throw new Error('Unexpected Vercel output directory');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'rent-a-car-sukkur', 'terms', 'privacy-policy', 'guides']) {
+for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'rent-a-car-sukkur', 'rent-a-car-rohri', 'terms', 'privacy-policy', 'guides']) {
   await cp(resolve(root, file), resolve(output, file), { recursive: true, force: true });
 }
 console.log(`Generated ${urls.length} SEO-ready routes and assembled Vercel public output.`);
