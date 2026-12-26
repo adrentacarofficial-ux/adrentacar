@@ -190,6 +190,7 @@ var io=new IntersectionObserver(function(entries){
 entries.forEach(function(e){
 if(!e.isIntersecting){return;}
 e.target.classList.add('visible');
+setTimeout(function(){e.target.style.transitionDelay='';},1300);
 var nums=e.target.querySelectorAll('[data-count]');
 nums.forEach(function(el){
 if(el.getAttribute('data-done')){return;}
@@ -229,17 +230,17 @@ items.forEach(function(el,i){el.style.transitionDelay=(i%4*0.08)+'s';io.observe(
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/revo-side-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/vigo-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jeep-city.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jimny-front-lawn.webp" alt="" loading="lazy" decoding="async"></span></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
 <p>Sukkur City, <a href="/rent-a-car-rohri">Rohri</a>, New Sukkur, Pano Aqil, Salehpat, Shikarpur, <a href="/rent-a-car-khairpur">Khairpur</a> aur Ghotki. Pickup: ghar, office, hotel, Sukkur Airport ya Rohri Junction — kisi bhi waqt, 24/7. Poore Pakistan mein bhi service milti hai — <a href="/rent-a-car-lahore">Lahore</a>, <a href="/rent-a-car-karachi">Karachi</a> aur <a href="/rent-a-car-islamabad">Islamabad</a> mein gaari aur driver aap tak pohanchaye jate hain.</p>
 <h2>Tour routes from Sukkur</h2>
-<p>Sukkur → Karachi, Sukkur → Hyderabad, Sukkur → Lahore, Sukkur → Islamabad, Sukkur → Murree / Naran / Hunza. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<ul class="tour-routes"><li class="tour-route">Sukkur → Karachi,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Sukkur → Hyderabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Sukkur → Lahore,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Sukkur → Islamabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Sukkur → Murree / Naran / Hunza.<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li></ul><p>Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Why AD Rent a Car</h2>
 <ul><li>Verified Google Business Profile, 5.0 stars</li><li>24/7 service, professional drivers</li><li>Monthly aur contract rental mein sab se zyada tajurba</li><li>Pakistan mein sab se kam rates</li></ul>
 <div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
@@ -259,17 +260,17 @@ items.forEach(function(el,i){el.style.transitionDelay=(i%4*0.08)+'s';io.observe(
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/revo-side-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/vigo-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jeep-city.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jimny-front-lawn.webp" alt="" loading="lazy" decoding="async"></span></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
 <p>Rohri, Sukkur City, New Sukkur, Pano Aqil, Salehpat, Shikarpur, Khairpur aur Ghotki. Pickup: Rohri Junction railway station, Sukkur Airport, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
 <h2>Tour routes from Rohri</h2>
-<p>Rohri → Karachi, Rohri → Hyderabad, Rohri → Lahore, Rohri → Islamabad, Rohri → Murree / Naran / Hunza. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<ul class="tour-routes"><li class="tour-route">Rohri → Karachi,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Rohri → Hyderabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Rohri → Lahore,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Rohri → Islamabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Rohri → Murree / Naran / Hunza.<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li></ul><p>Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Why AD Rent a Car</h2>
 <ul><li>Verified Google Business Profile, 5.0 stars</li><li>24/7 service, professional drivers</li><li>Monthly aur contract rental mein sab se zyada tajurba</li><li>Pakistan mein sab se kam rates</li></ul>
 <div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
@@ -289,17 +290,17 @@ items.forEach(function(el,i){el.style.transitionDelay=(i%4*0.08)+'s';io.observe(
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/revo-side-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/vigo-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jeep-city.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jimny-front-lawn.webp" alt="" loading="lazy" decoding="async"></span></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
 <p>Khairpur, Sukkur City, <a href="/rent-a-car-rohri">Rohri</a>, New Sukkur, Pano Aqil, Salehpat, Shikarpur aur Ghotki. Pickup: Khairpur city, Sukkur Airport, Rohri Junction, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
 <h2>Tour routes from Khairpur</h2>
-<p>Khairpur → Sukkur, Khairpur → Karachi, Khairpur → Hyderabad, Khairpur → Lahore, Khairpur → Islamabad, Khairpur → Murree / Naran / Hunza. Sukkur se Khairpur ka safar takreeban 30 km hai — hamara sab se qareebi route — aur family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<ul class="tour-routes"><li class="tour-route">Khairpur → Sukkur,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Khairpur → Karachi,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Khairpur → Hyderabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Khairpur → Lahore,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Khairpur → Islamabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Khairpur → Murree / Naran / Hunza.<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li></ul><p>Sukkur se Khairpur ka safar takreeban 30 km hai — hamara sab se qareebi route — aur family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Khairpur rent a car — FAQs</h2>
 <h3>Khairpur mein rent a car kitne ka hai?</h3>
 <p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
@@ -326,17 +327,17 @@ items.forEach(function(el,i){el.style.transitionDelay=(i%4*0.08)+'s';io.observe(
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/revo-side-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/vigo-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jeep-city.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jimny-front-lawn.webp" alt="" loading="lazy" decoding="async"></span></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
 <p>Gulberg, DHA, Model Town, Cantt, Johar Town, Allama Iqbal Town, Faisal Town, Township, Wapda Town, Bahria Town, Shahdara aur Gulshan-e-Ravi. Pickup: Allama Iqbal International Airport, Lahore railway station, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
 <h2>Tour routes from Lahore</h2>
-<p>Lahore → Murree, Lahore → Naran / Kaghan, Lahore → Hunza, Lahore → Islamabad. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<ul class="tour-routes"><li class="tour-route">Lahore → Murree,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Lahore → Naran / Kaghan,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Lahore → Hunza,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Lahore → Islamabad.<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li></ul><p>Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Lahore rent a car — FAQs</h2>
 <h3>Lahore mein rent a car kitne ka hai?</h3>
 <p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
@@ -363,17 +364,17 @@ items.forEach(function(el,i){el.style.transitionDelay=(i%4*0.08)+'s';io.observe(
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/revo-side-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/vigo-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jeep-city.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jimny-front-lawn.webp" alt="" loading="lazy" decoding="async"></span></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
 <p>DHA, Clifton, Gulshan-e-Iqbal, North Nazimabad, Saddar, PECHS, Gulistan-e-Jauhar, Malir, Korangi, Shah Faisal aur Bahria Town Karachi. Pickup: Jinnah International Airport, Karachi Cantt railway station, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
 <h2>Tour routes from Karachi</h2>
-<p>Karachi → Hyderabad, Karachi → Thatta / Keenjhar Lake, Karachi → Gorakh Hill, Karachi → Sukkur. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<ul class="tour-routes"><li class="tour-route">Karachi → Hyderabad,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Karachi → Thatta / Keenjhar Lake,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Karachi → Gorakh Hill,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Karachi → Sukkur.<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li></ul><p>Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Karachi rent a car — FAQs</h2>
 <h3>Karachi mein rent a car kitne ka hai?</h3>
 <p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
@@ -400,17 +401,17 @@ items.forEach(function(el,i){el.style.transitionDelay=(i%4*0.08)+'s';io.observe(
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/revo-side-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/vigo-front.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jeep-city.webp" alt="" loading="lazy" decoding="async"></span></div>
+<div class="guide-card fleet-row"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p><span class="fleet-row-preview" aria-hidden="true"><img src="/assets/jimny-front-lawn.webp" alt="" loading="lazy" decoding="async"></span></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
 <p>F-6, F-7, F-8, F-10, F-11, G-9, G-10, G-11, I-8, I-9, Blue Area, DHA Islamabad, Bahria Town aur Chak Shahzad. Pickup: Islamabad International Airport, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
 <h2>Tour routes from Islamabad</h2>
-<p>Islamabad → Murree, Islamabad → Naran / Kaghan, Islamabad → Hunza, Islamabad → Lahore. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<ul class="tour-routes"><li class="tour-route">Islamabad → Murree,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Islamabad → Naran / Kaghan,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Islamabad → Hunza,<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li><li class="tour-route">Islamabad → Lahore.<span class="tour-route-preview" aria-hidden="true"><img src="/assets/fleet-lineup.webp" alt="" loading="lazy" decoding="async"></span></li></ul><p>Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Islamabad rent a car — FAQs</h2>
 <h3>Islamabad mein rent a car kitne ka hai?</h3>
 <p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
@@ -432,7 +433,7 @@ function shell({ path, title, description, heading, body, article = false }) {
   const canonical = `${origin}${path === '/' ? '/' : path}`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">${adSense}<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202a26"><meta name="robots" content="index,follow"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}"><link rel="stylesheet" href="/styles.css"><style>
-.content-page{min-height:65vh;padding:64px 0 80px;background:var(--page);color:var(--ink)}.content-page .container{max-width:900px}.content-page .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}.content-page h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.6rem 0 1.25rem}.content-page h2{font-size:1.45rem;margin:2rem 0 .7rem;color:var(--ink)}.content-page h3{font-size:1.12rem;margin:1.4rem 0 .5rem}.content-page p,.content-page li,.content-page address{font-size:1rem;line-height:1.8;color:var(--muted)}.content-page address{font-style:normal}.content-page a:not(.button){color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}.content-page .breadcrumb{font-size:.86rem;margin-bottom:25px}.content-page .guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:30px 0}.guide-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:transform .25s,box-shadow .25s,border-color .25s}.guide-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--shadow)}.guide-card h2{font-size:1.2rem;margin:0 0 8px}.guide-card p{font-size:.94rem}.content-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.content-header{background:var(--footer);color:#fff;padding:20px 0}.content-header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.content-header .brand-name{color:#fff}.content-header nav{display:flex;gap:16px;flex-wrap:wrap}.content-header nav a{color:#fff;text-decoration:none;font-size:.9rem}.content-header nav a:hover{color:var(--gold)}.content-footer{padding:28px 0;background:var(--footer);color:#fff}.content-footer a{color:#eee;margin-right:14px}.content-footer p{font-size:.85rem;color:#ccd0ca}.content-callout{padding:20px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:0 12px 12px 0;margin:24px 0}@media(max-width:640px){.content-page{padding:38px 0 54px}.content-header .container{align-items:flex-start}.content-header nav{gap:12px}.content-page p,.content-page li{font-size:.96rem}}
+.content-page{min-height:65vh;padding:64px 0 80px;background:var(--page);color:var(--ink)}.content-page .container{max-width:900px}.content-page .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}.content-page h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.6rem 0 1.25rem}.content-page h2{font-size:1.45rem;margin:2rem 0 .7rem;color:var(--ink)}.content-page h3{font-size:1.12rem;margin:1.4rem 0 .5rem}.content-page p,.content-page li,.content-page address{font-size:1rem;line-height:1.8;color:var(--muted)}.content-page address{font-style:normal}.content-page a:not(.button){color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}.content-page .breadcrumb{font-size:.86rem;margin-bottom:25px}.content-page .guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:30px 0}.guide-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:transform .25s,box-shadow .25s,border-color .25s}.guide-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--shadow)}.tour-routes{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}.tour-route{position:relative;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:background-color .35s ease,color .35s ease}.tour-route:hover{background:#161c18;color:#fff}.tour-route-preview{position:absolute;right:14px;top:50%;width:170px;height:110px;transform:translateY(-50%) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}.tour-route-preview img{width:100%;height:100%;object-fit:cover;display:block}.tour-route:hover .tour-route-preview{opacity:1;transform:translateY(-50%) scale(1)}.fleet-row{position:relative}.fleet-row:hover{transform:none;border-color:#161c18;box-shadow:none;background:#161c18}.fleet-row:hover h2{color:#fff}.fleet-row:hover p{color:#e8e5dd}.fleet-row:hover strong{color:#fff}.fleet-row-preview{position:absolute;right:12px;top:12px;width:150px;height:100px;transform:scale(.94);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}.fleet-row-preview img{width:100%;height:100%;object-fit:cover;display:block}.fleet-row:hover .fleet-row-preview{opacity:1;transform:scale(1)}@media(max-width:640px){.tour-route-preview,.fleet-row-preview{display:none}}.guide-card h2{font-size:1.2rem;margin:0 0 8px}.guide-card p{font-size:.94rem}.content-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.content-header{background:var(--footer);color:#fff;padding:20px 0}.content-header .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.content-header .brand-name{color:#fff}.content-header nav{display:flex;gap:16px;flex-wrap:wrap}.content-header nav a{color:#fff;text-decoration:none;font-size:.9rem}.content-header nav a:hover{color:var(--gold)}.content-footer{padding:28px 0;background:var(--footer);color:#fff}.content-footer a{color:#eee;margin-right:14px}.content-footer p{font-size:.85rem;color:#ccd0ca}.content-callout{padding:20px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:0 12px 12px 0;margin:24px 0}@media(max-width:640px){.content-page{padding:38px 0 54px}.content-header .container{align-items:flex-start}.content-header nav{gap:12px}.content-page p,.content-page li{font-size:.96rem}}
 .nav-more{position:relative}.nav-more summary{list-style:none;cursor:pointer;color:inherit;white-space:nowrap}.nav-more summary::-webkit-details-marker{display:none}.nav-more summary::after{content:"⌄";margin-left:5px}.nav-more-menu{position:absolute;right:0;top:calc(100% + 5px);z-index:1000;min-width:185px;display:grid;gap:3px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.nav-more-menu a{padding:8px 10px;border-radius:6px;color:var(--ink)!important;text-decoration:none!important}.nav-more-menu a:hover{background:var(--surface-2);color:var(--accent)!important}.content-header .nav-more-menu{background:#202a26;border-color:#ffffff30}.content-header .nav-more-menu a{color:#fff!important}/* --- FAQ: search, chips, accordion --- */
 .faq-tools{margin:26px 0 8px}
 .faq-search{width:100%;padding:15px 18px 15px 46px;font-size:1rem;font-family:inherit;color:var(--ink);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a45b32' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.5' y2='16.5'/%3E%3C/svg%3E") no-repeat 15px center;border:1px solid var(--line);border-radius:999px;outline:none;transition:border-color .25s,box-shadow .25s}
@@ -480,7 +481,7 @@ function shell({ path, title, description, heading, body, article = false }) {
 .trust-card h3{margin:0 0 8px;font-size:1.12rem;font-weight:600}
 .trust-card p{font-size:.94rem;margin:0}
 .trust-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid var(--line);font-size:1.05rem;margin-bottom:16px;color:var(--accent-strong)}
-.trust-reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.trust-reveal{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s ease}
 .trust-reveal.visible{opacity:1;transform:none}
 .trust-details{padding:30px 28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:40px 0}
 .trust-details dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 20px;margin:0}
@@ -496,16 +497,17 @@ function shell({ path, title, description, heading, body, article = false }) {
   var els = Array.prototype.slice.call(document.querySelectorAll('.content-page.container > h2, .guide-card, .content-callout'));
   els.forEach(function (el, i) {
     el.classList.add('reveal');
-    if (!reduce) el.style.transitionDelay = ((i % 4) * 70) + 'ms';
+    if (!reduce) el.style.transitionDelay = ((i % 4) * 90) + 'ms';
   });
   if (reduce || !('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('is-visible'); });
+    els.forEach(function (el) { el.classList.add('is-visible'); el.style.transitionDelay = ''; });
     return;
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
+        setTimeout(function () { entry.target.style.transitionDelay = ''; }, 1300);
         io.unobserve(entry.target);
       }
     });

@@ -1252,6 +1252,80 @@
       <span class="plate-mask plate-mask-rear" aria-hidden="true"></span>`;
   }
 
+  /* Fleet card photo carousel (Awwwards): 3-5 photos per card, dots + prev/next.
+     The video stays as the slide-0 overlay; photos are the navigable slides. */
+  function fleetSlides(car) {
+    const group = GALLERY[CARS.indexOf(car)] || { photos: [] };
+    const seen = new Set();
+    const list = [];
+    const defaultCaption = car.id === "revo" ? "photoDesertSide" : car.id === "vigo" ? "photoVigoFront" : "photoJimnyFront";
+    if (car.poster) { seen.add(car.poster); list.push([car.poster, defaultCaption]); }
+    (group.photos || []).forEach(function (pair) {
+      if (list.length >= 5 || seen.has(pair[0])) return;
+      seen.add(pair[0]);
+      list.push(pair);
+    });
+    return list;
+  }
+
+  function fleetStageMarkup(car) {
+    const [videoSource, ...fallbackSources] = getVehicleVideoSources(car);
+    const slides = fleetSlides(car);
+    return `
+      <video class="vehicle-video" muted loop playsinline preload="none" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
+        <source src="${esc(videoSource || "")}" type="video/mp4">
+      </video>
+      <span class="plate-mask plate-mask-front" aria-hidden="true"></span>
+      <span class="plate-mask plate-mask-rear" aria-hidden="true"></span>
+      ${slides.map(function (pair, idx) {
+        return `<img class="vehicle-slide vehicle-slide-photo${idx === 0 ? " is-active" : ""}" src="${esc(pair[0])}" data-caption-key="${esc(pair[1])}" alt="" aria-hidden="true"${idx === 0 ? "" : ' loading="lazy"'} decoding="async">`;
+      }).join("")}`;
+  }
+
+  function carouselControlsMarkup(car) {
+    const slides = fleetSlides(car);
+    if (slides.length < 2) return "";
+    const dots = slides.map(function (pair, idx) {
+      return `<button type="button" data-slide="${idx}" aria-label="Photo ${idx + 1} of ${slides.length}"></button>`;
+    }).join("");
+    return `
+          <div class="car-carousel-nav">
+            <button type="button" class="car-carousel-prev" data-slide-nav="-1" aria-label="Previous photo">‹</button>
+            <button type="button" class="car-carousel-next" data-slide-nav="1" aria-label="Next photo">›</button>
+          </div>
+          <div class="car-carousel-dots">${dots}</div>`;
+  }
+
+  function wireCarCarousel(card) {
+    if (!card) return;
+    const slides = $$(".vehicle-slide-photo", card);
+    if (slides.length < 2) return;
+    const stage = $(".vehicle-stage", card);
+    const video = $(".vehicle-video", card);
+    let current = 0;
+    const show = (index) => {
+      current = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle("is-active", idx === current));
+      $$(".car-carousel-dots button", card).forEach((d, idx) => {
+        d.classList.toggle("is-active", idx === current);
+        d.setAttribute("aria-current", idx === current ? "true" : "false");
+      });
+      const showVideo = current === 0;
+      if (stage) {
+        stage.classList.toggle("show-video", showVideo);
+        const cap = slides[current] ? slides[current].dataset.captionKey : null;
+        if (cap) stage.dataset.captionKey = cap;
+      }
+      if (video) { if (showVideo) video.play().catch(() => {}); else video.pause(); }
+    };
+    $$("[data-slide-nav]", card).forEach(btn => {
+      btn.addEventListener("click", event => { event.stopPropagation(); show(current + parseInt(btn.dataset.slideNav, 10)); });
+    });
+    $$(".car-carousel-dots button", card).forEach(btn => {
+      btn.addEventListener("click", event => { event.stopPropagation(); show(parseInt(btn.dataset.slide, 10)); });
+    });
+  }
+
   function setProductPreview(stage, car) {
     const previousVideo = $(".vehicle-video", stage);
     if (previousVideo) previousVideo.pause();
@@ -1268,11 +1342,12 @@
     $("#fleet-grid").innerHTML = CARS.map(car => `
       <article class="car-card reveal">
         <div class="vehicle-media">
-          <button class="vehicle-stage" type="button" data-caption-key="${car.id === "revo" ? "photoDesertSide" : car.id === "vigo" ? "photoVigoFront" : "photoJimnyFront"}" data-product-car="${esc(car.name)}" aria-label="${esc(t(car.nameKey))}: ${esc(t("inspectImage"))}">
-            ${vehiclePreviewMarkup(car)}
+          <button class="vehicle-stage show-video" type="button" data-caption-key="${car.id === "revo" ? "photoDesertSide" : car.id === "vigo" ? "photoVigoFront" : "photoJimnyFront"}" data-product-car="${esc(car.name)}" aria-label="${esc(t(car.nameKey))}: ${esc(t("inspectImage"))}">
+            ${fleetStageMarkup(car)}
             <span class="availability-tag">${esc(t("availability"))}</span>
             <span class="card-inspect" aria-hidden="true">⌕</span>
           </button>
+          ${carouselControlsMarkup(car)}
         </div>
         <div class="car-copy">
           <span class="car-category">${esc(t(car.categoryKey))}</span>
@@ -1291,6 +1366,7 @@
       </article>`).join("");
     $$(".vehicle-stage", $("#fleet-grid")).forEach(stage => {
       setupVehicleVideo($(".vehicle-video", stage));
+      wireCarCarousel(stage.closest(".car-card"));
     });
     observeReveals();
   }
@@ -1490,19 +1566,24 @@
       elements.forEach(element => element.classList.add("visible"));
       return;
     }
+    const revealWithStagger = (element, index) => {
+      element.style.transitionDelay = (Math.min(index, 3) * 90) + "ms";
+      element.classList.add("visible");
+      window.setTimeout(() => { element.style.transitionDelay = ""; }, 1300);
+    };
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
+      entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
+          revealWithStagger(entry.target, i);
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
 
-    elements.forEach(element => {
+    elements.forEach((element, i) => {
       const rect = element.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.96) {
-        element.classList.add("visible");
+        revealWithStagger(element, i);
       } else if (!element.dataset.observed) {
         element.dataset.observed = "true";
         observer.observe(element);
@@ -1511,19 +1592,151 @@
   }
 
 
-  /* Premium minimal motion: hero parallax (transform only) + animated counters */
-  function initPremiumMotion() {
-    if (prefersReducedMotion.matches) return;
+  /* Masked headline rise (Spyker): each line rises from behind its own mask;
+     eyebrow / copy / actions / points follow after the headline. */
+  function initHeroIntro() {
+    var hero = $(".hero");
+    if (!hero || prefersReducedMotion.matches) return;
+    var h1 = $("h1", hero);
+    $$(".hero-stagger", hero).forEach(function (el) {
+      var m = el.className.match(/hero-stagger-(\d)/);
+      var delays = { "1": 1.05, "3": 1.15, "4": 1.25, "5": 1.4 };
+      if (m && delays[m[1]]) el.style.animationDelay = delays[m[1]] + "s";
+    });
+    if (!h1) return;
+    h1.classList.remove("hero-stagger", "hero-stagger-2");
+    var parts;
+    var existing = $$(".hero-line-inner", h1);
+    if (existing.length) {
+      parts = Array.prototype.map.call(existing, function (el) { return el.textContent; });
+    } else {
+      parts = h1.innerHTML.split(/<br\s*\/?>/i).map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    if (!parts.length) return;
+    h1.innerHTML = parts.map(function (part, i) {
+      return '<span class="hero-line"><span class="hero-line-inner" style="animation-delay:' + (i * 0.1).toFixed(2) + 's">' + part + "</span></span>";
+    }).join("");
+    h1.classList.add("hero-lines-ready");
+  }
+
+  /* Hero showcase (Awwwards): 3 AD fleet panels sliding sideways, with a
+     progress bar (left edge) + dots (right edge). Pauses on hover. */
+  function initHeroShowcase() {
     var heroBg = $(".hero-background");
-    if (heroBg && "requestAnimationFrame" in window) {
+    var hero = $(".hero");
+    if (!heroBg || !hero || prefersReducedMotion.matches) return;
+    var panels = [
+      { src: "/assets/revo-side-front.webp", label: "Toyota Hilux Revo" },
+      { src: "/assets/vigo-front.webp", label: "Toyota Hilux Vigo" },
+      { src: "/assets/jimny-front-lawn.webp", label: "Suzuki Jimny" }
+    ];
+    var showcase = document.createElement("div");
+    showcase.className = "hero-showcase";
+    showcase.setAttribute("aria-hidden", "true");
+    panels.forEach(function (p, i) {
+      var d = document.createElement("div");
+      d.className = "hero-panel" + (i === 0 ? " is-active" : "");
+      d.style.backgroundImage = "url('" + p.src + "')";
+      showcase.appendChild(d);
+    });
+    heroBg.appendChild(showcase);
+    var hv = $("#heroBgVideo");
+    if (hv) hv.pause();
+    var progress = document.createElement("div");
+    progress.className = "hero-progress";
+    progress.setAttribute("aria-hidden", "true");
+    progress.innerHTML = '<span class="hero-progress-fill"></span>';
+    hero.appendChild(progress);
+    var dots = document.createElement("div");
+    dots.className = "hero-dots";
+    panels.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hero-dot" + (i === 0 ? " is-active" : "");
+      b.setAttribute("aria-label", "Show " + p.label);
+      dots.appendChild(b);
+    });
+    hero.appendChild(dots);
+    var cue = document.createElement("div");
+    cue.className = "hero-scroll-cue";
+    cue.setAttribute("aria-hidden", "true");
+    cue.textContent = "Scroll";
+    hero.appendChild(cue);
+    var sp = document.createElement("div");
+    sp.id = "scroll-progress";
+    sp.className = "scroll-progress";
+    sp.setAttribute("aria-hidden", "true");
+    document.body.appendChild(sp);
+    var panelEls = $$(".hero-panel", showcase);
+    var dotEls = $$(".hero-dot", dots);
+    var fill = $(".hero-progress-fill", progress);
+    var current = 0, elapsed = 0, last = null, paused = false;
+    var DURATION = 6000;
+    function show(i) {
+      current = ((i % panelEls.length) + panelEls.length) % panelEls.length;
+      panelEls.forEach(function (el, idx) {
+        el.classList.toggle("is-active", idx === current);
+        el.style.zIndex = idx === current ? "2" : "1";
+      });
+      dotEls.forEach(function (el, idx) { el.classList.toggle("is-active", idx === current); });
+      elapsed = 0; last = null;
+      if (fill) fill.style.height = "0%";
+    }
+    dotEls.forEach(function (b, idx) {
+      b.addEventListener("click", function () { show(idx); });
+    });
+    hero.addEventListener("mouseenter", function () { paused = true; });
+    hero.addEventListener("mouseleave", function () { paused = false; });
+    show(0);
+    (function tick(ts) {
+      requestAnimationFrame(tick);
+      if (document.hidden) { last = null; return; }
+      if (last === null) last = ts;
+      var dt = ts - last; last = ts;
+      if (dt < 0 || dt > 1000) dt = 0;
+      if (paused) return;
+      elapsed += dt;
+      if (elapsed >= DURATION) { show(current + 1); return; }
+      if (fill) fill.style.height = (elapsed / DURATION * 100).toFixed(1) + "%";
+    })(0);
+  }
+
+  /* Premium motion: hero parallax + scroll zoom, masked headline, showcase,
+     side-slide story sections, animated counters. Transform/opacity only. */
+  function initPremiumMotion() {
+    initHeroIntro();
+    initHeroShowcase();
+    /* Scroll journey: story sections slide in from their own side */
+    var aboutStage = $(".about-stage");
+    if (aboutStage) aboutStage.classList.add("reveal-x-left");
+    var aboutCopy = $(".about-copy");
+    if (aboutCopy) aboutCopy.classList.add("reveal-x-right");
+    var trustHeading = $("#trust .section-heading");
+    if (trustHeading) trustHeading.classList.add("reveal-x-left");
+    var trustStats = $("#trust .stats-row");
+    if (trustStats) trustStats.classList.add("reveal-x-right");
+    if (prefersReducedMotion.matches) return;
+    var hero = $(".hero");
+    var heroBg = $(".hero-background");
+    if (hero && heroBg && "requestAnimationFrame" in window) {
       var ticking = false;
       var onScroll = function () {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(function () {
           var y = window.scrollY || 0;
-          var shift = Math.max(0, Math.min(70, y * 0.18));
+          var heroH = hero.offsetHeight || 0;
+          var shift = heroH ? Math.max(0, Math.min(heroH * 0.5, y * 0.5)) : 0;
+          var prog = heroH ? Math.max(0, Math.min(1, y / heroH)) : 0;
           document.documentElement.style.setProperty("--hero-parallax", shift.toFixed(1));
+          document.documentElement.style.setProperty("--hero-zoom", (1 + prog * 0.08).toFixed(3));
+          var sp = $("#scroll-progress");
+          if (sp) {
+            sp.style.width = (prog * 100).toFixed(1) + "%";
+            sp.classList.toggle("is-hidden", prog >= 1);
+          }
+          var cue = $(".hero-scroll-cue");
+          if (cue) cue.classList.toggle("is-hidden", y > 40);
           ticking = false;
         });
       };
@@ -2146,6 +2359,7 @@
   let mobileVideoActivated = false;
   function startHeroVideo() {
     if (reducedMotion || document.hidden) return;
+    if (document.querySelector(".hero-showcase")) return;
     heroVideo.poster = mobileViewport.matches ? "assets/fleet-lineup-mobile.webp" : "assets/fleet-lineup.webp";
     heroVideo.preload = "metadata";
     if (heroVideo.readyState === HTMLMediaElement.HAVE_NOTHING) heroVideo.load();
@@ -2217,7 +2431,7 @@
   });
 
   // Event Listeners
-  $("#language-select").addEventListener("change", event => setLanguage(event.target.value));
+  $("#language-select").addEventListener("change", event => { setLanguage(event.target.value); initHeroIntro(); });
   $("#theme-select").addEventListener("change", event => setTheme(event.target.value));
 
   const menuButton = $(".menu-toggle");
