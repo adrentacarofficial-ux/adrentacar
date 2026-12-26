@@ -173,7 +173,7 @@ if(location.hash){
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
 <h2>Areas we serve</h2>
-<p>Sukkur City, <a href="/rent-a-car-rohri">Rohri</a>, New Sukkur, Pano Aqil, Salehpat, Shikarpur, <a href="/rent-a-car-khairpur">Khairpur</a> aur Ghotki. Pickup: ghar, office, hotel, Sukkur Airport ya Rohri Junction — kisi bhi waqt, 24/7.</p>
+<p>Sukkur City, <a href="/rent-a-car-rohri">Rohri</a>, New Sukkur, Pano Aqil, Salehpat, Shikarpur, <a href="/rent-a-car-khairpur">Khairpur</a> aur Ghotki. Pickup: ghar, office, hotel, Sukkur Airport ya Rohri Junction — kisi bhi waqt, 24/7. Poore Pakistan mein bhi service milti hai — <a href="/rent-a-car-lahore">Lahore</a>, <a href="/rent-a-car-karachi">Karachi</a> aur <a href="/rent-a-car-islamabad">Islamabad</a> mein gaari aur driver aap tak pohanchaye jate hain.</p>
 <h2>Tour routes from Sukkur</h2>
 <p>Sukkur → Karachi, Sukkur → Hyderabad, Sukkur → Lahore, Sukkur → Islamabad, Sukkur → Murree / Naran / Hunza. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
 <h2>Why AD Rent a Car</h2>
@@ -249,6 +249,117 @@ if(location.hash){
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRental","name":"AD Rent a Car","description":"Car rental in Khairpur — monthly, contract and daily rental with driver. Toyota Revo, Vigo, Jeep and Jimny.","telephone":"+92 304 0537000","email":"adrentacar.official@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Plot#11 Township Sukkur 5","addressLocality":"Khairpur","postalCode":"65200","addressCountry":"PK"},"areaServed":["Khairpur","Sukkur","Rohri","Ghotki","Shikarpur"],"priceRange":"$$","openingHours":"Mo-Su 00:00-24:00","url":"https://adrentacar-olive.vercel.app/rent-a-car-khairpur"}
 </script>` },
+  { path: '/rent-a-car-lahore', title: 'Rent a Car Lahore | AD Rent a Car — Revo, Vigo & Jeep on Rent', description: 'AD Rent a Car Lahore — monthly, contract and daily car rental with driver in Lahore, Punjab. Toyota Revo, Vigo, Jimny and Jeep. Lowest rates in Pakistan — call 0304 0537000.', heading: 'Rent a Car in Lahore', body: `<p>AD Rent a Car Lahore mein daily, monthly aur contract car rental deta hai — professional driver ke saath. Toyota Hilux Revo, Vigo, Jimny aur Jeep — saaf gaariyan, waqt par pickup, 24/7 booking. Lahore Punjab ka dil aur Pakistan ka doosra bara sheher hai — Sukkur se takreeban 700 km door hai, M-5 aur M-2 motorway se aasani se pahuncha ja sakta hai. Hamari gaariyan driver ke saath Lahore tak pohanchayi jati hain — Allama Iqbal International Airport, railway station, ghar, office ya hotel se pickup.</p>
+<div class="content-callout"><strong>Pakistan mein sab se kam rates.</strong> Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</div>
+<h2>Our services in Lahore</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Monthly Rental</h2><p>Companies aur families ke liye mahine bhar ki booking — hamara sab se zyada requested plan.</p></div>
+<div class="guide-card"><h2>Contract Rental</h2><p>Contract-based, regular kaam ke liye — hamara best option.</p></div>
+<div class="guide-card"><h2>Daily Rental</h2><p>Aik din ya kuch din ke liye — short trips aur family visits ke liye.</p></div>
+<div class="guide-card"><h2>Wedding / Baraat Cars</h2><p>Saji hui luxury gaariyan (Revo, Vigo, Sedan) driver ke saath, on-time pickup.</p></div>
+<div class="guide-card"><h2>Driver-Only Service</h2><p>Apni gaari, hamara driver — professional aur tajurba-kar.</p></div>
+<div class="guide-card"><h2>Tour Packages</h2><p>Murree, Naran, Hunza aur Islamabad — gaari aur driver poore safar ke liye.</p></div>
+</div>
+<h2>Our fleet</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+</div>
+<h2>Rates</h2>
+<p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
+<h2>Areas we serve</h2>
+<p>Gulberg, DHA, Model Town, Cantt, Johar Town, Allama Iqbal Town, Faisal Town, Township, Wapda Town, Bahria Town, Shahdara aur Gulshan-e-Ravi. Pickup: Allama Iqbal International Airport, Lahore railway station, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
+<h2>Tour routes from Lahore</h2>
+<p>Lahore → Murree, Lahore → Naran / Kaghan, Lahore → Hunza, Lahore → Islamabad. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<h2>Lahore rent a car — FAQs</h2>
+<h3>Lahore mein rent a car kitne ka hai?</h3>
+<p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
+<h3>Lahore Airport se pickup milta hai?</h3>
+<p>Ji haan — Allama Iqbal International Airport, Lahore railway station, ghar, office ya hotel se 24/7 pickup milta hai. Pickup time booking ke waqt confirm kar lein.</p>
+<h3>Lahore se Murree ya Naran ka tour package milta hai?</h3>
+<p>Ji haan — Murree, Naran, Hunza aur Islamabad ke liye tour packages hain, gaari aur driver poore safar ke liye saath rehte hain. Dates aur passengers batayen, hum availability aur route plan confirm kar dein ge.</p>
+<h2>Why AD Rent a Car</h2>
+<ul><li>Verified Google Business Profile, 5.0 stars</li><li>24/7 service, professional drivers</li><li>Monthly aur contract rental mein sab se zyada tajurba</li><li>Pakistan mein sab se kam rates</li></ul>
+<div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRental","name":"AD Rent a Car","description":"Car rental in Lahore — monthly, contract and daily rental with driver. Toyota Revo, Vigo, Jeep and Jimny.","telephone":"+92 304 0537000","email":"adrentacar.official@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Plot#11 Township Sukkur 5","addressLocality":"Lahore","postalCode":"65200","addressCountry":"PK"},"areaServed":["Lahore","Islamabad","Murree","Naran"],"priceRange":"$$","openingHours":"Mo-Su 00:00-24:00","url":"https://adrentacar-olive.vercel.app/rent-a-car-lahore"}
+</script>` },
+  { path: '/rent-a-car-karachi', title: 'Rent a Car Karachi | AD Rent a Car — Revo, Vigo & Jeep on Rent', description: 'AD Rent a Car Karachi — monthly, contract and daily car rental with driver in Karachi, Sindh. Toyota Revo, Vigo, Jimny and Jeep. Lowest rates in Pakistan — call 0304 0537000.', heading: 'Rent a Car in Karachi', body: `<p>AD Rent a Car Karachi mein daily, monthly aur contract car rental deta hai — professional driver ke saath. Toyota Hilux Revo, Vigo, Jimny aur Jeep — saaf gaariyan, waqt par pickup, 24/7 booking. Karachi Sindh ka sab se bara sheher aur Pakistan ka business hub hai — Sukkur se takreeban 450 km door hai, N-5 highway se aasani se pahuncha ja sakta hai. Hamari gaariyan driver ke saath Karachi tak pohanchayi jati hain — Jinnah International Airport, railway station, ghar, office ya hotel se pickup.</p>
+<div class="content-callout"><strong>Pakistan mein sab se kam rates.</strong> Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</div>
+<h2>Our services in Karachi</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Monthly Rental</h2><p>Companies aur families ke liye mahine bhar ki booking — hamara sab se zyada requested plan.</p></div>
+<div class="guide-card"><h2>Contract Rental</h2><p>Contract-based, regular kaam ke liye — hamara best option.</p></div>
+<div class="guide-card"><h2>Daily Rental</h2><p>Aik din ya kuch din ke liye — short trips aur family visits ke liye.</p></div>
+<div class="guide-card"><h2>Wedding / Baraat Cars</h2><p>Saji hui luxury gaariyan (Revo, Vigo, Sedan) driver ke saath, on-time pickup.</p></div>
+<div class="guide-card"><h2>Driver-Only Service</h2><p>Apni gaari, hamara driver — professional aur tajurba-kar.</p></div>
+<div class="guide-card"><h2>Tour Packages</h2><p>Hyderabad, Thatta / Keenjhar Lake, Gorakh Hill aur Sukkur — gaari aur driver poore safar ke liye.</p></div>
+</div>
+<h2>Our fleet</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+</div>
+<h2>Rates</h2>
+<p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
+<h2>Areas we serve</h2>
+<p>DHA, Clifton, Gulshan-e-Iqbal, North Nazimabad, Saddar, PECHS, Gulistan-e-Jauhar, Malir, Korangi, Shah Faisal aur Bahria Town Karachi. Pickup: Jinnah International Airport, Karachi Cantt railway station, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
+<h2>Tour routes from Karachi</h2>
+<p>Karachi → Hyderabad, Karachi → Thatta / Keenjhar Lake, Karachi → Gorakh Hill, Karachi → Sukkur. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<h2>Karachi rent a car — FAQs</h2>
+<h3>Karachi mein rent a car kitne ka hai?</h3>
+<p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
+<h3>Karachi Airport se pickup milta hai?</h3>
+<p>Ji haan — Jinnah International Airport, Karachi Cantt railway station, ghar, office ya hotel se 24/7 pickup milta hai. Pickup time booking ke waqt confirm kar lein.</p>
+<h3>Karachi se Hyderabad ya Gorakh Hill ka tour package milta hai?</h3>
+<p>Ji haan — Hyderabad, Thatta / Keenjhar Lake aur Gorakh Hill ke liye tour packages hain, gaari aur driver poore safar ke liye saath rehte hain. Dates aur passengers batayen, hum availability aur route plan confirm kar dein ge.</p>
+<h2>Why AD Rent a Car</h2>
+<ul><li>Verified Google Business Profile, 5.0 stars</li><li>24/7 service, professional drivers</li><li>Monthly aur contract rental mein sab se zyada tajurba</li><li>Pakistan mein sab se kam rates</li></ul>
+<div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRental","name":"AD Rent a Car","description":"Car rental in Karachi — monthly, contract and daily rental with driver. Toyota Revo, Vigo, Jeep and Jimny.","telephone":"+92 304 0537000","email":"adrentacar.official@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Plot#11 Township Sukkur 5","addressLocality":"Karachi","postalCode":"65200","addressCountry":"PK"},"areaServed":["Karachi","Hyderabad","Thatta","Sukkur"],"priceRange":"$$","openingHours":"Mo-Su 00:00-24:00","url":"https://adrentacar-olive.vercel.app/rent-a-car-karachi"}
+</script>` },
+  { path: '/rent-a-car-islamabad', title: 'Rent a Car Islamabad | AD Rent a Car — Revo, Vigo & Jeep on Rent', description: 'AD Rent a Car Islamabad — monthly, contract and daily car rental with driver in Islamabad. Toyota Revo, Vigo, Jimny and Jeep. Lowest rates in Pakistan — call 0304 0537000.', heading: 'Rent a Car in Islamabad', body: `<p>AD Rent a Car Islamabad mein daily, monthly aur contract car rental deta hai — professional driver ke saath. Toyota Hilux Revo, Vigo, Jimny aur Jeep — saaf gaariyan, waqt par pickup, 24/7 booking. Islamabad Pakistan ka darul-hukumat hai — Margalla Hills ke daaman mein — aur Sukkur se takreeban 900 km door hai, M-5 aur M-2 motorway se aasani se pahuncha ja sakta hai. Hamari gaariyan driver ke saath Islamabad tak pohanchayi jati hain — Islamabad International Airport, ghar, office ya hotel se pickup.</p>
+<div class="content-callout"><strong>Pakistan mein sab se kam rates.</strong> Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</div>
+<h2>Our services in Islamabad</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Monthly Rental</h2><p>Companies aur families ke liye mahine bhar ki booking — hamara sab se zyada requested plan.</p></div>
+<div class="guide-card"><h2>Contract Rental</h2><p>Contract-based, regular kaam ke liye — hamara best option.</p></div>
+<div class="guide-card"><h2>Daily Rental</h2><p>Aik din ya kuch din ke liye — short trips aur family visits ke liye.</p></div>
+<div class="guide-card"><h2>Wedding / Baraat Cars</h2><p>Saji hui luxury gaariyan (Revo, Vigo, Sedan) driver ke saath, on-time pickup.</p></div>
+<div class="guide-card"><h2>Driver-Only Service</h2><p>Apni gaari, hamara driver — professional aur tajurba-kar.</p></div>
+<div class="guide-card"><h2>Tour Packages</h2><p>Murree, Naran / Kaghan, Hunza aur Lahore — gaari aur driver poore safar ke liye.</p></div>
+</div>
+<h2>Our fleet</h2>
+<div class="guide-list">
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+</div>
+<h2>Rates</h2>
+<p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
+<h2>Areas we serve</h2>
+<p>F-6, F-7, F-8, F-10, F-11, G-9, G-10, G-11, I-8, I-9, Blue Area, DHA Islamabad, Bahria Town aur Chak Shahzad. Pickup: Islamabad International Airport, ghar, office ya hotel — kisi bhi waqt, 24/7.</p>
+<h2>Tour routes from Islamabad</h2>
+<p>Islamabad → Murree, Islamabad → Naran / Kaghan, Islamabad → Hunza, Islamabad → Lahore. Family tour packages mein gaari aur driver poore safar ke liye saath rehte hain.</p>
+<h2>Islamabad rent a car — FAQs</h2>
+<h3>Islamabad mein rent a car kitne ka hai?</h3>
+<p>Rate gaari aur trip pe depend karta hai — har vehicle ka apna rate hai. Final rate call pe tay hota hai. AD Rent a Car ke rates Pakistan mein sab se kam hain — call karein <a href="tel:+923040537000">0304 0537000</a>, best rate milega.</p>
+<h3>Islamabad Airport se pickup milta hai?</h3>
+<p>Ji haan — Islamabad International Airport, ghar, office ya hotel se 24/7 pickup milta hai. Pickup time booking ke waqt confirm kar lein.</p>
+<h3>Islamabad se Murree ya Hunza ka tour package milta hai?</h3>
+<p>Ji haan — Murree, Naran / Kaghan aur Hunza ke liye tour packages hain, gaari aur driver poore safar ke liye saath rehte hain. Dates aur passengers batayen, hum availability aur route plan confirm kar dein ge.</p>
+<h2>Why AD Rent a Car</h2>
+<ul><li>Verified Google Business Profile, 5.0 stars</li><li>24/7 service, professional drivers</li><li>Monthly aur contract rental mein sab se zyada tajurba</li><li>Pakistan mein sab se kam rates</li></ul>
+<div class="content-callout">Book karein: call <a href="tel:+923040537000">0304 0537000</a> ya <a href="https://wa.me/923040537000">WhatsApp</a> — ya website ka <a href="/#booking">booking section</a> use karein.</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRental","name":"AD Rent a Car","description":"Car rental in Islamabad — monthly, contract and daily rental with driver. Toyota Revo, Vigo, Jeep and Jimny.","telephone":"+92 304 0537000","email":"adrentacar.official@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Plot#11 Township Sukkur 5","addressLocality":"Islamabad","postalCode":"65200","addressCountry":"PK"},"areaServed":["Islamabad","Rawalpindi","Murree","Naran"],"priceRange":"$$","openingHours":"Mo-Su 00:00-24:00","url":"https://adrentacar-olive.vercel.app/rent-a-car-islamabad"}
+</script>` },
 ];
 
 const guidesPage = { path: '/guides', title: 'Travel & Rental Guides | AD Rent a Car', description: 'Original practical guides to road trips from Sukkur, choosing rental plans, wedding vehicles, driver hire and highway safety.', heading: 'Travel & Rental Guides', body: `<p>Plan a more comfortable journey with clear, practical advice from AD Rent a Car. These independent guides cover trip preparation, rental choices and safer travel habits. Conditions and rental terms vary, so confirm current route information and booking details before you travel.</p><div class="guide-list">${guides.map(g => `<article class="guide-card"><h2><a href="/guides/${g.slug}">${g.title}</a></h2><p>${g.description}</p><a class="button button-small button-gold" href="/guides/${g.slug}">Read guide <span aria-hidden="true">↗</span></a></article>`).join('')}</div><p>Need a vehicle or have a route question? <a href="/contact">Contact our team</a>, explore <a href="/about">AD Rent a Car</a>, or return to the <a href="/">home page</a>.</p>` };
@@ -321,7 +432,7 @@ const output = resolve(root, 'public');
 if (output !== resolve(root, 'public')) throw new Error('Unexpected Vercel output directory');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'rent-a-car-sukkur', 'rent-a-car-rohri', 'rent-a-car-khairpur', 'terms', 'privacy-policy', 'guides']) {
+for (const file of ['index.html', 'app.js', 'styles.css', 'robots.txt', 'sitemap.xml', 'google7272796c13069782.html', 'assets', 'about', 'contact', 'faq', 'rent-a-car-sukkur', 'rent-a-car-rohri', 'rent-a-car-khairpur', 'rent-a-car-lahore', 'rent-a-car-karachi', 'rent-a-car-islamabad', 'terms', 'privacy-policy', 'guides']) {
   await cp(resolve(root, file), resolve(output, file), { recursive: true, force: true });
 }
 console.log(`Generated ${urls.length} SEO-ready routes and assembled Vercel public output.`);
