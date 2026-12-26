@@ -14,7 +14,7 @@
   const BUSINESS_EMAIL = "adrentacar.official@gmail.com";
   const BUSINESS_ADDRESS = "Plot#11 Township sukkur 5, Sukkur, 65200, Pakistan";
   const BUSINESS_HOURS = "Open 24 hours (Monday – Sunday)";
-  const BUSINESS_MAP_URL = "https://www.google.com/maps/search/?api=1&query=Plot%2311+Township+sukkur+5%2C+Sukkur%2C+65200%2C+Pakistan";
+  const BUSINESS_MAP_URL = "https://www.google.com/maps/search/?api=1&query_place_id=ChIJU6P7mIB_NjkRtC6Fn0-X21s";
 
   const THEME_KEYS = ["desert", "midnight", "alpine", "crimson", "cobalt", "terracotta", "teal", "espresso"];
   const LANGUAGES = {
@@ -1075,7 +1075,11 @@
     const sources = JSON.parse(video.dataset.videoSources || "[]");
     const nextIndex = Number(video.dataset.fallbackIndex || 0);
     video.closest(".vehicle-stage")?.classList.remove("video-ready");
-    if (nextIndex >= sources.length) return;
+    if (nextIndex >= sources.length) {
+      // No working source left: show the slide-0 photo instead of an empty stage.
+      video.closest(".vehicle-stage")?.classList.add("video-failed");
+      return;
+    }
     video.pause();
     video.dataset.fallbackIndex = String(nextIndex + 1);
     video.querySelector("source").src = sources[nextIndex];
@@ -1098,16 +1102,21 @@
 
   function setupVehicleVideo(video) {
     ensureVideoLoop(video);
-    const showReadyVideo = () => video.closest(".vehicle-stage")?.classList.add("video-ready");
-    video.addEventListener("loadeddata", showReadyVideo);
-    video.addEventListener("canplay", showReadyVideo);
+    const stage = video.closest(".vehicle-stage");
+    // Reveal the video only once its first frame is actually playing.
+    // loadeddata/canplay can fire before a frame is painted, which is the
+    // image-then-video flash: the slide-0 photo is already hidden (see CSS),
+    // so the video must fade in only when it is really playing.
+    const showReadyVideo = () => stage?.classList.add("video-ready");
+    video.addEventListener("playing", showReadyVideo);
+    if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) showReadyVideo();
     video.addEventListener("error", () => useNextVehicleVideo(video));
     if (reducedMotion) {
       video.pause();
       return;
     }
     const playWhenReady = () => {
-      video.preload = "metadata";
+      video.preload = "auto";
       if (video.readyState === HTMLMediaElement.HAVE_NOTHING) video.load();
       video.play().catch(() => {});
     };
@@ -1245,7 +1254,7 @@
     const [videoSource, ...fallbackSources] = getVehicleVideoSources(car);
     return `
       <img class="vehicle-poster photo-enhanced" src="${esc(car.poster)}" alt="" aria-hidden="true">
-      <video class="vehicle-video" muted loop playsinline preload="none" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
+      <video class="vehicle-video" muted loop playsinline preload="auto" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
         <source src="${esc(videoSource || "")}" type="video/mp4">
       </video>
       <span class="plate-mask plate-mask-front" aria-hidden="true"></span>
@@ -1272,7 +1281,7 @@
     const [videoSource, ...fallbackSources] = getVehicleVideoSources(car);
     const slides = fleetSlides(car);
     return `
-      <video class="vehicle-video" muted loop playsinline preload="none" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
+      <video class="vehicle-video" muted loop playsinline preload="auto" data-vehicle-id="${esc(car.id)}" data-vehicle-name="${esc(t(car.nameKey))}" data-video-sources="${esc(JSON.stringify(fallbackSources))}" data-fallback-index="0" aria-hidden="true">
         <source src="${esc(videoSource || "")}" type="video/mp4">
       </video>
       <span class="plate-mask plate-mask-front" aria-hidden="true"></span>
@@ -1330,6 +1339,8 @@
     const previousVideo = $(".vehicle-video", stage);
     if (previousVideo) previousVideo.pause();
     stage.classList.remove("video-ready");
+    stage.classList.remove("video-failed");
+    stage.classList.add("show-video");
     stage.innerHTML = vehiclePreviewMarkup(car);
     setupVehicleVideo($(".vehicle-video", stage));
   }
@@ -1619,44 +1630,13 @@
     h1.classList.add("hero-lines-ready");
   }
 
-  /* Hero showcase (Awwwards): 3 AD fleet panels sliding sideways, with a
-     progress bar (left edge) + dots (right edge). Pauses on hover. */
-  function initHeroShowcase() {
-    var heroBg = $(".hero-background");
+  /* Hero chrome (was: hero showcase). The sliding showcase panels covered the
+     hero video, so they are gone: the video is the hero background again.
+     Only the scroll cue + the fixed top progress bar remain here; the cue
+     sits at the bottom-right so it can never cover the hero info line. */
+  function initHeroChrome() {
     var hero = $(".hero");
-    if (!heroBg || !hero || prefersReducedMotion.matches) return;
-    var panels = [
-      { src: "/assets/revo-side-front.webp", label: "Toyota Hilux Revo" },
-      { src: "/assets/vigo-front.webp", label: "Toyota Hilux Vigo" },
-      { src: "/assets/jimny-front-lawn.webp", label: "Suzuki Jimny" }
-    ];
-    var showcase = document.createElement("div");
-    showcase.className = "hero-showcase";
-    showcase.setAttribute("aria-hidden", "true");
-    panels.forEach(function (p, i) {
-      var d = document.createElement("div");
-      d.className = "hero-panel" + (i === 0 ? " is-active" : "");
-      d.style.backgroundImage = "url('" + p.src + "')";
-      showcase.appendChild(d);
-    });
-    heroBg.appendChild(showcase);
-    var hv = $("#heroBgVideo");
-    if (hv) hv.pause();
-    var progress = document.createElement("div");
-    progress.className = "hero-progress";
-    progress.setAttribute("aria-hidden", "true");
-    progress.innerHTML = '<span class="hero-progress-fill"></span>';
-    hero.appendChild(progress);
-    var dots = document.createElement("div");
-    dots.className = "hero-dots";
-    panels.forEach(function (p, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "hero-dot" + (i === 0 ? " is-active" : "");
-      b.setAttribute("aria-label", "Show " + p.label);
-      dots.appendChild(b);
-    });
-    hero.appendChild(dots);
+    if (!hero || prefersReducedMotion.matches) return;
     var cue = document.createElement("div");
     cue.className = "hero-scroll-cue";
     cue.setAttribute("aria-hidden", "true");
@@ -1667,45 +1647,13 @@
     sp.className = "scroll-progress";
     sp.setAttribute("aria-hidden", "true");
     document.body.appendChild(sp);
-    var panelEls = $$(".hero-panel", showcase);
-    var dotEls = $$(".hero-dot", dots);
-    var fill = $(".hero-progress-fill", progress);
-    var current = 0, elapsed = 0, last = null, paused = false;
-    var DURATION = 6000;
-    function show(i) {
-      current = ((i % panelEls.length) + panelEls.length) % panelEls.length;
-      panelEls.forEach(function (el, idx) {
-        el.classList.toggle("is-active", idx === current);
-        el.style.zIndex = idx === current ? "2" : "1";
-      });
-      dotEls.forEach(function (el, idx) { el.classList.toggle("is-active", idx === current); });
-      elapsed = 0; last = null;
-      if (fill) fill.style.height = "0%";
-    }
-    dotEls.forEach(function (b, idx) {
-      b.addEventListener("click", function () { show(idx); });
-    });
-    hero.addEventListener("mouseenter", function () { paused = true; });
-    hero.addEventListener("mouseleave", function () { paused = false; });
-    show(0);
-    (function tick(ts) {
-      requestAnimationFrame(tick);
-      if (document.hidden) { last = null; return; }
-      if (last === null) last = ts;
-      var dt = ts - last; last = ts;
-      if (dt < 0 || dt > 1000) dt = 0;
-      if (paused) return;
-      elapsed += dt;
-      if (elapsed >= DURATION) { show(current + 1); return; }
-      if (fill) fill.style.height = (elapsed / DURATION * 100).toFixed(1) + "%";
-    })(0);
   }
 
-  /* Premium motion: hero parallax + scroll zoom, masked headline, showcase,
+  /* Premium motion: hero parallax + scroll zoom, masked headline,
      side-slide story sections, animated counters. Transform/opacity only. */
   function initPremiumMotion() {
     initHeroIntro();
-    initHeroShowcase();
+    initHeroChrome();
     /* Scroll journey: story sections slide in from their own side */
     var aboutStage = $(".about-stage");
     if (aboutStage) aboutStage.classList.add("reveal-x-left");
@@ -2355,33 +2303,21 @@
   let heroVideoFrame = 0;
   ensureVideoLoop(heroVideo);
   const mobileViewport = window.matchMedia("(max-width: 767px)");
-  let heroStartTimer = 0;
-  let mobileVideoActivated = false;
   function startHeroVideo() {
     if (reducedMotion || document.hidden) return;
-    if (document.querySelector(".hero-showcase")) return;
-    heroVideo.poster = mobileViewport.matches ? "assets/fleet-lineup-mobile.webp" : "assets/fleet-lineup.webp";
-    heroVideo.preload = "metadata";
+    // No poster: a poster frame is an image flashing before the video.
+    // The video fades in on its first playing frame instead (see listeners below).
+    heroVideo.removeAttribute("poster");
+    heroVideo.preload = "auto";
     if (heroVideo.readyState === HTMLMediaElement.HAVE_NOTHING) heroVideo.load();
     heroVideo.play().catch(() => {});
   }
   function scheduleHeroVideo() {
-    window.clearTimeout(heroStartTimer);
     if (reducedMotion) return;
-    if (mobileViewport.matches) {
-      heroVideo.pause();
-      heroVideo.preload = "none";
-      if (mobileVideoActivated) startHeroVideo();
-      return;
-    } else startHeroVideo();
+    // The hero video autoplays on every viewport (muted + playsinline, so
+    // mobile browsers allow it): on refresh only the video shows, directly.
+    startHeroVideo();
   }
-  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(eventName => {
-    window.addEventListener(eventName, () => {
-      if (!mobileViewport.matches || mobileVideoActivated || reducedMotion) return;
-      mobileVideoActivated = true;
-      heroStartTimer = window.setTimeout(startHeroVideo, 120);
-    }, { once: true, passive: true });
-  });
 
   function enforceHeroVideoLimit() {
     if (heroVideo.currentTime >= HERO_LOOP_RESET_SECONDS) heroVideo.currentTime = 0;
@@ -2407,6 +2343,11 @@
   heroVideo.addEventListener("play", startHeroVideoGuard);
   heroVideo.addEventListener("playing", startHeroVideoGuard);
   heroVideo.addEventListener("pause", stopHeroVideoGuard);
+  // Video-only hero: fade the video in on its first playing frame, and show
+  // the fallback photo only if the video cannot play at all.
+  heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"));
+  heroVideo.addEventListener("error", () => document.querySelector(".hero")?.classList.add("hero-video-failed"));
+  if (!heroVideo.paused) heroVideo.classList.add("is-playing");
 
   const handleMotionPreferenceChange = event => {
     reducedMotion = event.matches;
@@ -2427,7 +2368,7 @@
   mobileViewport.addEventListener?.("change", scheduleHeroVideo);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) heroVideo.pause();
-    else if (!reducedMotion && (!mobileViewport.matches || mobileVideoActivated)) scheduleHeroVideo();
+    else if (!reducedMotion) scheduleHeroVideo();
   });
 
   // Event Listeners

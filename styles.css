@@ -92,13 +92,15 @@ p { color: var(--muted); }
 .map-card a:hover .btn-arrow { transform: translate3d(3px, -3px, 0); }
 
 /* Hero + Staggered Entrance */
-.hero { min-height: calc(100vh - 80px); position: relative; isolation: isolate; overflow: hidden; padding: 62px 0 96px; background: var(--footer); color: #fff; }
+.hero { min-height: calc(100vh - 190px); position: relative; isolation: isolate; overflow: hidden; padding: 48px 0 72px; background: var(--footer); color: #fff; }
 .hero:before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--footer) 0%, color-mix(in srgb, var(--footer) 96%, transparent) 36%, color-mix(in srgb, var(--footer) 72%, transparent) 67%, color-mix(in srgb, var(--footer) 48%, transparent) 100%); pointer-events: none; }
 .hero-background { position: absolute; z-index: 0; inset: -60vh 0 0 0; overflow: hidden; pointer-events: none; transform: translate3d(0, calc(var(--hero-parallax, 0) * 1px), 0) scale(var(--hero-zoom, 1)); will-change: transform; }
 .hero-background-fallback, .hero-background video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
-.hero-background-fallback { opacity: .38; }
-.hero-background video { transform: scale(1.06); transform-origin: center; }
-.hero-layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 35px; align-items: center; min-height: calc(100vh - 238px); }
+.hero-background-fallback { opacity: 0; transition: opacity .6s ease; }
+.hero-video-failed .hero-background-fallback { opacity: .38; }
+.hero-background video { transform: scale(1.06); transform-origin: center; opacity: 0; transition: opacity .6s ease; }
+.hero-background video.is-playing { opacity: 1; }
+.hero-layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 35px; align-items: center; min-height: calc(100vh - 310px); }
 .hero-copy { position: relative; z-index: 2; max-width: 660px; }
 .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 6px #ffffff12; animation: pulseDot 2.8s ease-in-out infinite; }
@@ -121,20 +123,17 @@ p { color: var(--muted); }
 @keyframes heroSlideUp {
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-/* Masked headline rise (Spyker): each line rises from behind its own mask */
-.hero-line { display: block; overflow: hidden; }
+/* Masked headline rise (Spyker): each line rises from behind its own mask.
+   The mask spans carry no border/outline/background of their own, and the
+   inner line gets descender breathing room so no hairline box edge shows. */
+.hero-line { display: block; overflow: hidden; border: 0; outline: 0; background: transparent; }
+.hero-line-inner { display: block; padding-bottom: .12em; margin-bottom: -.12em; border: 0; outline: 0; background: transparent; }
 .hero-lines-ready .hero-line-inner { display: block; transform: translateY(110%); animation: heroLineRise .9s cubic-bezier(.22,1,.36,1) forwards; }
+.hero-lines-ready .hero-stagger { animation: none; opacity: 1; transform: none; }
 @keyframes heroLineRise { to { transform: translateY(0); } }
-/* Hero showcase: 3 AD fleet panels sliding sideways (Awwwards) */
-.hero-showcase { position: absolute; inset: 0; overflow: hidden; }
-.hero-panel { position: absolute; inset: 0; background-size: cover; background-position: center; transform: translateX(100%); transition: transform .8s cubic-bezier(.22,1,.36,1); will-change: transform; }
-.hero-panel.is-active { transform: translateX(0); }
-.hero-progress { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 3px; background: rgba(255,255,255,.18); }
-.hero-progress-fill { display: block; width: 100%; height: 0%; background: var(--gold); }
-.hero-dots { position: absolute; z-index: 3; top: 50%; right: 18px; transform: translateY(-50%); display: grid; gap: 10px; }
-.hero-dot { width: 10px; height: 10px; padding: 0; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: transparent; cursor: pointer; }
-.hero-dot.is-active { background: #fff; }
-.hero-scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 56px; transform: translateX(-50%); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; opacity: .85; transition: opacity .5s ease; pointer-events: none; text-align: center; }
+/* Hero showcase removed (Dec 2026): the sliding panels covered the hero video.
+   The video is the hero background again; only the scroll cue + top progress bar remain. */
+.hero-scroll-cue { position: absolute; z-index: 3; right: 28px; bottom: 24px; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; opacity: .85; transition: opacity .5s ease; pointer-events: none; text-align: center; }
 .hero-scroll-cue.is-hidden { opacity: 0; }
 .hero-scroll-cue::after { content: ""; display: block; width: 1px; height: 34px; margin: 8px auto 0; background: linear-gradient(#fff, transparent); }
 .scroll-progress { position: fixed; top: 0; left: 0; z-index: 40; height: 3px; width: 0; background: var(--gold); transition: opacity .4s ease; }
@@ -176,12 +175,13 @@ p { color: var(--muted); }
 .car-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: transform .32s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .32s ease; }
 .car-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow); }
 .vehicle-media { position: relative; background: var(--stage); }
-.vehicle-stage { width: 100%; height: clamp(190px, 24vw, 280px); min-height: 0; aspect-ratio: 1.3; position: relative; display: block; overflow: hidden; padding: 0; border: 0; background: var(--stage); color: inherit; text-align: start; cursor: zoom-in; }
+.vehicle-stage { width: 100%; height: clamp(190px, 24vw, 280px); min-height: 0; position: relative; display: block; overflow: hidden; padding: 0; border: 0; background: var(--stage); color: inherit; text-align: start; cursor: zoom-in; }
 .vehicle-poster { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.06); transform-origin: center; transition: opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); pointer-events: none; }
 .car-card:hover .vehicle-poster { transform: scale(1.12); }
 .vehicle-stage > .vehicle-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1.06); transform-origin: center; opacity: 0; transition: opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); pointer-events: none; }
 .car-card:hover .vehicle-stage > .vehicle-video { transform: scale(1.12); }
-.vehicle-stage.video-ready > .vehicle-poster { opacity: 0; }
+.vehicle-stage.show-video > .vehicle-poster { opacity: 0; }
+.vehicle-stage.video-failed.show-video > .vehicle-poster { opacity: 1; }
 .vehicle-stage.video-ready.show-video > .vehicle-video { opacity: 1; }
 .plate-mask { position: absolute; z-index: 3; width: 16%; height: 8%; border-radius: 50%; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--footer) 82%, transparent) 0%, color-mix(in srgb, var(--footer) 60%, transparent) 52%, transparent 100%); -webkit-backdrop-filter: blur(9px) saturate(.4); backdrop-filter: blur(9px) saturate(.4); filter: blur(2px); pointer-events: none; }
 .plate-mask-front { bottom: 34%; left: 42%; }
@@ -193,9 +193,14 @@ p { color: var(--muted); }
 .vehicle-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1); pointer-events: none; }
 .vehicle-slide.is-active { opacity: 1; }
 .car-card:hover .vehicle-slide-photo.is-active { transform: scale(1.06); }
-.vehicle-stage.video-ready.show-video .vehicle-slide-photo.is-active { opacity: 0; }
+.vehicle-stage.show-video .vehicle-slide-photo.is-active { opacity: 0; }
+.vehicle-stage.video-failed.show-video .vehicle-slide-photo.is-active { opacity: 1; }
+.vehicle-stage.video-failed > .vehicle-video { display: none; }
 .car-card .plate-mask { opacity: 0; transition: opacity .3s ease; }
 .car-card .vehicle-stage.show-video .plate-mask { opacity: 1; }
+/* Full-bleed fleet media: every stage image/video is pinned to the whole box,
+   so no portrait asset can render as a narrow strip with empty space around it. */
+.vehicle-stage > .vehicle-video, .vehicle-stage > .vehicle-poster, .vehicle-stage > .vehicle-slide { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: center; }
 .car-carousel-nav { position: absolute; z-index: 4; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; justify-content: space-between; padding: 0 8px; pointer-events: none; }
 .car-carousel-nav button { pointer-events: auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); background: rgba(22,28,24,.45); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
 .car-carousel-dots { position: absolute; z-index: 4; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
@@ -579,7 +584,8 @@ p { color: var(--muted); }
 .contact-item a { overflow-wrap: anywhere; color: var(--accent); font-weight: 700; margin-top: 2px; }
 .contact-item a:hover { text-decoration: underline; }
 .contact-address, .contact-hours { color: var(--muted); font-size: 12px; }
-.map-card { min-height: 148px; margin-top: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); text-align: center; transition: border-color .25s ease, transform .25s ease; }
+.map-card { min-height: 360px; margin-top: 6px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); transition: border-color .25s ease, transform .25s ease; }
+.map-card iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
 .map-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .map-card p { margin: 6px 0 8px; font-size: 11px; }
 .map-card a { color: var(--accent); font-size: 12px; font-weight: 800; }
@@ -840,7 +846,7 @@ body[data-theme="midnight"] .wa-bubble.user { background: #1d5738; color: #f1f7f
   .theme-control { max-width: 105px; }
   .hero { min-height: 440px; padding: 42px 0 70px; }
   .hero:before { background: linear-gradient(90deg, color-mix(in srgb, var(--footer) 94%, transparent), color-mix(in srgb, var(--footer) 58%, transparent)); }
-  .hero-background-fallback { opacity: .3; }
+  .hero-video-failed .hero-background-fallback { opacity: .3; }
   .hero h1 { margin-bottom: 15px; font-size: clamp(2.5rem, 11vw, 3.6rem); }
   .hero-copy > p { max-width: 400px; font-size: 13px; }
   .hero-points { gap: 9px 14px; font-size: 10px; }
@@ -938,6 +944,8 @@ body[data-theme="midnight"] .wa-bubble.user { background: #1d5738; color: #f1f7f
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-background video, .vehicle-stage > .vehicle-video { display: none; }
+  .hero-background-fallback { opacity: .38; }
+  .vehicle-stage.show-video .vehicle-slide-photo.is-active, .vehicle-stage.show-video > .vehicle-poster { opacity: 1; }
   .footer-desert-overlay { --play-state: paused; }
   .js-ready .reveal, .js-ready .hero-stagger { opacity: 1; transform: none; }
 }
