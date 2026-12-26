@@ -2309,6 +2309,7 @@
     // The video fades in on its first playing frame instead (see listeners below).
     heroVideo.removeAttribute("poster");
     heroVideo.preload = "auto";
+    heroVideo.muted = true; // muted must be a property as well as the attribute for autoplay
     if (heroVideo.readyState === HTMLMediaElement.HAVE_NOTHING) heroVideo.load();
     heroVideo.play().catch(() => {});
   }
@@ -2348,6 +2349,21 @@
   heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"));
   heroVideo.addEventListener("error", () => document.querySelector(".hero")?.classList.add("hero-video-failed"));
   if (!heroVideo.paused) heroVideo.classList.add("is-playing");
+
+  // Watchdog: if autoplay was blocked (background-tab load, transient
+  // rejection) the hero would sit on a still frame. Retry play() a few
+  // times until the video is actually advancing; give up quietly if the
+  // video errors (the fallback photo then shows via hero-video-failed).
+  let heroWatchdogTries = 0;
+  function heroVideoWatchdog() {
+    if (reducedMotion || document.hidden || heroVideo.error) return;
+    if (heroVideo.paused || !heroVideo.classList.contains("is-playing")) {
+      heroVideo.muted = true;
+      heroVideo.play().catch(() => {});
+    }
+    if (++heroWatchdogTries < 6) window.setTimeout(heroVideoWatchdog, 2000);
+  }
+  window.setTimeout(heroVideoWatchdog, 2500);
 
   const handleMotionPreferenceChange = event => {
     reducedMotion = event.matches;
