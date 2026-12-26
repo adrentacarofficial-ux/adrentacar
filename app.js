@@ -2099,7 +2099,7 @@
 
   function startWaPolling() {
     window.clearInterval(waPollTimer);
-    waPollTimer = window.setInterval(pollWhatsAppReplies, 5000);
+    waPollTimer = window.setInterval(pollWhatsAppReplies, 1000);
     pollWhatsAppReplies();
   }
 
