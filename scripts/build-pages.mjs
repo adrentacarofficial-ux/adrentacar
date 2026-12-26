@@ -163,9 +163,9 @@ if(location.hash){
 <div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">✓</span><h3>Business bank account</h3><p>Our business bank account is with MCB, in the name of M/S. AD RENT CAR. Payments go to the business — not to a personal account.</p></div>
 <div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">✓</span><h3>Licensed, medically fit driver</h3><p>Our driver holds an LTV driving licence valid to 20 May 2027 and is medically fit for the job.</p></div>
 <div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">★</span><h3>Verified Google profile — 5.0 stars</h3><p>Our Google Business Profile is verified, with a 5.0-star rating and 15 reviews when we last checked (26 December 2026). Real reviews, from real customers.</p></div>
-<div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">✎</span><h3>Written agreement, clear refund</h3><p>Every booking can be confirmed in a written rental agreement. Cancel at least 48 hours before pickup and your advance is refunded in full — and if we cancel, you are refunded in full too. See our <a href="/terms">Terms &amp; Conditions</a>.</p></div>
-<div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">₨</span><h3>Honest starting rates</h3><p>Revo from Rs 6,000/day · Vigo from Rs 5,000/day · Jeep from Rs 3,000/day · Jimny from Rs 2,000/day. These are starting rates — the final rate is confirmed on the call, before you commit.</p></div>
-<div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">▣</span><h3>Real fleet, real photos</h3><p>The vehicles on this website are our own — photographed in Sukkur and on the road, not stock images. What you see is what arrives.</p></div>
+<div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">✓</span><h3>Written agreement, clear refund</h3><p>Every booking can be confirmed in a written rental agreement. Cancel at least 48 hours before pickup and your advance is refunded in full — and if we cancel, you are refunded in full too. See our <a href="/terms">Terms &amp; Conditions</a>.</p></div>
+<div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">✓</span><h3>Honest starting rates</h3><p>Revo from Rs 6,000/day · Vigo from Rs 5,000/day · Jeep from Rs 3,000/day · Jimny from Rs 2,000/day. These are starting rates — the final rate is confirmed on the call, before you commit.</p></div>
+<div class="trust-card trust-reveal"><span class="trust-badge" aria-hidden="true">✓</span><h3>Real fleet, real photos</h3><p>The vehicles on this website are our own — photographed in Sukkur and on the road, not stock images. What you see is what arrives.</p></div>
 </div>
 <h2>Our business, on the record</h2>
 <div class="trust-details trust-reveal"><dl>
@@ -469,22 +469,22 @@ function shell({ path, title, description, heading, body, article = false }) {
 .faq-cta p{margin:0;color:#d8ddd3;font-size:.95rem;line-height:1.6}
 .faq-cta .button{white-space:nowrap}
 @media(max-width:640px){.faq-q{padding:16px 18px}.faq-a p{padding:0 18px 18px}.faq-cta{padding:22px}}
-/* --- Trust page: reveal-on-scroll, counters, badges --- */
-.trust-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:28px 0}
-.trust-stat{padding:22px 16px;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.trust-stat strong{display:block;font-size:2rem;line-height:1.15;color:var(--accent-strong)}
+/* --- Trust page: modern minimal — whitespace, neutral surfaces, one accent, subtle motion --- */
+.trust-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px;margin:44px 0}
+.trust-stat{padding:8px 16px;text-align:center}
+.trust-stat strong{display:block;font-size:2.25rem;line-height:1.15;color:var(--accent-strong);font-weight:600}
 .trust-stat span{font-size:.9rem;color:var(--muted)}
-.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:28px 0}
-.trust-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:transform .25s,box-shadow .25s,border-color .25s}
-.trust-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--shadow)}
-.trust-card h3{margin:0 0 8px;font-size:1.12rem}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:40px 0}
+.trust-card{padding:32px 28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.trust-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow)}
+.trust-card h3{margin:0 0 8px;font-size:1.12rem;font-weight:600}
 .trust-card p{font-size:.94rem;margin:0}
-.trust-badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);font-size:1.25rem;margin-bottom:12px;color:var(--accent-strong)}
-.trust-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.trust-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:transparent;border:1px solid var(--line);font-size:1.05rem;margin-bottom:16px;color:var(--accent-strong)}
+.trust-reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .trust-reveal.visible{opacity:1;transform:none}
-.trust-details{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:28px 0}
-.trust-details dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:8px 18px;margin:0}
-.trust-details dt{font-weight:700;color:var(--ink)}
+.trust-details{padding:30px 28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:40px 0}
+.trust-details dl{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 20px;margin:0}
+.trust-details dt{font-weight:600;color:var(--ink)}
 .trust-details dd{margin:0;color:var(--muted)}
 @media(max-width:640px){.trust-details dl{grid-template-columns:1fr;gap:2px 0}.trust-details dd{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.trust-reveal{opacity:1;transform:none;transition:none}.trust-card{transition:none}}
