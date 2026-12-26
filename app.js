@@ -1003,9 +1003,9 @@
   };
 
   const CARS = [
-    { id: "revo", name: "Toyota Hilux Revo", nameKey: "nameRevo", categoryKey: "carRevoType", textKey: "carRevoText", video: "assets/revo-video.mp4", poster: "assets/revo-side-front.webp", seats: 5, transmissionKey: "automatic", fuelKey: "diesel" },
-    { id: "vigo", name: "Toyota Hilux Vigo", nameKey: "nameVigo", categoryKey: "carVigoType", textKey: "carVigoText", video: "assets/vigo-video.mp4", poster: "assets/vigo-front.webp", seats: 5, transmissionKey: "manual", fuelKey: "diesel" },
-    { id: "compact", name: "Suzuki / Jeep Sierra / Jimny", nameKey: "nameCompact", categoryKey: "carCompactType", textKey: "carCompactText", video: "assets/jimny-video.mp4", poster: "assets/jimny-front-lawn.webp", seats: 4, transmissionKey: "manual", fuelKey: "petrol" }
+    { id: "revo", name: "Toyota Hilux Revo", nameKey: "nameRevo", categoryKey: "carRevoType", textKey: "carRevoText", startingRate: "Starting from Rs 6,000/day", video: "assets/revo-video.mp4", poster: "assets/revo-side-front.webp", seats: 5, transmissionKey: "automatic", fuelKey: "diesel" },
+    { id: "vigo", name: "Toyota Hilux Vigo", nameKey: "nameVigo", categoryKey: "carVigoType", textKey: "carVigoText", startingRate: "Starting from Rs 5,000/day", video: "assets/vigo-video.mp4", poster: "assets/vigo-front.webp", seats: 5, transmissionKey: "manual", fuelKey: "diesel" },
+    { id: "compact", name: "Suzuki / Jeep Sierra / Jimny", nameKey: "nameCompact", categoryKey: "carCompactType", textKey: "carCompactText", startingRate: "Jimny from Rs 2,000/day · Jeep from Rs 3,000/day", video: "assets/jimny-video.mp4", poster: "assets/jimny-front-lawn.webp", seats: 4, transmissionKey: "manual", fuelKey: "petrol" }
   ];
 
   const GALLERY = [
@@ -1284,7 +1284,7 @@
             <span>◉ ${esc(t(car.fuelKey))}</span>
           </div>
           <div class="card-bottom">
-            <span class="rate-note"><strong>${esc(t("callForRates"))}</strong>${esc(t("dailyMonthly"))}</span>
+            <span class="rate-note"><strong>${esc(car.startingRate)}</strong> · ${esc(t("callForRates"))} — ${esc(t("dailyMonthly"))}</span>
             <a class="button button-small" href="#booking" data-book-car="${esc(car.name)}">${esc(t("bookNow"))} <span class="btn-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>

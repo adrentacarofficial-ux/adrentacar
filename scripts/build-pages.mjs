@@ -165,10 +165,10 @@ if(location.hash){
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
@@ -195,10 +195,10 @@ if(location.hash){
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
@@ -225,10 +225,10 @@ if(location.hash){
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
@@ -262,10 +262,10 @@ if(location.hash){
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
@@ -299,10 +299,10 @@ if(location.hash){
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
@@ -336,10 +336,10 @@ if(location.hash){
 </div>
 <h2>Our fleet</h2>
 <div class="guide-list">
-<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p></div>
-<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p></div>
-<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p></div>
-<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p></div>
+<div class="guide-card"><h2>Toyota Hilux Revo</h2><p>All models — hamari best gaari, tours aur family trips ke liye.</p><p><strong>Starting from Rs 6,000/day</strong></p></div>
+<div class="guide-card"><h2>Toyota Hilux Vigo</h2><p>All models — strong aur comfortable, har route ke liye.</p><p><strong>Starting from Rs 5,000/day</strong></p></div>
+<div class="guide-card"><h2>Jeep</h2><p>All models — northern areas aur rough routes ke liye.</p><p><strong>Starting from Rs 3,000/day</strong></p></div>
+<div class="guide-card"><h2>Suzuki Jimny</h2><p>Compact 4x4 — sheher aur halki off-road trips ke liye.</p><p><strong>Starting from Rs 2,000/day</strong></p></div>
 </div>
 <h2>Rates</h2>
 <p>Har gaari ka apna rate hai — final rate call pe trip aur dates dekh ke tay hota hai. Koi fixed rate card nahi: aap call karein, hum Pakistan ka sab se kam rate dein ge. Cash aur cards dono chalte hain — advance sirf chhota token.</p>
