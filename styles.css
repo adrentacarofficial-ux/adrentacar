@@ -51,22 +51,22 @@ p { color: var(--muted); }
 .topline a { color: #fff; font-weight: 600; transition: color .2s ease; }
 .topline a:hover { color: var(--gold); }
 .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(15px); border-bottom: 1px solid var(--line); }
-.header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { min-width: max-content; display: flex; align-items: center; gap: 11px; font: 800 13px/1.2 var(--display); }
 .brand .brand-name { display: none; }
 .brand-name-link { color: inherit; text-decoration: none; }
 .brand-logo { width: 220px; height: 50px; display: grid; place-items: center; border: none; border-radius: 12px; background: transparent; overflow: hidden; }
 .brand-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: default; }
 .brand-name small { display: block; margin-top: 5px; color: var(--muted); font: 700 9px var(--body); letter-spacing: .13em; text-transform: uppercase; }
-.nav-links { display: flex; align-items: center; gap: clamp(10px, 1.5vw, 15px); font-size: 11px; font-weight: 700; }
+.nav-links { display: flex; align-items: center; gap: clamp(8px, 1.2vw, 11px); font-size: 11px; font-weight: 700; }
 .nav-links a { min-height: 44px; display: inline-flex; align-items: center; position: relative; white-space: nowrap; transition: color .2s ease; }
 .nav-links a:hover { color: var(--accent); }
 .nav-links a:after { position: absolute; bottom: 7px; inset-inline: 0; content: ""; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.22,1,.36,1); }
 [dir="rtl"] .nav-links a:after { transform-origin: right; }
 .nav-links a:hover:after { transform: scaleX(1); }
 .header-tools { display: flex; align-items: center; gap: 7px; }
-.select-control { min-height: 44px; max-width: 126px; padding: 0 24px 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--surface-2); font-size: 11px; font-weight: 700; cursor: pointer; }
-.theme-control { max-width: 172px; }
+.select-control { min-height: 44px; max-width: 126px; padding: 0 24px 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background-color: var(--surface-2); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; font-size: 11px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.theme-control { max-width: 200px; }
 .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .menu-toggle span { display: block; width: 17px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .25s ease; }
 
@@ -938,7 +938,10 @@ body[data-theme="midnight"] .wa-bubble.user { background: #1d5738; color: #f1f7f
 [lang="ur"] body { line-height: 1.95; }
 [dir="rtl"] .hero h1 { line-height: 1.7; }
 [dir="rtl"] .button, [dir="rtl"] .select-control, [dir="rtl"] .field label { letter-spacing: 0; }
+[dir="rtl"] .select-control { background-position: left 9px center; padding: 0 10px 0 24px; }
 [dir="rtl"] .nav-links { font-size: 12px; }
+/* Roman Urdu nav labels run long ("Hamare baare mein"); tighten the desktop nav so the 200px theme control still fits the 1160px header. */
+[lang="ur-Latn"] .nav-links { font-size: 10px; gap: 8px; }
 
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
