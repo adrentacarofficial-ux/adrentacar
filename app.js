@@ -1510,6 +1510,54 @@
     });
   }
 
+
+  /* Premium minimal motion: hero parallax (transform only) + animated counters */
+  function initPremiumMotion() {
+    if (prefersReducedMotion.matches) return;
+    var heroBg = $(".hero-background");
+    if (heroBg && "requestAnimationFrame" in window) {
+      var ticking = false;
+      var onScroll = function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var y = window.scrollY || 0;
+          var shift = Math.max(0, Math.min(70, y * 0.18));
+          document.documentElement.style.setProperty("--hero-parallax", shift.toFixed(1));
+          ticking = false;
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+    var counters = $$(".stats-row strong");
+    if (!counters.length || !("IntersectionObserver" in window)) return;
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        cio.unobserve(el);
+        var text = (el.textContent || "").trim();
+        var m = text.match(/^(\d+(?:\.\d+)?)([^\d]*)$/);
+        if (!m || /[0-9/]/.test(m[2])) return;
+        var target = parseFloat(m[1]);
+        var dec = m[1].indexOf(".") > -1 ? m[1].split(".")[1].length : 0;
+        var suffix = m[2];
+        var dur = 1100, start = null;
+        var step = function (ts) {
+          if (start === null) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var v = target * (1 - Math.pow(1 - p, 3));
+          el.textContent = v.toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = target.toFixed(dec) + suffix;
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
   // Fallback local assistant when Gemini API key is not configured yet
   function detectIntent(message) {
     const value = message.toLocaleLowerCase();
@@ -2075,6 +2123,7 @@
   setLanguage(language, false);
   updateWhatsAppHref();
   observeReveals();
+  initPremiumMotion();
 
   if (readPreference(WA_STORAGE_OPEN, ["true", "false"], "false") === "true") {
     setWhatsAppPopupOpen(true, false);
